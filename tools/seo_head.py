@@ -188,7 +188,7 @@ def ld_for(slug, html):
     else:
         kind = {'om': 'AboutPage', 'kontakt': 'ContactPage'}.get(slug)
         ld.append(webpage(slug, {"@type": kind} if kind else None))
-        name = {'takeaway': 'Take-away', 'lunsj': 'Lunsj', 'middag': 'Middag', 'julebord': 'Julebord', 'selskap': 'Selskap og grupper', 'cocktails': 'Cocktails', 'late-night': 'Late night', 'om': 'Om Kverneriet', 'fries': 'Fries', 'soft-serve': 'Soft serve', 'sporsmal': 'Spørsmål og svar', 'kontakt': 'Kontakt', 'personvern': 'Personvern'}.get(slug, slug.replace('-', ' ').capitalize())
+        name = {'takeaway': 'Take-away', 'lunsj': 'Lunsj', 'middag': 'Middag', 'julebord': 'Julebord', 'selskap': 'Selskap og grupper', 'cocktails': 'Cocktails', 'late-night': 'Late night', 'om': 'Om Kverneriet', 'fries': 'Fries', 'soft-serve': 'Soft serve', 'sporsmal': 'Spørsmål og svar', 'kontakt': 'Kontakt', 'personvern': 'Personvern', 'apningstider': 'Åpningstider', 'packages': 'Selskapsmenyer'}.get(slug, slug.replace('-', ' ').capitalize())
         ld.append(crumbs(("Kverneriet", DOMAIN), (name, kv.abs_url(slug))))
     pairs = faq.from_html(html)
     if pairs: ld.append(faq.ld(pairs))
@@ -290,7 +290,7 @@ def when_to_use():
 # som ikke har viderekoblinger på serveren.
 REDIRECTS = [('/majorstua.html', '/majorstua/'), ('/solli.html', '/solli/'), ('/tonsberg.html', '/tonsberg/'), ('/meny.html', '/meny/'),
              ('/takeaway.html', '/takeaway/'), ('/lunsj.html', '/lunsj/'), ('/julebord.html', '/julebord/'), ('/selskap.html', '/selskap/'),
-             ('/late-night.html', '/late-night/'), ('/packages/', '/selskap/'), ('/giftcard/', None), ('/gc/', None)]
+             ('/late-night.html', '/late-night/'), ('/giftcard/', None), ('/gc/', None)]
 
 def redirects():
     rows = ['# Viderekoblinger fra gamle kverneriet.com-adresser (Netlify/Cloudflare Pages-format; GitHub Pages bruker HTML-stubbene i stedet)', '/index.html  /  301']

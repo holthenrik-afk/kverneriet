@@ -79,6 +79,9 @@ def venue_menu_page(v):
     G.add('menu.drinksPdf', 'Drikkemeny (PDF)', 'Drinks menu (PDF)'); G.add('menu.back', 'Tilbake til', 'Back to')
     nav = ''.join(f'<li><a href="#{e(s["id"])}">{e(s["label"])}</a></li>' for s in m['sections'])
     content = ''.join(section_html(s, m.get('kidsPdf')) for s in m['sections'])
+    # Drikkemenyen fra Sanity. Uten PDF ingen knapp, i stedet for en død lenke.
+    drikke_lenke = (f'        <a class="btn btn--outline btn--md btn--block" href="{e(m["drinksPdf"])}" target="_blank" rel="noopener" data-track="pdf:drikke:{slug}" data-i18n="menu.drinksPdf">Drikkemeny (PDF)</a>\n'
+                    if m.get('drinksPdf') else '')
     crumbs = f'<nav class="crumbs" aria-label="Brødsmuler"><ol><li><a href="/">Kverneriet</a></li><li><a href="{kv.url(slug)}">{e(v["name"])}</a></li><li><span aria-current="page" data-i18n="act.menu">Meny</span></li></ol></nav>'
     return head(slug, p) + f'''<body data-venue="{slug}" data-menu-venue="{slug}">
 
@@ -113,8 +116,7 @@ def venue_menu_page(v):
         </div>
         <a class="btn btn--primary btn--md btn--block" href="{kv.url(slug)}#booking" data-book-open data-book-venue="{slug}" data-track="cta:book:{slug}" data-i18n="act.book">Book bord</a>
         <button class="btn btn--outline btn--md btn--block" type="button" data-order-open data-track="cta:takeaway:{slug}" data-i18n="act.order">Bestill take-away</button>
-        <a class="btn btn--ghost btn--sm btn--block" href="{m['drinksPdf']}" target="_blank" rel="noopener" data-i18n="menu.drinksPdf">Drikkemeny (PDF)</a>
-        <a class="btn btn--ghost btn--sm btn--block" id="back-to-venue" href="{kv.url(slug)}"><span class="btn__glyph" aria-hidden="true">«</span> <span data-i18n="menu.back">Tilbake til</span> {e(v['name'])}</a>
+{drikke_lenke}        <a class="btn btn--ghost btn--sm btn--block" id="back-to-venue" href="{kv.url(slug)}"><span class="btn__glyph" aria-hidden="true">«</span> <span data-i18n="menu.back">Tilbake til</span> {e(v['name'])}</a>
       </aside>
     </div>
 
@@ -126,6 +128,39 @@ def venue_menu_page(v):
 </body>
 </html>
 '''
+
+def pdf_section():
+    """Drikkemenyene og barnemenyen som PDF, med ankrene #drikkemeny og #barnemeny. Kortene «Kvelden hos oss» og
+    «Små foodies» på forsiden lenker hit (Viktor 23.11.2026). PDF-ene lastes opp i Sanity under Restauranter →
+    Drikkemeny og barnemeny. Er barnemenyen lik på alle tre, vises én knapp."""
+    G.add('menu.pdf.drinksTitle', 'Drikkemenyene', 'The drinks menus')
+    G.add('menu.pdf.drinksIntro', 'Cocktails, vin, øl og alkoholfritt. Hver restaurant har sin egen drikkemeny.',
+          'Cocktails, wine, beer and alcohol-free drinks. Each restaurant has its own drinks menu.')
+    G.add('menu.pdf.kidsTitle', 'Barnemenyen', 'The kids menu')
+    G.add('menu.pdf.kidsIntro', 'Egen meny for de minste gjestene på alle tre restaurantene.', 'A menu of its own for our youngest guests at all three restaurants.')
+    G.add('menu.pdf.kidsOne', 'Barnemenyen (PDF)', 'Kids menu (PDF)')
+
+    def knapper(felt, spor):
+        par = [(v, v['menu'].get(felt)) for v in C['venues'] if v['menu'].get(felt)]
+        if not par: return ''
+        if felt == 'kidsPdf' and len({u for _, u in par}) == 1:
+            return (f'<a class="btn btn--outline btn--md" href="{par[0][1]}" target="_blank" rel="noopener" data-track="pdf:{spor}" '
+                    f'data-i18n="menu.pdf.kidsOne">Barnemenyen (PDF)</a>')
+        return ''.join(f'<a class="btn btn--outline btn--md" href="{u}" target="_blank" rel="noopener" data-track="pdf:{spor}:{v["slug"]}">'
+                       f'{e(v["name"])} (PDF)</a>' for v, u in par)
+
+    blokk = ''
+    for anker, felt, spor, tk, ik in (('drikkemeny', 'drinksPdf', 'drikke', 'menu.pdf.drinksTitle', 'menu.pdf.drinksIntro'),
+                                     ('barnemeny', 'kidsPdf', 'barn', 'menu.pdf.kidsTitle', 'menu.pdf.kidsIntro')):
+        k = knapper(felt, spor)
+        if not k: continue
+        blokk += (f'    <section class="meny-pdf" id="{anker}">\n'
+                  f'      <header class="sec-head"><div class="sec-head__rule"></div><h2 class="display-3" data-i18n="{tk}">{e(G._D["no"][tk])}</h2></header>\n'
+                  f'      <p style="margin-top:var(--space-3)" data-i18n="{ik}">{e(G._D["no"][ik])}</p>\n'
+                  f'      <div class="meny-pdf__knapper">{k}</div>\n'
+                  f'    </section>\n')
+    return f'    <div class="grid-2" style="margin-top:var(--space-8)">\n{blokk}    </div>\n' if blokk else ''
+
 
 def hub_page():
     p = pages.PAGES['meny']
@@ -140,7 +175,10 @@ def hub_page():
         cards += (f'      <article class="card venue-card"><figure class="photo" style="aspect-ratio:4/3"><img src="{v["menu"]["photo"]}" alt="{e(v["menu"]["photoLabel"])}" loading="lazy"></figure>'
                   f'<div class="kv-eyebrow" style="margin-top:var(--space-4)">{e(vv["area"])}, {e(vv["city"])}</div><h2 class="display-3">Kverneriet {e(v["name"])}</h2>'
                   f'<p class="caption" style="margin-top:var(--space-2)">{n} <span data-i18n="menu.hub.dishes">retter</span> · {e(secs)}</p>'
-                  f'<div class="venue-card__actions"><a class="btn btn--primary btn--md" href="{kv.url(v["slug"] + "-menu")}" data-i18n="menu.hub.cta">Se menyen</a></div></article>\n')
+                  f'<div class="venue-card__actions"><a class="btn btn--primary btn--md" href="{kv.url(v["slug"] + "-menu")}" data-i18n="menu.hub.cta">Se menyen</a>'
+                  + (f'<a class="btn btn--outline btn--md" href="{e(v["menu"]["drinksPdf"])}" target="_blank" rel="noopener" data-track="pdf:drikke:{v["slug"]}" data-i18n="menu.drinksPdf">Drikkemeny (PDF)</a>' if v['menu'].get('drinksPdf') else '')
+                  + '</div></article>\n')
+    pdf = pdf_section()
     return head('meny', p) + f'''<body>
 
 {chrome.header()}
@@ -154,7 +192,7 @@ def hub_page():
     </header>
     <div class="grid-3" style="margin-top:var(--space-7)">
 {cards}    </div>
-  </div>
+{pdf}  </div>
 </main>
 
 {chrome.footer()}

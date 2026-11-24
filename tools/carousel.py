@@ -6,9 +6,15 @@ teksten står en diskré lenke – ingen primærknapp, så den ikke konkurrerer 
 øverst på siden. Piler og prikker legges på av site.js; uten JavaScript kan sporet dras.
 
 Rekkefølgen kommer fra innholdet, så kunden kan dra kortene rundt i Sanity når sesongen
-skifter. Det var hele poenget med bestillingen.
+skifter. Det var hele poenget med bestillingen. Kortene redigeres i Studio under «Karusellene
+på forsiden» (dokumentet frontCarousels, Viktor 23.11.2026). fetch_sanity.py skriver dem til
+storyCards og occasionCards i content/site-copy.json. Er listene tomme i Sanity, brukes kortene
+som står i site-copy.json i repoet.
+
+Tekstene på kortene redigeres på kortet, ikke under «Tekster på nettsiden». site_texts.py hopper
+derfor over nøklene story.* og occ.*, ellers ville en gammel overstyring der lagt seg oppå kortet.
 """
-import os, sys
+import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kv, i18n_gen as G
 
@@ -16,12 +22,30 @@ e = kv.esc
 ORG = kv.venues()['org']
 
 
-def _href(h):
-    """Kortets mål. #book og #order åpner modalen, resten er vanlige sider."""
-    if h == '#book':  return None, 'data-book-open data-track="kort:book"'
-    if h == '#order': return None, 'data-order-open data-track="kort:takeaway"'
-    if h == 'giftcard': return ORG['giftcard'], 'target="_blank" rel="noopener"'
-    return kv.url(h), ''
+# Drikke- og barnemenyene er tre PDF-er, én per restaurant. Kortet går til menysiden, der alle tre står.
+PDF_ANKER = {'#drinks': 'drikkemeny', '#kids': 'barnemeny'}
+
+
+def _href(h, k):
+    """Kortets mål. #book og #order åpner modalen, #drinks og #kids går til PDF-ene på /meny/,
+    en adresse som begynner med http åpnes i ny fane, og resten er sider på nettstedet (navnet i kv.PAGES)."""
+    spor = f'data-track="kort:{e(k)}"'
+    if h == '#book':  return None, f'data-book-open {spor}'
+    if h == '#order': return None, f'data-order-open {spor}'
+    if h in PDF_ANKER: return f'{kv.url("meny")}#{PDF_ANKER[h]}', spor
+    if h == 'giftcard': return ORG['giftcard'], f'target="_blank" rel="noopener" {spor}'
+    if h.startswith(('http://', 'https://')): return h, f'target="_blank" rel="noopener" {spor}'
+    if h not in kv.PAGES:
+        print(f'  karusell: ukjent side «{h}» på kortet «{k}», lenker til forsiden'); return '/', spor
+    return kv.url(h), spor
+
+
+def sporingsnavn(c):
+    """Navnet kortet har i GA4 (data-track="kort:…"). Kortene fra før har lesbare nøkler. Et kort laget i Studio
+    får en tilfeldig _key med tall i, og da brukes overskriften i stedet, så rapporten fortsatt kan leses."""
+    k = c['key']
+    if not re.search(r'\d', k): return k
+    return re.sub(r'[^a-z0-9æøå]+', '-', c['title']['no'].lower()).strip('-')[:40] or k
 
 
 def card(c, nokkel):
@@ -44,8 +68,9 @@ def card(c, nokkel):
         G.add(f'{k}.pille', stikk['no'], stikk.get('en') or stikk['no'])
         pille = f'<span class="kort__pille" data-i18n="{k}.pille">{e(stikk["no"])}</span>'
 
+    pos = f' style="object-position:{e(c["pos"])}"' if c.get('pos') else ''
     bilde = (f'<figure class="kort__bilde"><img src="{c["image"]}" alt="{e(alt.get("no",""))}" '
-             f'loading="lazy" decoding="async">{pille}</figure>') if c.get('image') else ''
+             f'loading="lazy" decoding="async"{pos}>{pille}</figure>') if c.get('image') else ''
     sub_html = f'<p class="kort__sub" data-i18n="{k}.sub">{e(sub["no"])}</p>' if sub.get('no') else ''
 
     # href=None betyr et kort som bare skal leses – «Slik jobber vi» peker ingen steder
@@ -55,8 +80,8 @@ def card(c, nokkel):
                 f'<h3 class="kort__tit" data-i18n="{k}.title">{e(tit["no"])}</h3>'
                 f'{sub_html}</div></div>')
 
-    href, attrs = _href(c['href'])
-    opn = f'<a class="kort" href="{href}" {attrs}>' if href else f'<button class="kort" type="button" {attrs}>'
+    href, attrs = _href(c['href'], sporingsnavn(c))
+    opn = f'<a class="kort" href="{e(href)}" {attrs}>' if href else f'<button class="kort" type="button" {attrs}>'
     return (f'{opn}{bilde}<div class="kort__tekst">'
             f'<h3 class="kort__tit" data-i18n="{k}.title">{e(tit["no"])}</h3>'
             f'{sub_html}'
@@ -64,21 +89,35 @@ def card(c, nokkel):
             f'</div></{"a" if href else "button"}>')
 
 
+_PIL = ('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" '
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{d}"/></svg>')
+# Hånd med piler til «Sveip for å se mer» (Viktors skisse 23.11.2026). Vises bare på berøringsskjerm.
+_HAAND = ('<svg class="kar__hint-ikon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+          'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h6M2 6l2-2M2 6l2 2M22 6h-6M22 6l-2-2M22 6l-2 2"/>'
+          '<path d="M10 21v-2.5l-2.6-3.4a1.4 1.4 0 0 1 2.2-1.7l1.4 1.7V7.5a1.5 1.5 0 0 1 3 0v4l3.3.7a2 2 0 0 1 1.6 2.2l-.5 4.1V21"/></svg>')
+
+
 def track(items, nokkel, label):
-    """Selve sporet med piler og prikker. Samme markup begge stedene den brukes."""
+    """Selve sporet med piler og prikker. Samme markup begge stedene den brukes.
+
+    Pilene står på hver side av sporet, midt på bildene, så det synes at det er flere kort
+    (Viktor 23.11.2026). Prikkene står under. «Sveip for å se mer» vises på berøringsskjerm
+    til gjesten har sveipet første gang, se site.js."""
     if not items: raise SystemExit(f'karusell «{nokkel}»: ingen kort')
     G.add('kar.prev', 'Forrige', 'Previous')
     G.add('kar.next', 'Neste', 'Next')
+    G.add('kar.hint', 'Sveip for å se mer', 'Swipe to see more')
     kort = ''.join(card(c, nokkel) for c in items)
     prikker = ''.join(
         f'<button type="button" class="kar__prikk" data-kar-goto="{i}" aria-label="{i+1} av {len(items)}"'
         f'{" aria-current=\"true\"" if i == 0 else ""}></button>' for i in range(len(items)))
     return (f'<div class="kar" data-kar aria-roledescription="carousel" aria-label="{e(label)}">\n'
             f'        <div class="kar__spor" tabindex="0">{kort}</div>\n'
+            f'        <button type="button" class="kar__pil kar__pil--forrige is-borte" data-kar-prev aria-label="Forrige" data-i18n-label="kar.prev">{_PIL.format(d="M15 5l-7 7 7 7")}</button>\n'
+            f'        <button type="button" class="kar__pil kar__pil--neste" data-kar-next aria-label="Neste" data-i18n-label="kar.next">{_PIL.format(d="M9 5l7 7-7 7")}</button>\n'
+            f'        <p class="kar__hint" aria-hidden="true" hidden>{_HAAND}<span data-i18n="kar.hint">Sveip for å se mer</span></p>\n'
             f'        <div class="kar__styring">\n'
-            f'          <button type="button" class="kar__pil" data-kar-prev aria-label="Forrige" data-i18n-label="kar.prev">‹</button>\n'
             f'          <div class="kar__prikker">{prikker}</div>\n'
-            f'          <button type="button" class="kar__pil" data-kar-next aria-label="Neste" data-i18n-label="kar.next">›</button>\n'
             f'        </div>\n      </div>')
 
 
@@ -95,63 +134,10 @@ def story_section():
             '    </div>\n  </section>\n')
 
 
-# nøkkel, lenke, stikkord (pille), tittel, undertekst, bilde, alt-tekst.
-# Bildene er valgt uten synlig alkohol: Tønsberg har fått advarsel før, og
-# kortene ligger på forsiden der de treffer alle.
-# (nøkkel, side, stikkord, tittel, undertekst, bilde, alt-tekst) – norsk og engelsk.
-# Kortene sto lenge med norsk tekst også i den engelske utgaven, fordi de ble satt opp
-# med 'en': samme norske streng. Begge språk står nå side om side her.
-ANLEDNINGER = [
-    ('lunsj',      'lunsj',
-     ('Fra kl. 11', 'From 11.00'),
-     ('Lunsj', 'Lunch'),
-     ('Samme burgere som om kvelden, raskt nok til en times pause.',
-      'The same burgers as in the evening, fast enough for an hour off.'),
-     '/assets/img/hero-lunsj.jpg',
-     ('Gjester på uteserveringen en lys ettermiddag', 'Guests on the terrace on a bright afternoon')),
-    ('julebord',   'julebord',
-     ('Nov og des', 'Nov and Dec'),
-     ('Julebord', 'Christmas parties'),
-     ('Burgere i stedet for ribbe. Grupper over 8, 7 i Tønsberg.',
-      'Burgers instead of pork belly. Groups over 8, or 7 in Tønsberg.'),
-     '/assets/img/hero-julebord.jpg',
-     ('Spisesalen på Kverneriet Tønsberg', 'The dining room at Kverneriet Tønsberg')),
-    ('selskap',    'selskap',
-     ('Fra 8 personer', 'From 8 people'),
-     ('Selskap og grupper', 'Parties and groups'),
-     ('Langbord til gjengen, barnemeny til de små. Opptil 30–40 personer.',
-      'A long table for the group, a kids menu for the little ones. Up to 30–40 people.'),
-     '/assets/img/hero-selskap.jpg',
-     ('Gjester ved bordene på uteserveringen', 'Guests at the tables on the terrace')),
-    ('latenight',  'late-night',
-     ('Til sent', 'Until late'),
-     ('Late night', 'Late night'),
-     ('Etter kino, etter kampen. Drop-in-bord.',
-      'After the cinema, after the match. Walk-in tables.'),
-     '/assets/img/ln-burger.jpg',
-     ('Burger servert sent på kvelden', 'A burger served late in the evening')),
-    ('middag',     'middag',
-     ('Hver kveld', 'Every evening'),
-     ('Middag', 'Dinner'),
-     ('Tre dagers fries, kjøtt vi kverner selv, og god tid.',
-      'Three-day fries, beef we grind ourselves, and time to linger.'),
-     '/assets/img/index-hero.jpg',
-     ('Burger fra Kverneriet på tallerken', 'A Kverneriet burger on the plate')),
-    # Take-away og gavekort lå her før, men har fått egne seksjoner rett under
-    # karusellen (22.10.2026). To like kort med samme bilde og samme lenke rett
-    # over seksjonene de peker til, gir bare to steder å dele klikkene på.
-]
-
-
 def occasions_section():
-    """Anledninger – samme karusellkomponent som over (ønske fra Kverneriet 21.10.2026)."""
-    items = [{'key': k, 'href': h,
-              'title': {'no': t[0], 'en': t[1]},
-              'sub': {'no': b[0], 'en': b[1]},
-              'stikkord': {'no': s[0], 'en': s[1]},
-              'image': img, 'alt': {'no': alt[0], 'en': alt[1]},
-              'lenketekst': {'no': 'Les mer', 'en': 'Read more'}}
-             for k, h, s, t, b, img, alt in ANLEDNINGER]
+    """Den andre karusellen (ønske fra Kverneriet 21.10.2026). Kortene lå lenge fast her i koden.
+    Nå kommer de fra «Karusellene på forsiden» i Sanity som den første (Viktor 23.11.2026)."""
+    items = kv.site_copy().get('occasionCards') or []
     G.add('home.occEyebrow', 'Lunsj, kveld og fest', 'Lunch, evening and celebration')
     G.add('home.occTitle', 'Anledninger', 'Occasions')
     return ('  <section class="section section--flush-top" id="anledninger">\n    <div class="wrap">\n'

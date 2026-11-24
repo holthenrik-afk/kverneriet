@@ -11,6 +11,22 @@ os.chdir(kv.ROOT)
 V = kv.venues(); ORG = V['org']
 e = kv.esc
 
+def pdf_lenke(url, cls, i18n, tekst, spor=''):
+    """Knapp til en PDF fra Sanity (Restauranter → Drikkemeny og barnemeny). Tom streng når PDF-en mangler,
+    så en restaurant uten PDF ikke får en død knapp."""
+    if not url: return ''
+    spor = f' data-track="{spor}"' if spor else ''
+    return f'<a class="{cls}" href="{e(url)}" target="_blank" rel="noopener"{spor} data-i18n="{i18n}">{tekst}</a>'
+
+def pdf_blokk(v):
+    """«Menyer i PDF» i kontaktkortet. Forsvinner helt når restauranten verken har drikke- eller barnemeny."""
+    knapper = [k for k in (pdf_lenke(v['menuPdf'].get('drinks'), 'btn btn--ghost btn--sm btn--block', 'practical.drinks', 'Drikkemeny (PDF)'),
+                           pdf_lenke(v['menuPdf'].get('kids'), 'btn btn--ghost btn--sm btn--block', 'practical.kids', 'Barnemeny (PDF)')) if k]
+    if not knapper: return ''
+    linjer = ''.join(f'          {k}\n' for k in knapper)
+    return ('        <h3 class="display-4" style="margin-top:var(--space-5)" data-i18n="practical.pdfs">Menyer i PDF</h3>\n'
+            f'        <div class="stack-2" style="margin-top:var(--space-3)">\n{linjer}        </div>\n')
+
 # Om-tekster, bilder og slagord per restaurant ligger i content/venues.json under «copy» (redigeres i Sanity).
 def copy_of(v):
     c = v['copy']
@@ -30,6 +46,7 @@ def hours_block(v):
     return f'''        <div class="stack-6" style="margin-top:var(--space-5)">
           {chrome.hours_table(v)}
           <p class="caption" data-i18n="{v['slug']}.lunch">Lunsj serveres {e(v['lunch'])}. Hele menyen fra åpning.</p>
+          <p>{chrome.hours_link()}</p>
         </div>'''
 
 # Baren, sted for sted. Bildene er rombilder, ikke produktbilder: alkoholloven §9-2
@@ -102,7 +119,8 @@ def bar_section(v):
         <p class="lede" style="margin-top:var(--space-5)" data-i18n="{s}.bar1">{e(b['p1'][0])}</p>
         <p style="margin-top:var(--space-4)" data-i18n="{s}.bar2">{e(G._D['no'][f'{s}.bar2'])}</p>
         <div style="margin-top:var(--space-6);display:flex;gap:10px;flex-wrap:wrap">
-          <a class="btn btn--outline btn--md" href="/cocktails/" data-i18n="v.barCta">Mer om baren</a>
+          {pdf_lenke(v['menuPdf'].get('drinks'), 'btn btn--outline btn--md', 'practical.drinks', 'Drikkemeny (PDF)', f'pdf:drikke:bar:{s}')}
+          <a class="btn btn--ghost btn--md" href="/cocktails/" data-i18n="v.barCta">Mer om baren</a>
           <a class="btn btn--ghost btn--md" href="/late-night/" data-i18n="lp.late">Late night</a>
         </div>
       </div>
@@ -180,6 +198,7 @@ def page(v):
         <p style="margin-top:var(--space-4)" data-i18n="{s}.about2">{e(c['about'][1][0])}</p>
         <div style="margin-top:var(--space-6);display:flex;gap:10px;flex-wrap:wrap">
           <a class="btn btn--outline btn--md" href="{kv.url(s + '-menu')}" data-i18n="v.menuCta">Se hele menyen</a>
+          {pdf_lenke(v['menuPdf'].get('drinks'), 'btn btn--outline btn--md', 'practical.drinks', 'Drikkemeny (PDF)', f'pdf:drikke:{s}')}
           <a class="btn btn--ghost btn--md" href="/lunsj/" data-i18n="lp.lunch">Lunsj</a>
           <a class="btn btn--ghost btn--md" href="/selskap/" data-i18n="lp.groups">Selskap og grupper</a>
         </div>
@@ -244,12 +263,7 @@ def page(v):
           <a class="btn btn--ghost btn--sm btn--block" href="mailto:{v['email']}">{v['email']}</a>
           <p class="caption" data-i18n="contact.emailNote">Spørsmål og henvendelser (booking gjøres online)</p>
 {facebook}        </div>
-        <h3 class="display-4" style="margin-top:var(--space-5)" data-i18n="practical.pdfs">Menyer i PDF</h3>
-        <div class="stack-2" style="margin-top:var(--space-3)">
-          <a class="btn btn--ghost btn--sm btn--block" href="{v['menuPdf']['drinks']}" target="_blank" rel="noopener" data-i18n="practical.drinks">Drikkemeny (PDF)</a>
-          <a class="btn btn--ghost btn--sm btn--block" href="{v['menuPdf']['kids']}" target="_blank" rel="noopener" data-i18n="practical.kids">Barnemeny (PDF)</a>
-        </div>
-      </div>
+{pdf_blokk(v)}      </div>
     </div>
   </section>
 

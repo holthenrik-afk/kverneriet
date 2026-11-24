@@ -279,8 +279,14 @@ def patch_index():
                f'<p class="lede" data-i18n="home.lede">{e(G._D["no"]["home.lede"])}</p>', s, count=1, flags=re.S)
     G.add('home.hoursNote', 'Åpningstider, meny og booking på hver restaurantside.', 'Opening hours, menu and booking on each restaurant page.')
 
-    # Take-away hører ikke hjemme blant det første gjesten ser (ønske fra Kverneriet 24.09.2026)
+    # «Bestill take-away» står ved siden av «Book bord» og «Se menyen» øverst, og åpner samme vindu som
+    # take-away-kortet i karusellen (Viktor 23.11.2026). I september ville de ha den bort, nå tilbake.
     s = re.sub(r'\s*<button class="btn btn--solid btn--lg" type="button" data-order-open data-track="cta:takeaway"[^>]*>[^<]*</button>', '', s, count=1)
+    s = re.sub(r'\n[ \t]*<button class="btn btn--outline btn--lg" type="button" data-order-open data-track="cta:hero:takeaway"[^>]*>[^<]*</button>', '', s)
+    s, n = re.subn(r'(<div class="hero-home__cta">.*?<a class="btn btn--outline btn--lg" href="/meny/" data-i18n="act.seeMenu">[^<]*</a>)',
+                   lambda m: m.group(1) + '\n        <button class="btn btn--outline btn--lg" type="button" data-order-open data-track="cta:hero:takeaway" data-i18n="act.order">Bestill take-away</button>',
+                   s, count=1, flags=re.S)
+    if n != 1: raise SystemExit('build: fant ikke knappene i heroen')
     # Triptych: riktige alt-tekster og stedslinjer fra venues.json
     s = s.replace('alt="Kyllingburger fra Kverneriet Majorstua"', 'alt="Blå bar og grønne fløyelsbenker på Kverneriet Majorstua"')
     s = s.replace('alt="Uteserveringen på bryggekanten i Tønsberg"', 'alt="Bryggeterrassen til Kverneriet Tønsberg med kanalen bak"')
@@ -343,6 +349,11 @@ def patch_takeaway():
     s = s.replace('\n</main>', '\n' + faq.section(faq.takeaway_faq()) + '</main>', 1)
     s = s.replace('<html lang="no">', '<html lang="nb">')
     s = add_gen_script(s)
+    # Når kan jeg hente? Lenke til åpningstidene under bestillingsknappen nederst (Viktor 23.11.2026)
+    s = re.sub(r'\n[ \t]*<p class="ta-tider"[^>]*>.*?</p>', '', s)
+    s, n = re.subn(r'(<a class="btn btn--primary btn--lg" href="#majorstua" data-order-open data-track="cta:takeaway" data-i18n="act.order">[^<]*</a>\n[ \t]*</div>)',
+                   lambda m: m.group(1) + f'\n        <p class="ta-tider" style="margin-top:var(--space-4)">{chrome.hours_link()}</p>', s, count=1)
+    if n != 1: raise SystemExit('build: fant ikke bestillingsknappen nederst på take-away-siden')
     # Restaurantnavnene i bestillingskortet lenker til restaurantsidene
     for v in V['venues']:
         label = f'{v["name"]}, {v["city"]}' if v['city'] != v['name'] else v['name']

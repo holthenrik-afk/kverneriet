@@ -33,8 +33,10 @@ def header(active=None, menu_href='/meny/'):
     </div>
     <nav class="mobile-panel" id="mobile-panel" aria-label="Hovedmeny">
       <p class="mobile-panel__gruppe" data-i18n="nav.venues">Restauranter</p>
-{panel}      <p class="mobile-panel__gruppe" data-i18n="nav.eat">Mat og drikke</p>
+{panel}      <a href="/apningstider/" data-i18n="foot.hours">Åpningstider</a>
+      <p class="mobile-panel__gruppe" data-i18n="nav.eat">Mat og drikke</p>
       <a href="{menu_href}" data-i18n="act.menu">Meny</a>
+      <a href="/meny/#drikkemeny" data-i18n="nav.drinks">Drikkemeny</a>
       <a href="/fries/" data-i18n="lp.fries">Fries</a>
       <a href="/soft-serve/" data-i18n="lp.softserve">Soft serve</a>
       <a href="/lunsj/" data-i18n="lp.lunch">Lunsj</a>
@@ -44,6 +46,7 @@ def header(active=None, menu_href='/meny/'):
       <p class="mobile-panel__gruppe" data-i18n="nav.occasions">Anledninger</p>
       <a href="/julebord/" data-i18n="lp.xmas">Julebord</a>
       <a href="/selskap/" data-i18n="lp.groups">Selskap og grupper</a>
+      <a href="/packages/" data-i18n="lp.packages">Selskapsmenyer</a>
       <a href="/late-night/" data-i18n="lp.late">Late night</a>
       <p class="mobile-panel__gruppe" data-i18n="nav.more">Mer</p>
       <a href="/om/" data-i18n="nav.about">Om Kverneriet</a>
@@ -98,6 +101,12 @@ def special_hours_block(v):
     return (f'<div class="timer-avvik"><p class="timer-avvik__tittel" id="avvik-{v["slug"]}" data-i18n="{tk}">{kv.esc(G._D["no"][tk])}</p>'
             f'<table class="timer timer--avvik" aria-labelledby="avvik-{v["slug"]}"><tbody>{rows}</tbody></table></div>')
 
+def hours_link(cls='dognet__lenke'):
+    """Lenke til /apningstider/, der alle tidene står samlet (Viktor 23.11.2026). Brukes på sidene om
+    lunsj, middag, baren og late night, så gjesten slipper å lete på hver restaurantside."""
+    G.add('hours.all', 'Se alle åpningstider', 'See all opening hours')
+    return f'<a class="{cls}" href="{kv.url("apningstider")}" data-i18n="hours.all">Se alle åpningstider</a>'
+
 def hours_summary(v):
     """Kort åpningstid-linje til footeren: 'Kjøkken man 16–21, tir–fre 11–22, lør 12–22, søn 12–21'."""
     parts = [f'{kv.day_range(h["days"])} {kv.hhmm(h["opens"])}–{kv.hhmm(h["closes"])}' for h in v['hours']['kitchen']]
@@ -110,7 +119,7 @@ def footer(menu_href='/meny/'):
         cols += (f'    <div class="site-footer__venue">\n'
                  f'      <a class="kv-eyebrow" href="{kv.url(v["slug"])}">{kv.esc(v["fullName"])}</a>\n'
                  f'      <p>{kv.esc(a["street"])}, {a["postalCode"]} {kv.esc(a["city"])}</p>\n'
-                 f'      <p><a href="tel:{ORG["telephone"]}">{ORG["telephoneDisplay"]}</a> · <a href="{kv.url(v["slug"])}#practical" data-i18n="foot.hours">Åpningstider</a> · <a href="{kv.url(v["slug"] + "-menu")}" data-i18n="act.menu">Meny</a></p>\n'
+                 f'      <p><a href="tel:{ORG["telephone"]}">{ORG["telephoneDisplay"]}</a> · <a href="{kv.url("apningstider")}#{v["slug"]}" data-i18n="foot.hours">Åpningstider</a> · <a href="{kv.url(v["slug"] + "-menu")}" data-i18n="act.menu">Meny</a></p>\n'
                  f'    </div>\n')
     return f'''<footer class="site-footer">
   <div class="site-footer__venues">
@@ -118,6 +127,7 @@ def footer(menu_href='/meny/'):
   <div class="site-footer__row">
     <span class="kv-eyebrow">Kverneriet &copy; 2026</span>
     <span class="pipe" aria-hidden="true">|</span><a href="{menu_href}" data-i18n="act.menu">Meny</a>
+    <span class="pipe" aria-hidden="true">|</span><a href="/apningstider/" data-i18n="foot.hours">Åpningstider</a>
     <span class="pipe" aria-hidden="true">|</span><a href="/takeaway/" data-i18n="act.takeaway">Take-away</a>
     <span class="pipe" aria-hidden="true">|</span><a href="/fries/" data-i18n="lp.fries">Fries</a>
     <span class="pipe" aria-hidden="true">|</span><a href="/soft-serve/" data-i18n="lp.softserve">Soft serve</a>
@@ -126,6 +136,7 @@ def footer(menu_href='/meny/'):
     <span class="pipe" aria-hidden="true">|</span><a href="/cocktails/" data-i18n="lp.cocktails">Cocktails</a>
     <span class="pipe" aria-hidden="true">|</span><a href="/julebord/" data-i18n="lp.xmas">Julebord</a>
     <span class="pipe" aria-hidden="true">|</span><a href="/selskap/" data-i18n="lp.groups">Selskap og grupper</a>
+    <span class="pipe" aria-hidden="true">|</span><a href="/packages/" data-i18n="lp.packages">Selskapsmenyer</a>
     <span class="pipe" aria-hidden="true">|</span><a href="/late-night/" data-i18n="lp.late">Late night</a>
 {blog_link('    <span class="pipe" aria-hidden="true">|</span><a href="/blogg/" data-i18n="blog.title">Blogg</a>')}    <span class="pipe" aria-hidden="true">|</span><a href="/om/" data-i18n="nav.about">Om Kverneriet</a>
     <span class="pipe" aria-hidden="true">|</span><a href="/sporsmal/" data-i18n="nav.faq">Spørsmål og svar</a>
@@ -222,6 +233,8 @@ def bg_video(navn, toning=True, plakat=None, cls=''):
 
 G.add('nav.venues', 'Restauranter', 'Restaurants')
 G.add('nav.eat', 'Mat og drikke', 'Food and drink')
+G.add('nav.drinks', 'Drikkemeny', 'Drinks menu')
+G.add('lp.packages', 'Selskapsmenyer', 'Set menus for groups')
 G.add('nav.occasions', 'Anledninger', 'Occasions')
 G.add('nav.more', 'Mer', 'More')
 G.add('nav.about', 'Om Kverneriet', 'About Kverneriet')

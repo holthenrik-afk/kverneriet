@@ -32,6 +32,9 @@ PAGES = {
     'kontakt':    ('kontakt/index.html',        '/kontakt/'),
     'maten':      ('maten/index.html',          '/maten/'),
     'personvern': ('personvern/index.html',     '/personvern/'),
+    'apningstider': ('apningstider/index.html', '/apningstider/'),
+    # /packages/ var en viderekobling til /selskap/. Nå er det selskapsmenyene, som på kverneriet.com (Viktor 23.11.2026).
+    'packages':   ('packages/index.html',       '/packages/'),
 }
 VENUE_SLUGS = ['majorstua', 'solli', 'tonsberg']
 LANDING_SLUGS = ['lunsj', 'middag', 'julebord', 'selskap', 'cocktails', 'late-night', 'fries', 'soft-serve']

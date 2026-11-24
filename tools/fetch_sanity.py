@@ -35,6 +35,43 @@ def special(v):
         out.append(r)
     return out
 
+def pakke(p):
+    """En matpakke slik /packages/ og bookingskjemaet bruker den. Tomme lister og tekster tas ikke med."""
+    d = {'name': p['name'], 'price': p['price'], 'desc': p.get('desc', '')}
+    for k in ('intro', 'introEn'):
+        if (p.get(k) or '').strip(): d[k] = p[k].strip()
+    for k in ('everyone', 'share', 'everyoneEn', 'shareEn'):
+        linjer = [x.strip() for x in p.get(k) or [] if (x or '').strip()]
+        if linjer: d[k] = linjer
+    return d
+
+
+def pakker(fra_sanity, forrige):
+    """Matpakkene fra Sanity, akkurat slik de står i Studio. Det Viktor sletter der, forsvinner fra nettsiden.
+    Er listen tom, beholdes pakkene fra forrige henting."""
+    return [pakke(p) for p in fra_sanity] if fra_sanity else forrige
+
+
+def karusellkort(c):
+    """Et kort fra «Karusellene på forsiden» i samme form som site-copy.json. Kort uten bilde eller
+    overskrift hoppes over, så et halvferdig kort i Studio ikke kan velte forsiden."""
+    foto = c.get('photo') or {}
+    if not foto.get('url') or not (c.get('title') or {}).get('no'): return None
+    lenke = {'book': '#book', 'order': '#order', 'drinks': '#drinks', 'kids': '#kids', 'giftcard': 'giftcard'}.get(c.get('lenke'))
+    if c.get('lenke') == 'side': lenke = c.get('side')
+    if c.get('lenke') == 'url': lenke = c.get('url')
+    if not lenke: return None
+    # Nøkkelen er arrayens _key. Den er unik i listen, også når et kort dupliseres i Studio.
+    d = {'key': c['_key'], 'image': foto['url'], 'alt': {'no': foto.get('alt') or '', 'en': foto.get('alt') or ''},
+         'title': c['title'], 'href': lenke}
+    for k in ('sub', 'stikkord', 'lenketekst'):
+        if (c.get(k) or {}).get('no'): d[k] = c[k]
+    h = c.get('hotspot') or {}
+    if isinstance(h.get('x'), (int, float)) and isinstance(h.get('y'), (int, float)):
+        d['pos'] = f'{round(h["x"] * 100)}% {round(h["y"] * 100)}%'
+    return d
+
+
 def main():
     try:
         settings = q(f'*[_id == "siteSettings"][0] {{ ..., craftItems[] {{ ..., {img("photo")} }} }}')
@@ -49,6 +86,8 @@ def main():
     landing = q(f'*[_type == "landingPage"] {{ ..., {img("heroImage")}, body[] {{ ..., _type == "photo" => {IMG} }} }}')
     posts = q(f'*[_type == "post" && defined(slug.current) && publishedAt <= now()] | order(publishedAt desc) {{ ..., "slug": slug.current, "updatedAt": _updatedAt, {img("mainImage")}, body[] {{ ..., _type == "photo" => {IMG} }} }}')
     faqs = q('*[_type == "faqItem"] | order(order asc) { page, question, answer, order }')
+    kort = f'{{ _key, stikkord, title, sub, lenketekst, lenke, side, url, "hotspot": photo.hotspot{{x, y}}, {img("photo")} }}'
+    karuseller = q(f'*[_id == "frontCarousels"][0] {{ storyCards[] {kort}, occasionCards[] {kort} }}') or {}
 
     # --- venues.json (samme form som før, + copy/seo)
     old = kv.venues(); oldv = {v['slug']: v for v in old['venues']}
@@ -58,7 +97,7 @@ def main():
            'email': settings.get('email') or old['org']['email'], 'founded': settings.get('founded') or old['org']['founded'], 'giftcard': settings.get('giftcard') or old['org']['giftcard'],
            'sameAs': settings.get('sameAs') or old['org']['sameAs'], 'priceRange': settings.get('priceRange') or old['org']['priceRange'],
            'deliveryMarkup': settings.get('deliveryMarkup') or old['org'].get('deliveryMarkup', '15–20 %'),
-           'packages': {'note': settings.get('packagesNote') or old['org']['packages']['note'], 'items': [{'name': p['name'], 'price': p['price'], 'desc': p.get('desc', '')} for p in pk] or old['org']['packages']['items'],
+           'packages': {'note': settings.get('packagesNote') or old['org']['packages']['note'], 'items': pakker(pk, old['org']['packages']['items']),
                         'kids': settings.get('kidsPrice') or old['org']['packages']['kids'], 'kidsNote': settings.get('kidsNote') or old['org']['packages'].get('kidsNote', '')}}
     out_v = []
     for v in venues:
@@ -77,7 +116,7 @@ def main():
             'hours': {'kitchen': [{'days': h['days'], 'opens': h['opens'], 'closes': h['closes']} for h in v.get('kitchen') or []], 'bar': [{'days': h['days'], 'closes': h['closes']} for h in v.get('bar') or []],
                       'special': special(v)},
             'lunch': v.get('lunch', ''), 'channels': {'pickup': (v.get('channels') or {}).get('pickup'), 'wolt': (v.get('channels') or {}).get('wolt'), 'foodora': (v.get('channels') or {}).get('foodora')},
-            'menuPdf': {'drinks': v.get('drinksPdf') or o.get('menuPdf', {}).get('drinks'), 'kids': v.get('kidsPdf') or o.get('menuPdf', {}).get('kids')},
+            'menuPdf': {'drinks': v.get('drinksPdf'), 'kids': v.get('kidsPdf')},  # bare fra Sanity: fjernes en PDF i Studio, forsvinner knappen
             'copy': c, 'seo': o.get('seo', {}),
         })
     json.dump({'_comment': f'Generert av tools/fetch_sanity.py {datetime.date.today().isoformat()} – rediger i Sanity, ikke her.', 'org': org, 'venues': out_v}, open('content/venues.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
@@ -126,6 +165,10 @@ def main():
     for k in ('brandStory', 'aboutTitle', 'heroSub', 'heroLede', 'craftEyebrow', 'craftTitle', 'blogTitle', 'blogIntro'):
         if settings.get(k) and settings[k].get('no'): sc[k] = settings[k]
     if settings.get('aboutParagraphs'): sc['aboutParagraphs'] = [p for p in settings['aboutParagraphs'] if p.get('no')]
+    # Karusellene: er listen tom i Sanity, står kortene i site-copy.json igjen (standarden i repoet).
+    for felt in ('storyCards', 'occasionCards'):
+        kort_ = [k for k in (karusellkort(c) for c in karuseller.get(felt) or []) if k]
+        if kort_: sc[felt] = kort_
     if settings.get('craftItems'):
         sc['craftItems'] = [{'image': (c.get('photo') or {}).get('url') or '/assets/img/craft-grind.jpg', 'alt': (c.get('photo') or {}).get('alt', ''), 'title': c['title'], 'body': c['body']}
                             for c in settings['craftItems'] if c.get('title', {}).get('no')]

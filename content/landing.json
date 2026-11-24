@@ -614,98 +614,53 @@
     "4/5"
    ]
   ],
-  "eyebrow": "Åpent sent · tirsdag–lørdag",
-  "h1": "Late night burger i Oslo",
-  "sub": "Spise sent? Kjøkkenet serverer hele menyen utover kvelden, og baren er åpen etter at kjøkkenet stenger. Du trenger ikke booke.",
+  "eyebrow": "Late Night · tirsdag–lørdag",
+  "h1": "KVELDEN SER LOVENDE UT",
+  "sub": "Funky tunes, noe godt i glasset og en kveld uten altfor mange planer. Kom innom, finn deg en plass og bli sittende litt lenger enn du hadde tenkt.",
   "cta": "book",
   "sec_eyebrow": "Majorstua · Solli · Tønsberg",
-  "h2": "Åpent til sent",
+  "h2": "LIONEL RICHIE VIBES",
   "body": [
    {
-    "_key": "b50",
+    "_key": "3bc6587b53a5",
     "_type": "block",
     "children": [
      {
-      "_key": "s43",
+      "_key": "b68f08d91b1f",
       "_type": "span",
       "marks": [],
-      "text": "Etter kino, etter kampen, etter en lang dag på jobb. På "
-     },
-     {
-      "_key": "s45",
-      "_type": "span",
-      "marks": [
-       "l44"
-      ],
-      "text": "Majorstua"
-     },
-     {
-      "_key": "s46",
-      "_type": "span",
-      "marks": [],
-      "text": " og "
-     },
-     {
-      "_key": "s48",
-      "_type": "span",
-      "marks": [
-       "l47"
-      ],
-      "text": "Solli"
-     },
-     {
-      "_key": "s49",
-      "_type": "span",
-      "marks": [],
-      "text": " får du hele menyen til kjøkkenet stenger, og etterpå kan du bli sittende i baren. Vi har mange drop-in-bord, så du kan godt komme uten å booke."
+      "text": "Det er noe eget med stemningen utover kvelden på Kverneriet. Musikken tar litt mer plass, praten går på kryss og tvers, og det blir stadig vanskeligere å høre på den i gjengen som mener det er på tide å dra hjem."
      }
     ],
-    "markDefs": [
-     {
-      "_key": "l44",
-      "_type": "link",
-      "href": "/majorstua/"
-     },
-     {
-      "_key": "l47",
-      "_type": "link",
-      "href": "/solli/"
-     }
-    ],
+    "markDefs": [],
     "style": "normal"
    },
    {
-    "_key": "b55",
+    "_key": "35d7ad84dffd",
     "_type": "block",
     "children": [
      {
-      "_key": "s51",
+      "_key": "039a6f3ab0c5",
       "_type": "span",
       "marks": [],
-      "text": "Nattmat på Kverneriet betyr burger av kjøtt vi kverner selv, fries som tar tre dager, og en milkshake med 4 cl matchende sprit – eller en øl fra tappen og en cocktail fra baren. I "
-     },
+      "text": "Hos oss er det ikke noe skarpt skille mellom baren og restauranten. Du kan slå deg ned med noe godt i glasset, enten det er ved bardisken eller ved et av bordene i restauranten. Det er kanskje nettopp det vi liker med Kverneriet på kveldstid. Det er uformelt, og du trenger ikke gjøre så mye ut av det for å ha en hyggelig kveld."
+     }
+    ],
+    "markDefs": [],
+    "style": "normal"
+   },
+   {
+    "_key": "d4d6ebfec8ac",
+    "_type": "block",
+    "children": [
      {
-      "_key": "s53",
-      "_type": "span",
-      "marks": [
-       "l52"
-      ],
-      "text": "Tønsberg"
-     },
-     {
-      "_key": "s54",
+      "_key": "08d06a1ae9d5",
       "_type": "span",
       "marks": [],
-      "text": " er kjøkkenet og baren også åpne utover kvelden."
+      "text": "Lysene dempes, musikken skrus opp et hakk, og plutselig har det gått et par timer. Kanskje var planen bare å ta én drink. Men noen ganger er det jo nettopp de kveldene man ikke planlegger så nøye, som blir de beste."
      }
     ],
-    "markDefs": [
-     {
-      "_key": "l52",
-      "_type": "link",
-      "href": "/tonsberg/"
-     }
-    ],
+    "markDefs": [],
     "style": "normal"
    }
   ],
@@ -713,15 +668,15 @@
   "facts": [
    [
     "Baren",
-    "Åpen etter at kjøkkenet stenger. Tidene står under."
+    "Nyt noe godt i glasset, også etter at kjøkkenet har stengt."
    ],
    [
-    "Make it grown-up",
-    "Milkshake med 4 cl sprit, +80 kr"
+    "FUNKY TUNES",
+    "Musikken tar litt mer plass utover kvelden."
    ],
    [
-    "Drop-in",
-    "Mange bord uten booking"
+    "ALKOHOLFRITT?",
+    "Vi har et stort utvalg av alkoholfrie øl og drinker."
    ]
   ],
   "facts_note": "Alle tidene per restaurant står i åpningstidene under.",
@@ -747,8 +702,8 @@
     "Julebord"
    ]
   ],
-  "seoTitle": "Late night burger i Oslo – åpent til sent | Kverneriet",
-  "seoDescription": "Spise sent i Oslo? Kjøkkenet på Majorstua og Solli serverer hele menyen utover kvelden, og baren holder åpent lenger. Drop-in.",
+  "seoTitle": "Late night vibes – åpent til sent | Kverneriet",
+  "seoDescription": "Funky tunes, noe godt i glasset og en kveld uten altfor mange planer. Kom innom, finn deg en plass og bli sittende litt lenger enn du hadde tenkt.",
   "img": "https://cdn.sanity.io/images/u0hod2sg/production/28b41d48b45671881998741503d43c235374103d-2000x2994.jpg",
   "hours": true
  },

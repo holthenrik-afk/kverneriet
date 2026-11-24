@@ -22,12 +22,14 @@ python3 -m http.server 4173
 | `/takeaway/` | `takeaway/index.html` | håndskrevet + `tools/build.py` |
 | `/lunsj/`, `/middag/`, `/julebord/`, `/selskap/`, `/cocktails/`, `/late-night/` | `<slug>/index.html` | `tools/build_landing.py` |
 | `/blogg/`, `/blogg/<slug>/` | `blogg/…/index.html` | `tools/build_blog.py` fra Sanity («Blogginnlegg») |
+| `/apningstider/` | `apningstider/index.html` | `tools/build_info.py` fra `content/venues.json` (alle åpningstidene samlet, lenket fra lunsj, middag, bar, late night og bunnlinjen) |
+| `/packages/` | `packages/index.html` | `tools/build_info.py`, selskapsmenyene fra Innstillinger → Selskap og pakker (var viderekobling til `/selskap/` før 24.11.2026) |
 
-Strukturen ble lagt om 16.09.2026 for at ingen adresser kverneriet.com rangerer på i dag (`/majorstua/`, `/solli/menu/` osv.) skal gå tapt ved lansering. Gamle adresser (`.html`, `/packages/`, `/giftcard/`) viderekobles på to måter: `_redirects` for Netlify/Cloudflare Pages, og HTML-stubber med meta refresh + canonical for GitHub Pages og andre verter uten viderekobling på serveren. Begge genereres fra samme tabell i `tools/seo_head.py`.
+Strukturen ble lagt om 16.09.2026 for at ingen adresser kverneriet.com rangerer på i dag (`/majorstua/`, `/solli/menu/` osv.) skal gå tapt ved lansering. Gamle adresser (`.html`, `/giftcard/`) viderekobles på to måter: `_redirects` for Netlify/Cloudflare Pages, og HTML-stubber med meta refresh + canonical for GitHub Pages og andre verter uten viderekobling på serveren. Begge genereres fra samme tabell i `tools/seo_head.py`.
 
 ## Hosting på GitHub Pages
 
-Repoet er klart for GitHub Pages: `.nojekyll` (ingen Jekyll-behandling), `CNAME` (kverneriet.com), `404.html`, HTML-stubber på de gamle adressene (`majorstua.html`, `/packages/`, `/giftcard/` …) og en workflow i `.github/workflows/pages.yml` som publiserer alt unntatt `tools/` og README ved hvert push til `main`.
+Repoet er klart for GitHub Pages: `.nojekyll` (ingen Jekyll-behandling), `CNAME` (kverneriet.com), `404.html`, HTML-stubber på de gamle adressene (`majorstua.html`, `/giftcard/` …) og en workflow i `.github/workflows/pages.yml` som publiserer alt unntatt `tools/` og README ved hvert push til `main`.
 
 1. Lag et tomt repo på GitHub (privat eller offentlig) og push:
    ```bash
@@ -62,7 +64,7 @@ Webhooken starter `workflow_dispatch` på `pages.yml`. Det krever et token som b
    - URL: `https://api.github.com/repos/holthenrik-afk/kverneriet/actions/workflows/pages.yml/dispatches`
    - Dataset: `production`
    - Trigger on: Create, Update og Delete
-   - Filter: `_type in ["siteSettings", "venue", "menu", "pressItem", "landingPage", "post", "faqItem"] || (_type == "siteText" && delta::changedAny((no, en)))`
+   - Filter: `_type in ["siteSettings", "frontCarousels", "venue", "menu", "pressItem", "landingPage", "post", "faqItem"] || (_type == "siteText" && delta::changedAny((no, en)))`
    - Projection: `{"ref": "main"}` (blir selve body-en i kallet)
    - Status: Enabled. HTTP method: POST.
    - HTTP headers: `Authorization` = `Bearer <tokenet>` og `Accept` = `application/vnd.github+json`
@@ -80,6 +82,10 @@ Sanity prøver ikke på nytt når GitHub svarer med en 4xx-feil. Er tokenet slet
 **Endret tekst lokalt?** `python3 tools/sanity_push.py` skyver tekstfeltene i `content/site-copy.json` og `content/venues.json` opp til Sanity uten å røre bildene. Motsatt vei går `tools/fetch_sanity.py`. Sanity er kilden, så push før du henter.
 
 **Lokalt:** `cd studio-kverneriet && npm run dev` åpner Studio på localhost:3333. `npx sanity deploy` publiserer ny Studio-versjon (etter endringer i `schemaTypes/`). Første innlasting av dagens innhold ble gjort med `tools/sanity_seed.py` + `sanity dataset import` (21.09.2026); scriptet kan kjøres igjen med `--replace` for å nullstille.
+
+**Karusellene på forsiden:** kortene i begge karusellene redigeres i Studio under «Karusellene på forsiden» (dokumentet `frontCarousels`): bilde, stikkord, overskrift, tekst, lenketekst og hva kortet gjør (booking, take-away, drikke- eller barnemenyene, en side eller en annen lenke). Rekkefølgen i listen er rekkefølgen på siden. Er listene tomme i Sanity, brukes `storyCards` og `occasionCards` i `content/site-copy.json`. Første innlegging gjøres med `npx sanity exec scripts/karuseller.ts --with-user-token` (stopper hvis dokumentet finnes). Tekstene på kortene står ikke under «Tekster på nettsiden», og `tools/site_texts.py` hopper over nøklene `story.*` og `occ.*`.
+
+**Drikke- og barnemenyene:** PDF-ene lastes opp på hver restaurant under «Drikkemeny og barnemeny». De står på restaurantsiden, menysiden og på `/meny/#drikkemeny` og `/meny/#barnemeny`.
 
 **Bloggen:** innlegg av typen «Blogginnlegg» bygges til `/blogg/` og `/blogg/<slug>/` med BlogPosting-markup. Lenken «Blogg» i meny og footer vises først når det finnes minst ett publisert innlegg.
 

@@ -37,17 +37,24 @@ export const siteSettings = defineType({
     defineField({name: 'priceRange', title: 'Prisnivå (tekst)', type: 'string', description: 'F.eks. «kr 84–369»', group: 'contact'}),
     defineField({name: 'deliveryMarkup', title: 'Påslag hjemlevering (tekst)', type: 'string', description: 'F.eks. «15–20 %»', group: 'contact'}),
     defineField({name: 'packagesNote', title: 'Regel for selskap', type: 'string', group: 'packages'}),
-    defineField({name: 'packages', title: 'Matpakker', type: 'array', of: [{type: 'packageItem'}], group: 'packages'}),
+    defineField({name: 'packages', title: 'Matpakker', type: 'array', of: [{type: 'packageItem'}], group: 'packages',
+      description: 'Står på /packages/, i bookingskjemaet og på selskapssidene. Dra for å endre rekkefølgen.'}),
     defineField({name: 'kidsPrice', title: 'Barnemeny ved selskap (kr)', type: 'number', group: 'packages'}),
     defineField({name: 'kidsNote', title: 'Merknad barnemeny', type: 'string', group: 'packages'}),
     defineField({name: 'heroSub', title: 'Den lille linjen over overskriften på forsiden', description: 'Står over «Handcrafted burgers». Brukes også av Google, så «burgerrestaurant» og stedene bør være med.', type: 'localizedString', group: 'hero'}),
     defineField({name: 'heroLede', title: 'Ingress i toppen av forsiden', type: 'localizedText', group: 'hero'}),
     defineField({name: 'brandStory', title: 'Kort om Kverneriet (brukes i søk og AI-svar)', type: 'localizedText', group: 'story'}),
-    defineField({name: 'aboutTitle', title: 'Tittel på om-seksjonen (forsiden)', type: 'localizedString', group: 'story'}),
+    // Tittelen og de to overskriftene i «Slik jobber vi» endres nå under Tekster på nettsiden → Forsiden, der resten av
+    // forsiden ligger (Viktor 23.11.2026). Feltene her er standardteksten og står igjen så den ikke forsvinner.
+    defineField({name: 'aboutTitle', title: 'Tittel på om-seksjonen (forsiden)', type: 'localizedString', group: 'story', readOnly: true,
+      description: 'Endres under Tekster på nettsiden → Forsiden.'}),
     defineField({name: 'aboutParagraphs', title: 'Om Kverneriet – avsnitt', type: 'array', of: [{type: 'localizedText'}], group: 'story'}),
-    defineField({name: 'craftEyebrow', title: 'Liten linje over «Slik jobber vi»', type: 'localizedString', group: 'craft'}),
-    defineField({name: 'craftTitle', title: 'Tittel på seksjonen', type: 'localizedString', group: 'craft'}),
-    defineField({name: 'craftItems', title: 'Kort', type: 'array', of: [{type: 'craftItem'}], group: 'craft'}),
+    defineField({name: 'craftEyebrow', title: 'Liten linje over «Slik jobber vi»', type: 'localizedString', group: 'craft', readOnly: true,
+      description: 'Endres under Tekster på nettsiden → Forsiden.'}),
+    defineField({name: 'craftTitle', title: 'Tittel på seksjonen', type: 'localizedString', group: 'craft', readOnly: true,
+      description: 'Endres under Tekster på nettsiden → Forsiden.'}),
+    defineField({name: 'craftItems', title: 'Kort', type: 'array', of: [{type: 'craftItem'}], group: 'craft',
+      description: 'Kortene på /maten/. De tre første står også på forsiden.'}),
     defineField({name: 'blogTitle', title: 'Tittel på bloggsiden', type: 'localizedString', group: 'blog'}),
     defineField({name: 'blogIntro', title: 'Innledning på bloggsiden', type: 'localizedText', group: 'blog'}),
     defineField({
@@ -61,6 +68,33 @@ export const siteSettings = defineType({
   preview: {prepare: () => ({title: 'Innstillinger'})},
 })
 
+// Karusellene på forsiden (Viktor 23.11.2026): kortene dras i den rekkefølgen de skal stå.
+// Tekstene på kortene ligger her og ikke under Tekster på nettsiden, så hvert kort har ett sted.
+export const frontCarousels = defineType({
+  name: 'frontCarousels',
+  title: 'Karusellene på forsiden',
+  type: 'document',
+  fields: [
+    defineField({
+      name: 'storyCards',
+      title: 'Første karusell',
+      description: 'Under «Dagen hos Kverneriet» (i dag «Hva skjer\'a?»). Dra kortene for å bytte rekkefølge. Overskriften over karusellen endrer du under Tekster på nettsiden → Forsiden.',
+      type: 'array',
+      of: [{type: 'carouselCard'}],
+      validation: (r) => r.min(1),
+    }),
+    defineField({
+      name: 'occasionCards',
+      title: 'Andre karusell',
+      description: 'Under restaurantene (i dag «Noe på gang?»). Dra kortene for å bytte rekkefølge.',
+      type: 'array',
+      of: [{type: 'carouselCard'}],
+      validation: (r) => r.min(1),
+    }),
+  ],
+  preview: {prepare: () => ({title: 'Karusellene på forsiden'})},
+})
+
 export const venue = defineType({
   name: 'venue',
   title: 'Restaurant',
@@ -68,6 +102,7 @@ export const venue = defineType({
   groups: [
     {name: 'basic', title: 'Grunnlag', default: true},
     {name: 'hours', title: 'Åpningstider'},
+    {name: 'pdf', title: 'Drikkemeny og barnemeny'},
     {name: 'booking', title: 'Booking og take-away'},
     {name: 'content', title: 'Tekst og bilder'},
   ],
@@ -129,8 +164,10 @@ export const venue = defineType({
         defineField({name: 'foodora', title: 'Foodora', type: 'url'}),
       ],
     }),
-    defineField({name: 'drinksPdf', title: 'Drikkemeny (PDF)', type: 'file', options: {accept: 'application/pdf'}, group: 'booking'}),
-    defineField({name: 'kidsPdf', title: 'Barnemeny (PDF)', type: 'file', options: {accept: 'application/pdf'}, group: 'booking'}),
+    defineField({name: 'drinksPdf', title: 'Drikkemeny (PDF)', type: 'file', options: {accept: 'application/pdf'}, group: 'pdf',
+      description: 'Last opp ny drikkemeny og trykk Publish. Den vises på restaurantsiden, på menysiden og på /meny/#drikkemeny, som «Se cocktailmenyen» på forsiden går til.'}),
+    defineField({name: 'kidsPdf', title: 'Barnemeny (PDF)', type: 'file', options: {accept: 'application/pdf'}, group: 'pdf',
+      description: 'Vises på menysiden og på /meny/#barnemeny.'}),
     defineField({name: 'heroImage', title: 'Toppbilde', type: 'photo', group: 'content'}),
     defineField({name: 'heroSub', title: 'Undertekst i toppen', type: 'localizedString', group: 'content'}),
     defineField({name: 'slogan', title: 'Slagord', type: 'localizedString', group: 'content'}),

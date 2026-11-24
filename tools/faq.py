@@ -86,8 +86,8 @@ def kids_answer(v, lang):
     if items:
         lo = min(int(re.search(r'\d+', i['price']).group()) for i in items); hi = max(int(re.search(r'\d+', i['price']).group()) for i in items)
         names = ', '.join(i['name'] for i in items)
-        if lang == 'no': return f'Ja. Barnemenyen har {names} ({lo}–{hi} kr). <a href="{pdf}" rel="noopener" target="_blank">Se barnemenyen (PDF)</a>.'
-        return f'Yes. The kids menu has {names} (NOK {lo}–{hi}). <a href="{pdf}" rel="noopener" target="_blank">See the kids menu (PDF)</a>.'
+        if lang == 'no': return f'Ja. Barnemenyen har {names} ({lo}–{hi} kr).' + (f' <a href="{pdf}" rel="noopener" target="_blank">Se barnemenyen (PDF)</a>.' if pdf else '')
+        return f'Yes. The kids menu has {names} (NOK {lo}–{hi}).' + (f' <a href="{pdf}" rel="noopener" target="_blank">See the kids menu (PDF)</a>.' if pdf else '')
     if lang == 'no': return f'Ved selskapsbooking tilbyr vi barnemeny til {PK["kids"]} kr for gjester under 12. Ellers finner du barnevennlige retter som fries, chicken tenders og soft serve på menyen – spør oss, så hjelper vi.'
     return f'For group bookings we offer a kids menu at NOK {PK["kids"]} for guests under 12. Otherwise the menu has child-friendly options like fries, chicken tenders and soft serve – just ask.'
 
@@ -177,7 +177,7 @@ def _landing_faq(slug):
             ('faq.sel.size', 'Hvor stor må gruppen være?', 'Grupper over 8 (7 i Tønsberg) booker som selskap og velger matpakke for bordet. Mindre grupper booker online som vanlig, eller kommer innom – vi har mange drop-in-bord.',
              'How big does the group need to be?', 'Groups larger than 8 (7 in Tønsberg) book as a party and choose a food package for the table. Smaller groups book online as usual, or just drop in – we keep plenty of walk-in tables.'),
             ('faq.sel.packages', 'Hva inneholder matpakkene?', ' '.join(f'{p["name"]} ({p["price"]} kr): {p["desc"]}' for p in PK['items']),
-             'What is in the food packages?', 'Burger Package (NOK 429): a 150 g burger of your choice for everyone, the table shares thin- and thick-cut fries (original, truffle & parsley, parmesan & parsley) and a selection of dips. Dinner Package (NOK 579): truffled tater tots and hot wings to share, then a burger of your choice with fries and dips. Full Package (NOK 779): chili cheese balls, truffled tater tots, hot wings and romaine salad to share, a burger of your choice with fries and dips, and the chef’s dessert.'),
+             'What is in the food packages?', ' '.join(f'{p["name"]} (NOK {p["price"]}): {p.get("introEn") or p["desc"]}' for p in PK['items'])),
             ('faq.sel.kids', 'Kan barn være med?', f'Selvfølgelig. Barnemeny til {PK["kids"]} kr for gjester under 12 – hamburger med fries, chicken tenders med fries eller ostetoast.',
              'Can children come?', f'Of course. Kids menu at NOK {PK["kids"]} for guests under 12 – a hamburger with fries, chicken tenders with fries, or a ham and cheese toastie.'),
             ('faq.sel.how', 'Hvordan booker vi?', 'Trykk «Send gruppeforespørsel», velg restaurant og fyll inn antall, dato og tidsrom. Vi svarer på e-post, og bordet er bekreftet når du har fått bekreftelsen.',

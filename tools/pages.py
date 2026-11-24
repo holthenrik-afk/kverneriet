@@ -56,6 +56,14 @@ PAGES = {
     title='Kontakt Kverneriet – Majorstua, Solli og Tønsberg',
     desc='Adresse, telefon og e-post til Kverneriet Majorstua, Solli og Tønsberg. Book bord online, send forespørsel om selskap eller julebord, eller ring oss.',
     img='/assets/img/trio-majorstua.jpg'),
+ 'apningstider': dict(
+    title='Åpningstider – Kverneriet Majorstua, Solli og Tønsberg',
+    desc='Når kjøkkenet og baren er åpne på Kverneriet Majorstua, Solli og i Tønsberg. Lunsjtider og endrede åpningstider i jul og høytider.',
+    img='/assets/img/trio-majorstua.jpg'),
+ 'packages': dict(
+    title='Selskapsmenyer for grupper – Kverneriet Oslo og Tønsberg',
+    desc='Selskapsmenyer for grupper på Kverneriet: en burger til hver og fries, dipper og forretter til deling. Majorstua og Solli i Oslo, og Tønsberg.',
+    img='/assets/img/hero-grupper.jpg'),
  'personvern': dict(
     title='Personvern og informasjonskapsler | Kverneriet',
     desc='Hvilke opplysninger Kverneriet samler inn på nettsiden, ved booking og i nyhetsbrevet, hvilke informasjonskapsler vi bruker og hvilke rettigheter du har.',

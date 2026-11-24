@@ -28,6 +28,10 @@ FASTE = [
     ('ta.h1',          'takeaway/index.html', r'(<h1 class="hero-title"[^>]*>)([^<]*)(</h1>)'),
 ]
 
+# Kortene i karusellene redigeres på kortet («Karusellene på forsiden»), se tools/carousel.py.
+# Gamle overstyringer på disse nøklene ble flyttet inn i kortene 24.11.2026 og skal ikke legge seg oppå.
+KORT = re.compile(r'^(story|occ)\.')
+
 _LEDD = re.compile(r"""'([\w.-]+)':\s*('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*")""")
 TILLATTE = {'a', 'b', 'strong', 'em', 'i', 'br'}
 
@@ -68,6 +72,7 @@ def _vask(data, kjente, html_nokler, base):
     ren = {'no': {}, 'en': {}}
     for nokkel, felt in data.items():
         if not isinstance(felt, dict): continue
+        if KORT.match(nokkel): continue
         if nokkel not in kjente:
             print(f'  tekster: hopper over {nokkel}, nøkkelen finnes ikke lenger'); continue
         for sprak in ('no', 'en'):

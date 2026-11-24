@@ -66,7 +66,7 @@ def section():
                   f'            <p data-i18n="{p}.tekst">{e(tekst[0])}</p>\n'
                   f'            <div class="dognet__handling">'
                   f'<button class="btn btn--primary btn--md" type="button" data-book-open data-track="dag:book:{k}" data-i18n="act.book">Book bord</button>'
-                  f'<a class="dognet__lenke" href="{kv.url(side)}" data-i18n="{p}.lenke">{e(lenke[0])}</a></div>\n'
+                  f'<a class="dognet__lenke" href="{kv.url(side)}" data-i18n="{p}.lenke">{e(lenke[0])}</a>{chrome.hours_link()}</div>\n'
                   f'          </div>\n'
                   f'        </div>\n')
     return ('  <section class="section section--flush-top dognet" id="dagen" data-dognet>\n'

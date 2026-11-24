@@ -36,8 +36,8 @@
   }
  ],
  "heroSub": {
-  "no": "Burgerrestaurant i Oslo og Tønsberg",
-  "en": "Burger restaurant in Oslo and Tønsberg"
+  "en": "Burger restaurant in Oslo and Tønsberg",
+  "no": "Burgerrestaurant i Oslo og Tønsberg"
  },
  "heroLede": {
   "en": "We probably make things more complicated than necessary. We grind the beef ourselves, spend three days on the fries and make as much as we can from scratch. We think it is worth it. At Kverneriet you can drop in for lunch, dinner or stay into the evening with seriously good cocktails. Handcrafted burgers, good drinks and people who genuinely care that you have a good time.",
@@ -133,48 +133,48 @@
     "no": "Burger fra Kverneriet på tallerken",
     "en": "A Kverneriet burger on a plate"
    },
+   "stikkord": {
+    "no": "Siden 2013",
+    "en": "Since 2013"
+   },
    "title": {
     "no": "Handcrafted burgers",
     "en": "Handcrafted burgers"
    },
    "sub": {
-    "no": "Kom sulten. Bli litt lenger.",
-    "en": "Come hungry. Stay a while."
+    "no": "Kraftige smaker, uventede kombinasjoner og et kjøkken som aldri står stille.",
+    "en": "Bold flavours, unexpected combinations and details worth obsessing over."
    },
-   "href": "#book",
    "lenketekst": {
     "no": "Book bord",
     "en": "Book a table"
    },
-   "stikkord": {
-    "no": "Siden 2013",
-    "en": "Since 2013"
-   }
+   "href": "#book"
   },
   {
-   "key": "kveld",
-   "image": "/assets/img/hero-kveld.jpg",
+   "key": "julebord",
+   "image": "/assets/img/hero-julebord.jpg",
    "alt": {
-    "no": "Bartender lager en drink og smiler",
-    "en": "A bartender smiling while mixing a drink"
-   },
-   "title": {
-    "no": "Kvelden hos oss",
-    "en": "Your evening with us"
-   },
-   "sub": {
-    "no": "Baren er åpen til sent.",
-    "en": "The bar stays open late."
-   },
-   "href": "middag",
-   "lenketekst": {
-    "no": "Se kveldsmenyen",
-    "en": "See the evening menu"
+    "no": "Spisesalen på Kverneriet Tønsberg",
+    "en": "The dining room at Kverneriet Tønsberg"
    },
    "stikkord": {
-    "no": "Til sent",
-    "en": "Until late"
-   }
+    "no": "Julebord",
+    "en": "Christmas party"
+   },
+   "title": {
+    "no": "SAME PROCEDURE AS EVERY YEAR? IKKE HELT.",
+    "en": "SAME PROCEDURE AS EVERY YEAR? NOT QUITE."
+   },
+   "sub": {
+    "no": "Samle kollegaene eller vennegjengen til julebord. Saftige burgere, gode cocktails og god stemning rundt bordet - som fort blir en ny tradisjon!",
+    "en": "Bring your colleagues or friends together for a Christmas party. Juicy burgers, great cocktails and good times - the kind that soon becomes a new tradition."
+   },
+   "lenketekst": {
+    "no": "Les mer om julebord",
+    "en": "Read more about Christmas parties"
+   },
+   "href": "julebord"
   },
   {
    "key": "lunsj",
@@ -183,23 +183,48 @@
     "no": "Gjester på uteserveringen en lys ettermiddag",
     "en": "Guests on the terrace on a bright afternoon"
    },
+   "stikkord": {
+    "no": "JOBBLUNSJ",
+    "en": "WORK LUNCH"
+   },
    "title": {
-    "no": "Bedriftslunsj, vennelunsj eller bare noe skikkelig godt å spise.",
-    "en": "A company lunch, a lunch with friends, or just something really good to eat."
+    "no": "BURGERS MEAN BUSINESS",
+    "en": "BURGERS MEAN BUSINESS"
    },
    "sub": {
-    "no": "Fra kl. 11 i Oslo, 12 i Tønsberg.",
-    "en": "From 11 in Oslo, 12 in Tønsberg."
+    "no": "Kundemøte eller lunsj med hele kontoret? Book et av våre private rom eller samle gjengen rundt et bord.",
+    "en": "Client meeting or lunch with the whole office? Book one of our private rooms or bring the whole crew together around a table."
    },
-   "href": "#book",
    "lenketekst": {
     "no": "Book lunsj",
     "en": "Book lunch"
    },
+   "href": "#book"
+  },
+  {
+   "key": "kveld",
+   "image": "/assets/img/hero-kveld.jpg",
+   "alt": {
+    "no": "Bartender lager en drink og smiler",
+    "en": "A bartender smiling while mixing a drink"
+   },
    "stikkord": {
-    "no": "Fra kl. 11",
-    "en": "From 11"
-   }
+    "no": "Til sent",
+    "en": "Until late"
+   },
+   "title": {
+    "no": "Kvelden hos oss",
+    "en": "Your evening with us"
+   },
+   "sub": {
+    "no": "Cocktailene våre fortjener en kveld helt for seg selv. And when the kitchen closes, the cocktails keep coming!",
+    "en": "Our cocktails deserve a night out of their own. And when the kitchen closes, the cocktails keep coming."
+   },
+   "lenketekst": {
+    "no": "Se cocktailmenyen",
+    "en": "Explore our cocktail menu"
+   },
+   "href": "#drinks"
   },
   {
    "key": "grupper",
@@ -208,48 +233,23 @@
     "no": "Servitør som setter fram glass ved et langbord",
     "en": "A server setting down glasses at a long table"
    },
-   "title": {
-    "no": "Samle gjengen. Vi ordner resten.",
-    "en": "Gather everyone. We will handle the rest."
-   },
-   "sub": {
-    "no": "Matpakker for hele bordet, fra 429 kr per person.",
-    "en": "Set menus for the whole table, from NOK 429 per person."
-   },
-   "href": "selskap",
-   "lenketekst": {
-    "no": "Se våre set-menus",
-    "en": "See our set menus"
-   },
    "stikkord": {
-    "no": "Fra 8 personer",
-    "en": "From 8 people"
-   }
-  },
-  {
-   "key": "familie",
-   "image": "/assets/img/kort-familie.jpg",
-   "alt": {
-    "no": "Bord dekket med mat til deling",
-    "en": "A table set with food to share"
+    "no": "8+ Personer",
+    "en": "8+ People"
    },
    "title": {
-    "no": "God mat for både små og store.",
-    "en": "Good food for young and old."
+    "no": "JO FLERE, JO BEDRE",
+    "en": "THE MORE, THE MERRIER"
    },
    "sub": {
-    "no": "Barnemeny på alle tre restaurantene.",
-    "en": "A kids menu at all three restaurants."
+    "no": "Bursdag, bedriftsmiddag eller hele gjengen samlet? Velg en av våre gruppemenyer og gjør det til en helaften.",
+    "en": "Birthdays, team dinners or a night out with the whole gang. Pick one of our set menus and make a night of it."
    },
-   "href": "#book",
    "lenketekst": {
-    "no": "Book bord",
-    "en": "Book a table"
+    "no": "SE VÅRE GRUPPEMENYER",
+    "en": "EXPLORE OUR SET MENUS"
    },
-   "stikkord": {
-    "no": "Barnemeny",
-    "en": "Kids menu"
-   }
+   "href": "packages"
   },
   {
    "key": "takeaway",
@@ -258,23 +258,150 @@
     "no": "Person med take-away-pose fra Kverneriet på gaten",
     "en": "A person carrying a Kverneriet take-away bag in the street"
    },
+   "stikkord": {
+    "no": "HENT ELLER FÅ LEVERT",
+    "en": "Pick up or delivery"
+   },
    "title": {
-    "no": "Bestill takeaway – eller gi bort et måltid noen faktisk gleder seg til.",
-    "en": "Order take-away – or give someone a meal they will actually look forward to."
+    "no": "DIN SOFA. VÅRE BURGERE.",
+    "en": "YOUR SOFA. OUR BURGERS."
    },
    "sub": {
-    "no": "Hent selv, eller få levert i Oslo.",
-    "en": "Pick it up yourself, or get it delivered in Oslo."
+    "no": "Noen ganger frister sofaen mer enn en tur på restaurant. Helt fair! Bestill Kverneriet for henting, eller få maten levert i Oslo.",
+    "en": "Sometimes the sofa is more tempting than a night out. Fair enough! Order Kverneriet for pickup or have it delivered straight to your door in Oslo."
    },
-   "href": "#order",
    "lenketekst": {
     "no": "Bestill take-away",
     "en": "Order take-away"
    },
+   "href": "#order"
+  },
+  {
+   "key": "familie",
+   "image": "/assets/img/kort-familie.jpg",
+   "alt": {
+    "no": "Bord dekket med mat til deling",
+    "en": "A table set with food to share"
+   },
    "stikkord": {
-    "no": "Hent eller levert",
-    "en": "Pick up or delivered"
-   }
+    "no": "Barnemeny",
+    "en": "Kids menu"
+   },
+   "title": {
+    "no": "SMÅ FOODIES, STORE SMAKER",
+    "en": "GOOD FOOD FOR LITTLE FOODIES"
+   },
+   "sub": {
+    "no": "God mat er ikke bare for de voksne. Vi har selvfølgelig en egen meny for våre minste gjester på alle tre restaurantene.",
+    "en": "Because good food isn't just for grown-ups. Check out our kids' menu, available at all three restaurants."
+   },
+   "lenketekst": {
+    "no": "SE VÅR BARNEMENY",
+    "en": "Explore our kids' menu"
+   },
+   "href": "#kids"
+  }
+ ],
+ "occasionCards": [
+  {
+   "key": "privaterom",
+   "image": "/assets/img/ln-burger.jpg",
+   "alt": {
+    "no": "Burger servert sent på kvelden",
+    "en": "A burger served late in the evening"
+   },
+   "stikkord": {
+    "no": "Private Rom",
+    "en": "Private Room"
+   },
+   "title": {
+    "no": "CHAMBRE SÉPARÉE",
+    "en": "CHAMBRE SÉPARÉE"
+   },
+   "sub": {
+    "no": "Noen anledninger fortjener litt ekstra. Et eget rom, en intim atmosfære og den perfekte rammen for private middager, feiringer og møter utenom det vanlige.",
+    "en": "Some occasions deserve a little something extra. A private room, an intimate atmosphere and the perfect setting for private dinners, celebrations and meetings that are anything but ordinary."
+   },
+   "lenketekst": {
+    "no": "Utforske våre private rom",
+    "en": "Explore our private rooms"
+   },
+   "href": "selskap"
+  },
+  {
+   "key": "bursdag",
+   "image": "/assets/img/hero-lunsj.jpg",
+   "alt": {
+    "no": "Gjester på uteserveringen en lys ettermiddag",
+    "en": "Guests on the terrace on a bright afternoon"
+   },
+   "stikkord": {
+    "no": "Bursdag",
+    "en": "Birthday"
+   },
+   "title": {
+    "no": "IT'S YOUR PARTY!",
+    "en": "IT'S YOUR PARTY!"
+   },
+   "sub": {
+    "no": "Du blir ikke yngre, men bursdagene kan bare bli bedre! Inviter favorittfolka dine, så sørger vi for at årets feiring blir en å huske.",
+    "en": "You're not getting any younger, but birthdays just keep getting better! Bring your favourite people, and we'll make sure this year's celebration is one to remember."
+   },
+   "lenketekst": {
+    "no": "LES MER OM BURSDAGSFEIRING",
+    "en": "EXPLORE BIRTHDAY CELEBRATIONS"
+   },
+   "href": "selskap"
+  },
+  {
+   "key": "selskap",
+   "image": "/assets/img/hero-selskap.jpg",
+   "alt": {
+    "no": "Gjester ved bordene på uteserveringen",
+    "en": "Guests at the tables on the terrace"
+   },
+   "stikkord": {
+    "no": "9-60 personer",
+    "en": "9–60 PEOPLE"
+   },
+   "title": {
+    "no": "VI TRENGER ET STØRRE BORD.",
+    "en": "WE'RE GONNA NEED A BIGGER TABLE."
+   },
+   "sub": {
+    "no": "Store planer? Stor feiring? Perfekt. Samle hele gjengen, så fikser vi maten, drikken og den gode stemningen.",
+    "en": "Big plans? Big celebrations? Perfect. Round up the whole gang and leave the food, drinks and good times to us."
+   },
+   "lenketekst": {
+    "no": "LES MER OM SELSKAP",
+    "en": "Explore groups & events"
+   },
+   "href": "selskap"
+  },
+  {
+   "key": "utdrikningslag",
+   "image": "/assets/img/index-hero.jpg",
+   "alt": {
+    "no": "Burger fra Kverneriet på tallerken",
+    "en": "A Kverneriet burger on the plate"
+   },
+   "stikkord": {
+    "no": "UTDRIKNINGSLAG",
+    "en": "BACHELOR(ETTE) PARTY"
+   },
+   "title": {
+    "no": "FØRST FEST. SÅ JA!",
+    "en": "FIRST THE PARTY. THEN THE “I DO”!"
+   },
+   "sub": {
+    "no": "Før noen sier ja, skal hele gjengen ha sitt å si. Start feiringen hos oss med god mat, noe i glasset og historier som kanskje ikke trenger å bli med i bryllupstalen.",
+    "en": "Before anyone says yes, the whole gang gets their say. Start the celebration with us: good food, something in your glass and stories that might not make the wedding speech."
+   },
+   "lenketekst": {
+    "no": "Les mer om utdrikningslag",
+    "en": "Read more about bachelor(ette) parties"
+   },
+   "href": "selskap"
   }
  ]
 }

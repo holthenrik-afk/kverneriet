@@ -438,8 +438,126 @@ def build_maten():
     print(kv.path('maten'), 'ok')
 
 
+def build_apningstider():
+    """/apningstider/: alle åpningstidene på ett sted, så de andre sidene kan lenke hit (Viktor 23.11.2026).
+    Samme tabell som på restaurantsidene og /kontakt/, med endrede åpningstider under. Alt fra venues.json."""
+    import faq
+    G.add('aapen.eyebrow', 'Åpningstider', 'Opening hours')
+    G.add('aapen.title', 'Når er vi åpne?', 'When are we open?')
+    G.add('aapen.lede', 'Kjøkkenet serverer hele menyen fra vi åpner, og baren holder åpent litt lenger. Vil du være sikker på bord, booker du online.',
+          'The kitchen serves the full menu from opening, and the bar stays open a little longer. To be sure of a table, book online.')
+    G.add('aapen.menu', 'Se menyen', 'See the menu')
+    G.add('kontakt.directions', 'Veibeskrivelse', 'Directions')
+    kort = ''
+    for v in V['venues']:
+        s, a = v['slug'], v['address']
+        G.add(f'aapen.{s}.lunch', f'Lunsj {v["lunch"]}.', f'Lunch {faq.LUNCH_EN[s]}.')
+        kort += (f'        <article class="card bar-kort" id="{s}">\n'
+                 f'          <h2 class="display-4"><a href="{kv.url(s)}">{e(v["fullName"])}</a></h2>\n'
+                 f'          <p style="margin-top:var(--space-2)">{e(a["street"])}, {e(a["city"])}'
+                 f' · <a href="{v["maps"]["google"]}" target="_blank" rel="noopener" data-i18n="kontakt.directions">Veibeskrivelse</a></p>\n'
+                 f'          <div style="margin-top:var(--space-4)">{chrome.hours_table(v)}</div>\n'
+                 f'          <p class="caption" style="margin-top:var(--space-3)" data-i18n="aapen.{s}.lunch">Lunsj {e(v["lunch"])}.</p>\n'
+                 f'          <div style="margin-top:var(--space-5);display:flex;gap:10px;flex-wrap:wrap">'
+                 f'<button class="btn btn--primary btn--sm" type="button" data-book-open data-book-venue="{s}" data-track="lp:apningstider:book:{s}" data-i18n="act.book">Book bord</button>'
+                 f'<a class="btn btn--ghost btn--sm" href="{kv.url(s + "-menu")}" data-i18n="aapen.menu">Se menyen</a></div>\n'
+                 f'        </article>\n')
+    body = f'''      <header class="sec-head">
+        <div class="sec-head__rule"></div>
+        <span class="kv-eyebrow" data-i18n="aapen.eyebrow">Åpningstider</span>
+        <h1 class="display-1" data-i18n="aapen.title">Når er vi åpne?</h1>
+      </header>
+      <p class="lede" style="margin-top:var(--space-5)" data-i18n="aapen.lede">{e(G._D['no']['aapen.lede'])}</p>
+    </div>
+  </section>
+
+  <section class="section section--flush-top">
+    <div class="wrap">
+      <div class="grid-3">
+{kort}      </div>
+    </div>
+  </section>'''
+    kv.write('apningstider', side('apningstider', 'aapen.eyebrow', 'Åpningstider', body))
+    print(kv.path('apningstider'), 'ok')
+
+
+def build_packages():
+    """/packages/: selskapsmenyene, som på kverneriet.com/packages (Viktor 23.11.2026). Pakkene redigeres i
+    Sanity under Innstillinger → Selskap og pakker. Tekstene rundt dem står under Tekster på nettsiden."""
+    pk = ORG['packages']
+    over = {v['slug']: v['groupThreshold'] for v in V['venues']}
+    G.add('pk.eyebrow', 'Selskap og grupper', 'Parties and groups')
+    G.add('pk.title', 'Selskapsmenyer', 'Set menus for groups')
+    G.add('pk.lede',
+          f'Er dere flere enn {over["majorstua"]} ({over["tonsberg"]} i Tønsberg), velger bordet én av menyene under. Alle får en burger de velger selv, og resten deler dere.',
+          f'Groups larger than {over["majorstua"]} ({over["tonsberg"]} in Tønsberg) choose one of the menus below for the whole table. Everyone picks their own burger, and you share the rest.')
+    G.add('pk.perPerson', 'per person', 'per person')
+    G.add('pk.everyone', 'Alle får', 'Everyone gets')
+    G.add('pk.share', 'Bordet deler', 'The table shares')
+    G.add('pk.kids', f'Barnemeny {pk["kids"]} kr for gjester under 12.', f'Kids menu NOK {pk["kids"]} for guests under 12.')
+    G.add('pk.allergy', 'Har noen allergier eller spesielle behov, si fra når dere sender forespørselen, så finner vi en løsning.',
+          'If anyone has allergies or special requirements, let us know in your request and we will find a solution.')
+    G.add('pk.prices', 'Vi tar forbehold om endringer i prisene.', 'We reserve the right to change prices.')
+    G.add('pk.cta', 'Send gruppeforespørsel', 'Send a group request')
+    G.add('pk.more', 'Les om selskap og grupper', 'About parties and groups')
+
+    def liste(i, navn, no, en):
+        en = en if len(en) == len(no) else no
+        rader = ''
+        for j, (n, e_) in enumerate(zip(no, en)):
+            G.add(f'pk.{i}.{navn}{j}', n, e_)
+            rader += f'<li data-i18n="pk.{i}.{navn}{j}">{e(n)}</li>'
+        return rader
+
+    kort = ''
+    for i, p in enumerate(pk['items']):
+        intro = ''
+        if p.get('intro'):
+            G.add(f'pk.{i}.intro', p['intro'], p.get('introEn') or p['intro'])
+            intro = f'<p style="margin-top:var(--space-3)" data-i18n="pk.{i}.intro">{e(p["intro"])}</p>'
+        alle = liste(i, 'e', p.get('everyone') or [], p.get('everyoneEn') or [])
+        dele = liste(i, 's', p.get('share') or [], p.get('shareEn') or [])
+        if not (alle or dele) and p.get('desc'):
+            G.add(f'pk.{i}.desc', p['desc'], p['desc'])
+            intro += f'<p style="margin-top:var(--space-3)" data-i18n="pk.{i}.desc">{e(p["desc"])}</p>'
+        kort += (f'        <article class="card pakke">\n'
+                 f'          <h2 class="display-3" lang="en">{e(p["name"])}</h2>\n'
+                 f'          <p class="pakke__pris"><span class="pakke__belop">{p["price"]} kr</span> <span data-i18n="pk.perPerson">per person</span></p>\n'
+                 f'          {intro}\n'
+                 + (f'          <h3 class="pakke__tittel" data-i18n="pk.everyone">Alle får</h3><ul class="pakke__liste">{alle}</ul>\n' if alle else '')
+                 + (f'          <h3 class="pakke__tittel" data-i18n="pk.share">Bordet deler</h3><ul class="pakke__liste">{dele}</ul>\n' if dele else '')
+                 + f'        </article>\n')
+
+    body = f'''      <header class="sec-head">
+        <div class="sec-head__rule"></div>
+        <span class="kv-eyebrow" data-i18n="pk.eyebrow">Selskap og grupper</span>
+        <h1 class="display-1 display-1--lang" data-i18n="pk.title">Selskapsmenyer</h1>
+      </header>
+      <p class="lede" style="margin-top:var(--space-5)" data-i18n="pk.lede">{e(G._D['no']['pk.lede'])}</p>
+    </div>
+  </section>
+
+  <section class="section section--flush-top">
+    <div class="wrap">
+      <div class="grid-3 pakker">
+{kort}      </div>
+      <div style="margin-top:var(--space-6)">
+        <p class="caption" data-i18n="pk.kids">{e(G._D['no']['pk.kids'])}</p>
+        <p class="caption" style="margin-top:var(--space-2)" data-i18n="pk.allergy">{e(G._D['no']['pk.allergy'])}</p>
+        <p class="caption" style="margin-top:var(--space-2)" data-i18n="pk.prices">{e(G._D['no']['pk.prices'])}</p>
+      </div>
+      <div style="margin-top:var(--space-6);display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn btn--primary btn--lg" href="/majorstua/#booking" data-book-open data-book-mode="large" data-track="lp:packages:group" data-i18n="pk.cta">Send gruppeforespørsel</a>
+        <a class="btn btn--outline btn--lg" href="{kv.url('selskap')}" data-i18n="pk.more">Les om selskap og grupper</a>
+      </div>
+    </div>
+  </section>'''
+    kv.write('packages', side('packages', 'pk.title', 'Selskapsmenyer', body))
+    print(kv.path('packages'), 'ok')
+
+
 def build():
-    build_kontakt(); build_personvern(); build_maten()
+    build_kontakt(); build_personvern(); build_maten(); build_apningstider(); build_packages()
 
 
 if __name__ == '__main__':

@@ -1,9 +1,14 @@
 import {defineConfig} from 'sanity'
-import {structureTool} from 'sanity/structure'
+import {structureTool, type StructureBuilder} from 'sanity/structure'
 import {visionTool} from '@sanity/vision'
 import {schemaTypes} from './schemaTypes'
 import {SITE_TEXT_AREAS} from './schemaTypes/documents'
 import {PostPreview} from './preview/PostPreview'
+
+// Kortene på forsiden står både øverst og inne i «Tekster på nettsiden», der Viktor leter etter tekstene.
+// Det er samme dokument begge steder.
+const karuseller = (S: StructureBuilder) =>
+  S.listItem().title('Karusellene på forsiden').id('frontCarousels').child(S.document().schemaType('frontCarousels').documentId('frontCarousels').title('Karusellene på forsiden'))
 
 // Studio for kverneriet.com. Innholdet her bygges til statiske sider av tools/fetch_sanity.py + tools/build.py.
 export default defineConfig({
@@ -27,8 +32,10 @@ export default defineConfig({
               S.list()
                 .title('Tekster på nettsiden')
                 .items([
+                  karuseller(S),
+                  S.divider(),
                   S.listItem().title('Endrede tekster').child(
-                    S.documentTypeList('siteText').title('Endrede tekster').filter('_type == "siteText" && (defined(no) || defined(en))').initialValueTemplates([]),
+                    S.documentTypeList('siteText').title('Endrede tekster').filter('_type == "siteText" && (defined(no) || defined(en)) && omrade != "Annet"').initialValueTemplates([]),
                   ),
                   S.divider(),
                   ...SITE_TEXT_AREAS.map((omrade) =>
@@ -43,6 +50,7 @@ export default defineConfig({
                   ),
                 ]),
             ),
+            karuseller(S),
             S.divider(),
             S.listItem().title('Restauranter').child(S.documentTypeList('venue').title('Restauranter')),
             S.listItem().title('Menyer').child(S.documentTypeList('menu').title('Menyer')),
@@ -59,9 +67,9 @@ export default defineConfig({
   ],
   schema: {
     types: schemaTypes,
-    templates: (prev) => prev.filter((t) => !['siteSettings', 'siteText'].includes(t.schemaType)),
+    templates: (prev) => prev.filter((t) => !['siteSettings', 'siteText', 'frontCarousels'].includes(t.schemaType)),
   },
   document: {
-    actions: (prev, {schemaType}) => (['siteSettings', 'siteText'].includes(schemaType) ? prev.filter((a) => !['unpublish', 'delete', 'duplicate'].includes(a.action || '')) : prev),
+    actions: (prev, {schemaType}) => (['siteSettings', 'siteText', 'frontCarousels'].includes(schemaType) ? prev.filter((a) => !['unpublish', 'delete', 'duplicate'].includes(a.action || '')) : prev),
   },
 })

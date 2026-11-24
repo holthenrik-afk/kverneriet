@@ -354,7 +354,7 @@
         if(form===large){
           var to=root.getAttribute('data-email-'+venue)||'book.major@kverneriet.com';
           var f=function(n){var el=form.querySelector('[name="'+n+'"]');return (el&&el.value)||'–';};
-          var body=['Gruppeforespørsel – Kverneriet '+VENUE_NAMES[venue],'','Navn: '+f('name'),'Telefon: '+f('phone'),'E-post: '+f('email'),'Dato: '+f('date'),'Tidligste start: '+f('earliest'),'Seneste start: '+f('latest'),'Antall gjester: '+f('guests'),'Matpakke: '+f('package'),'Barnemenyer: '+f('kids'),'Anledning: '+f('occasion'),'Andre ønsker: '+f('request'),'Hørte om oss via: '+f('source'),'Nyhetsbrev: '+(nl&&nl.checked?'ja':'nei'),'','(Sendt fra kverneriet.com)'].join('\n');
+          var body=['Gruppeforespørsel – Kverneriet '+VENUE_NAMES[venue],'','Navn: '+f('name'),'Telefon: '+f('phone'),'E-post: '+f('email'),'Dato: '+f('date'),'Tidligste start: '+f('earliest'),'Seneste start: '+f('latest'),'Antall gjester: '+f('guests'),'Matpakke: '+f('package'),'Barnemenyer: '+f('kids'),'Anledning: '+f('occasion'),'Andre ønsker: '+f('request'),'Hørte om oss via: '+f('source'),'Nyhetsbrev: '+(nl&&nl.checked?'ja':'nei'),'','(Sendt fra kverneriet.no)'].join('\r\n');
           window.location.href='mailto:'+to+'?subject='+encodeURIComponent('Gruppeforespørsel '+f('date')+' – '+f('guests')+' gjester')+'&body='+encodeURIComponent(body);
         }
         window.setTimeout(function(){
@@ -557,37 +557,66 @@
     window.requestAnimationFrame(rute);
   });
 
-  /* Karusellene: piler, prikker og tastatur. Sporet scroller allerede uten JS. */
+  /* Karusellene: piler, prikker og tastatur. Sporet scroller allerede uten JS.
+     Pilene står på sidene, midt på bildene, og blir borte i hver ende (Viktor 23.11.2026).
+     På berøringsskjerm vises «Sveip for å se mer» til gjesten har sveipet, eller i seks sekunder. */
   Array.prototype.forEach.call(document.querySelectorAll('[data-kar]'),function(rot){
     var spor=rot.querySelector('.kar__spor');
     var kort=Array.prototype.slice.call(spor.children);
     var prikker=Array.prototype.slice.call(rot.querySelectorAll('[data-kar-goto]'));
-    if(kort.length<2){var st=rot.querySelector('.kar__styring');if(st)st.hidden=true;return;}
-    var cur=0;
-    function mark(i){cur=i;prikker.forEach(function(d,j){
-      if(j===i)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current');});}
-    function go(i){
-      i=Math.max(0,Math.min(kort.length-1,i));
-      spor.scrollTo({left:kort[i].offsetLeft-spor.offsetLeft,behavior:'smooth'});mark(i);
+    var pilF=rot.querySelector('[data-kar-prev]'),pilN=rot.querySelector('[data-kar-next]');
+    if(kort.length<2){var st=rot.querySelector('.kar__styring');if(st)st.hidden=true;
+      if(pilF)pilF.hidden=true;if(pilN)pilN.hidden=true;return;}
+    function piler(){
+      var b=kort[0].querySelector('.kort__bilde');
+      if(b)rot.style.setProperty('--kar-pil-y',(b.offsetHeight/2)+'px');
+      var slutt=spor.scrollWidth-spor.clientWidth,ved0=spor.scrollLeft<=4,vedS=spor.scrollLeft>=slutt-4;
+      // Har pilen som skjules fokus, flyttes fokus til sporet, så tastaturbrukeren ikke mister plassen.
+      if((ved0&&document.activeElement===pilF)||(vedS&&document.activeElement===pilN))spor.focus({preventScroll:true});
+      if(pilF)pilF.classList.toggle('is-borte',ved0);
+      if(pilN)pilN.classList.toggle('is-borte',vedS);
+      var styr=rot.querySelector('.kar__styring');if(styr)styr.hidden=slutt<=4;
     }
-    var p=rot.querySelector('[data-kar-prev]'),n=rot.querySelector('[data-kar-next]');
-    if(p)p.addEventListener('click',function(){go(cur-1);});
-    if(n)n.addEventListener('click',function(){go(cur+1);});
-    prikker.forEach(function(d,i){d.addEventListener('click',function(){go(i);});});
+    piler();
+    window.addEventListener('resize',piler,{passive:true});
+    window.addEventListener('load',piler);
+    var hint=rot.querySelector('.kar__hint');
+    if(hint&&window.matchMedia&&window.matchMedia('(pointer:coarse)').matches){
+      var vist=false,borte=false;
+      var skjul=function(){if(borte)return;borte=true;hint.classList.remove('is-vist');
+        window.setTimeout(function(){hint.hidden=true;},400);};
+      var vis=function(){if(vist||borte||spor.scrollWidth<=spor.clientWidth+4)return;vist=true;hint.hidden=false;
+        window.requestAnimationFrame(function(){hint.classList.add('is-vist');});window.setTimeout(skjul,6000);};
+      spor.addEventListener('touchstart',skjul,{passive:true});
+      spor.addEventListener('scroll',function(){if(spor.scrollLeft>10)skjul();},{passive:true});
+      if('IntersectionObserver' in window){
+        new IntersectionObserver(function(es,o){if(es[0].isIntersecting){vis();o.disconnect();}},{threshold:.6}).observe(spor);
+      }else{vis();}
+    }
+    /* Pilene regner ut neste kort fra der sporet faktisk står, ikke fra prikkene. Med fire kort synlig på PC
+       kan de siste kortene ikke stå først i sporet, og da hoppet «forrige» før enten ingen steder eller feil vei. */
+    function venstre(i){return kort[i].offsetLeft-kort[0].offsetLeft;}
+    function maks(){return Math.max(0,spor.scrollWidth-spor.clientWidth);}
+    function til(x){spor.scrollTo({left:Math.max(0,Math.min(x,maks())),behavior:'smooth'});}
+    function forrige(){var x=spor.scrollLeft,m=0;for(var i=0;i<kort.length;i++){if(venstre(i)<x-4)m=i;}til(venstre(m));}
+    function neste(){var x=spor.scrollLeft;for(var i=0;i<kort.length;i++){if(venstre(i)>x+4){til(venstre(i));return;}}}
+    function aktiv(){
+      var x=spor.scrollLeft;if(x<=4)return 0;if(x>=maks()-4)return kort.length-1;
+      var b=0,bd=Infinity;kort.forEach(function(k,i){var d=Math.abs(venstre(i)-x);if(d<bd){bd=d;b=i;}});return b;
+    }
+    function mark(i){prikker.forEach(function(d,j){
+      if(j===i)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current');});}
+    if(pilF)pilF.addEventListener('click',forrige);
+    if(pilN)pilN.addEventListener('click',neste);
+    prikker.forEach(function(d,i){d.addEventListener('click',function(){til(venstre(i));mark(i);});});
     var t;
     spor.addEventListener('scroll',function(){
       window.clearTimeout(t);
-      t=window.setTimeout(function(){
-        var v=spor.scrollLeft+spor.clientWidth/2,best=0,bd=Infinity;
-        kort.forEach(function(k,i){
-          var c=k.offsetLeft-spor.offsetLeft+k.offsetWidth/2,d=Math.abs(c-v);
-          if(d<bd){bd=d;best=i;}});
-        if(best!==cur)mark(best);
-      },90);
+      t=window.setTimeout(function(){piler();mark(aktiv());},90);
     },{passive:true});
     spor.addEventListener('keydown',function(e){
-      if(e.key==='ArrowRight'){e.preventDefault();go(cur+1);}
-      else if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1);}
+      if(e.key==='ArrowRight'){e.preventDefault();neste();}
+      else if(e.key==='ArrowLeft'){e.preventDefault();forrige();}
     });
     mark(0);
   });

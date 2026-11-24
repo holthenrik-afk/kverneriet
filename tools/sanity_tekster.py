@@ -24,11 +24,14 @@ OMRADE = {
     'book': 'Booking og skjema', 'f': 'Booking og skjema', 'modal': 'Booking og skjema',
     'v': 'Restaurantsidene', 'hours': 'Restaurantsidene', 'addr': 'Restaurantsidene', 'contact': 'Restaurantsidene', 'practical': 'Restaurantsidene',
     'majorstua': 'Restaurantsidene', 'solli': 'Restaurantsidene', 'tonsberg': 'Restaurantsidene', 'maj': 'Restaurantsidene', 'sol': 'Restaurantsidene', 'ton': 'Restaurantsidene',
-    'menu': 'Menysiden', 'ta': 'Take-away', 'lp': 'Landingssider', 'om': 'Om og kontakt', 'kontakt': 'Om og kontakt', 'blog': 'Blogg', 'faq': 'Spørsmål og svar', 'pv': 'Personvern',
+    'menu': 'Menysiden', 'ta': 'Take-away', 'lp': 'Landingssider', 'pk': 'Landingssider', 'aapen': 'Restaurantsidene', 'om': 'Om og kontakt', 'kontakt': 'Om og kontakt', 'blog': 'Blogg', 'faq': 'Spørsmål og svar', 'pv': 'Personvern',
 }
 # Bygges fra åpningstidene eller er ukedager, eller redigeres allerede i Innstillinger, Restauranter og Landingssider.
-UTELATES = re.compile(r'^(dr?\.|sh\.|maten\.[^.]+\.body$|home\.craft\.[^.]+$|.*\.barHours$|.*\.lunch$|.*\.since$|kontakt\.\w+\.kitchen$'
-                      r'|home\.(heroSub|lede|aboutTitle|craftEyebrow|craftTitle)$|om\.(title|p\d+)$|craft\.\d+\.(title|sub)$|faq\.x\.'
+# Tittelen på om-båndet og på /om/ (om.title), de to overskriftene i «Slik jobber vi» og titlene på de tre faktaene (home.craft.<navn>) står
+# her siden 24.11.2026, fordi Viktor leter etter forsidetekstene under «Forsiden» og ikke fant dem i Innstillinger.
+# Feltene i Innstillinger er skrivebeskyttet og gir standardteksten. Kortene i karusellene (story.*, occ.*) redigeres på kortet.
+UTELATES = re.compile(r'^(dr?\.|sh\.|maten\.[^.]+\.body$|.*\.barHours$|.*\.lunch$|.*\.since$|kontakt\.\w+\.kitchen$'
+                      r'|home\.(heroSub|lede)$|om\.p\d+$|craft\.\d+\.(title|sub)$|faq\.x\.|story\.|occ\.|pk\.\d+\.'
                       r'|(majorstua|solli|tonsberg)\.(heroSub|slogan|about1|about2)$)')
 TIDER = re.compile(r'\d{1,2}[.:]\d{2}|\d+\s*kr\b|\bkr\s*\d+', re.I)
 SIDENAVN = {'index.html': 'Forsiden'}
@@ -46,14 +49,14 @@ def ordbok():
 
 
 def fra_sanity():
-    """Alle tekstbiter som allerede kommer fra andre dokumenter i Sanity. storyCards ligger bare i JSON-filen."""
+    """Alle tekstbiter som allerede kommer fra andre dokumenter i Sanity. Kortene i karusellene har egne nøkler (story.*, occ.*) og telles ikke."""
     biter = set()
     def gaa(o):
         if isinstance(o, str):
             biter.add(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', o)).strip())
         elif isinstance(o, dict):
             for k, v in o.items():
-                if k != 'storyCards': gaa(v)
+                if k not in ('storyCards', 'occasionCards'): gaa(v)
         elif isinstance(o, list):
             for v in o: gaa(v)
     for navn in ('venues', 'landing', 'press', 'blog', 'site-copy'):

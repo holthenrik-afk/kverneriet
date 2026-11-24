@@ -55,6 +55,7 @@ def hours_section():
       <div class="divider"><span data-i18n="lp.hoursEyebrow">Åpningstider</span></div>
       <div class="grid-3" style="margin-top:var(--space-6)">
 {cells}      </div>
+      <p style="margin-top:var(--space-5);text-align:center">{chrome.hours_link()}</p>
     </div>
   </section>"""
 
@@ -83,6 +84,10 @@ def page(p):
         cta_primary = f'<a class="btn btn--primary btn--lg" href="/majorstua/#booking" data-book-open data-book-mode="large" data-track="lp:{slug}:group" data-i18n="lp.groupCta">Send gruppeforespørsel</a>'
     cta_secondary = (f'<a class="btn btn--ghost btn--md" href="/meny/" data-i18n="act.seeMenu">Se menyen</a>' if p.get('cta2') == 'menu'
                      else f'<a class="btn btn--ghost btn--md" href="/takeaway/" data-order-open data-track="lp:{slug}:takeaway" data-i18n="act.order">Bestill take-away</a>')
+    # Baren og late night: drikkemenyene er det gjesten leter etter (Viktor 23.11.2026)
+    if slug in ('cocktails', 'late-night'):
+        G.add('lp.drinksMenus', 'Se drikkemenyene', 'See the drinks menus')
+        cta_secondary += f'\n          <a class="btn btn--outline btn--md" href="/meny/#drikkemeny" data-track="lp:{slug}:drikke" data-i18n="lp.drinksMenus">Se drikkemenyene</a>'
     crumbs = f'<nav class="crumbs" aria-label="Brødsmuler"><ol><li><a href="/">Kverneriet</a></li><li><span aria-current="page">{e(p["crumb"])}</span></li></ol></nav>'
     G.add('lp.venues', 'Restaurantene', 'The restaurants')
     return f'''<!DOCTYPE html>
@@ -139,6 +144,7 @@ def page(p):
           <div class="kv-eyebrow" style="margin-bottom:var(--space-3)">{e(p['facts_title'])}</div>
           {facts}
           <p class="caption" style="margin-top:var(--space-4)">{e(p['facts_note'])}</p>
+          <p style="margin-top:var(--space-3)">{chrome.hours_link()}</p>
         </div>
       </div>
       </div>

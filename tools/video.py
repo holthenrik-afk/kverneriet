@@ -29,26 +29,26 @@ import kv
 BREDDE, HOYDE, MOBIL = 960, 540, 432
 MIDTEN = (BREDDE - MOBIL) // 2
 
-# (første bilde i klippet, x). Forsiden: eksport 08.11.2026, 16 klipp, 1068 bilder. Hver x er
-# midtverdien av tre uavhengige vurderinger av hvor hovedmotivet står i klippet.
+# (første bilde i klippet, x). Forsiden: 24.11.2026, 15 klipp, 984 bilder (eksporten fra 08.11 uten
+# burgerne på stålbrettet, bilde 69–152). Hver x er midtverdien av tre uavhengige vurderinger av
+# hvor hovedmotivet står i klippet.
 UTSNITT = {
     'forside': [
         (0, 264),    # lysekronen, må matche plakaten
-        (69, 306),   # burgere på passet
-        (153, 140),  # servitør ved bordet
-        (206, 230),  # servitør med logoen på ryggen
-        (245, 270),  # servitør med tallerken
-        (322, 195),  # øl og fries i baren
-        (378, 470),  # bartender med shaker
-        (444, 264),  # full restaurant
-        (522, 300),  # passet med kokkene
-        (596, 280),  # burgere på stål
-        (660, 264),  # veggen med plakatene
-        (734, 510),  # gjester som spiser, servitøren
-        (791, 144),  # bordet med lyset
-        (846, 285),  # servitør i rosa lys
-        (942, 115),  # bartender med flaggene
-        (993, 270),  # restauranten i bredde
+        (69, 140),   # servitør ved bordet
+        (122, 230),  # servitør med logoen på ryggen
+        (161, 270),  # servitør med tallerken
+        (238, 195),  # øl og fries i baren
+        (294, 470),  # bartender med shaker
+        (360, 264),  # full restaurant
+        (438, 300),  # passet med kokkene
+        (512, 280),  # burgere på stål
+        (576, 264),  # veggen med plakatene
+        (650, 510),  # gjester som spiser, servitøren
+        (707, 144),  # bordet med lyset
+        (762, 285),  # servitør i rosa lys
+        (858, 115),  # bartender med flaggene
+        (909, 270),  # restauranten i bredde
     ],
 }
 
