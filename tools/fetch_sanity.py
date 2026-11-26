@@ -7,7 +7,7 @@ Miljø: SANITY_READ_TOKEN kreves bare hvis datasettet er privat. Uten nett/tilga
 så bygget virker uansett – scriptet avslutter med kode 2 så CI kan velge å stoppe."""
 import json, os, sys, urllib.request, urllib.parse, re, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import kv
+import kv, site_images
 os.chdir(kv.ROOT)
 
 PROJECT, DATASET, API = 'u0hod2sg', 'production', 'v2025-02-19'
@@ -88,6 +88,7 @@ def main():
     faqs = q('*[_type == "faqItem"] | order(order asc) { page, question, answer, order }')
     kort = f'{{ _key, stikkord, title, sub, lenketekst, lenke, side, url, "hotspot": photo.hotspot{{x, y}}, {img("photo")} }}'
     karuseller = q(f'*[_id == "frontCarousels"][0] {{ storyCards[] {kort}, occasionCards[] {kort} }}') or {}
+    bilder = q('*[_type == "siteImage"] { key, standardRef, standardAlt, "ref": photo.asset._ref, "url": photo.asset->url, "alt": photo.alt, "hotspot": photo.hotspot{x, y} }')
 
     # --- venues.json (samme form som før, + copy/seo)
     old = kv.venues(); oldv = {v['slug']: v for v in old['venues']}
@@ -175,6 +176,8 @@ def main():
     sc['faqExtra'] = faqs
     json.dump(sc, open('content/site-copy.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     json.dump(posts, open('content/blog.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    # --- site-images.json: bare bildene Kverneriet har byttet under «Bilder på nettsiden», se tools/site_images.py
+    json.dump(site_images.fra_sanity(bilder), open('content/site-images.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
     # --- site-texts.json: bare tekstene Kverneriet har endret. Tomt felt betyr standardteksten, se tools/site_texts.py.
     tekster = q('*[_type == "siteText" && (defined(no) || defined(en))] | order(key asc) { key, no, en }')

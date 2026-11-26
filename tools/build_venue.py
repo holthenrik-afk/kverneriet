@@ -109,7 +109,7 @@ def bar_section(v):
     return f"""  <!-- Baren -->
   <section class="section section--flush-top" id="bar">
     <div class="wrap grid-2 grid-2--start">
-      <figure class="photo" style="aspect-ratio:4/3"><img src="{b['img']}" alt="{e(b['alt'][0])}" loading="lazy"></figure>
+      <figure class="photo" style="aspect-ratio:4/3"><img data-bilde="bar.{s}" src="{b['img']}" alt="{e(b['alt'][0])}" loading="lazy"></figure>
       <div>
         <header class="sec-head">
           <div class="sec-head__rule"></div>

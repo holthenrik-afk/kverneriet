@@ -64,7 +64,7 @@ Webhooken starter `workflow_dispatch` på `pages.yml`. Det krever et token som b
    - URL: `https://api.github.com/repos/holthenrik-afk/kverneriet/actions/workflows/pages.yml/dispatches`
    - Dataset: `production`
    - Trigger on: Create, Update og Delete
-   - Filter: `_type in ["siteSettings", "frontCarousels", "venue", "menu", "pressItem", "landingPage", "post", "faqItem"] || (_type == "siteText" && delta::changedAny((no, en)))`
+   - Filter: `_type in ["siteSettings", "frontCarousels", "venue", "menu", "pressItem", "landingPage", "post", "faqItem"] || (_type == "siteText" && delta::changedAny((no, en))) || (_type == "siteImage" && delta::changedAny((photo)))`
    - Projection: `{"ref": "main"}` (blir selve body-en i kallet)
    - Status: Enabled. HTTP method: POST.
    - HTTP headers: `Authorization` = `Bearer <tokenet>` og `Accept` = `application/vnd.github+json`
@@ -84,6 +84,8 @@ Sanity prøver ikke på nytt når GitHub svarer med en 4xx-feil. Er tokenet slet
 **Lokalt:** `cd studio-kverneriet && npm run dev` åpner Studio på localhost:3333. `npx sanity deploy` publiserer ny Studio-versjon (etter endringer i `schemaTypes/`). Første innlasting av dagens innhold ble gjort med `tools/sanity_seed.py` + `sanity dataset import` (21.09.2026); scriptet kan kjøres igjen med `--replace` for å nullstille.
 
 **Karusellene på forsiden:** kortene i begge karusellene redigeres i Studio under «Karusellene på forsiden» (dokumentet `frontCarousels`): bilde, stikkord, overskrift, tekst, lenketekst og hva kortet gjør (booking, take-away, drikke- eller barnemenyene, en side eller en annen lenke). Rekkefølgen i listen er rekkefølgen på siden. Er listene tomme i Sanity, brukes `storyCards` og `occasionCards` i `content/site-copy.json`. Første innlegging gjøres med `npx sanity exec scripts/karuseller.ts --with-user-token` (stopper hvis dokumentet finnes). Tekstene på kortene står ikke under «Tekster på nettsiden», og `tools/site_texts.py` hopper over nøklene `story.*` og `occ.*`.
+
+**Bilder på nettsiden** (26.11.2026): alle bildene som står i koden, kan byttes i Studio under «Bilder på nettsiden», ett dokument per bilde, sortert på Forsiden, Take-away, Landingssidene, Restaurantsidene og Om Kverneriet. Bildene med egen plass fra før (karusellene, restaurantenes toppbilde, om-bilde, galleri og menybilde, presseomtalene og blogginnleggene) ligger der de lå, og listen har snarveier til dem. Hvert bilde i malene har `data-bilde="<nøkkel>"`, og listen over plassene står i `tools/site_images.py`. Dokumentene ble laget med bildet som sto der, og så lenge det er urørt, bruker nettsiden filen i `assets/img` som før. Bytter Viktor bildet, endrer alt-teksten eller drar hotspoten, skriver `fetch_sanity.py` det til `content/site-images.json`, og `images.py` setter det inn med srcset fra Sanitys CDN. Fjerner han bildet, kommer det fra koden tilbake. Nytt bilde: legg `data-bilde` på `<img>`, legg plassen inn i `PLASSER` og kjør `npx sanity exec scripts/bilder.ts --with-user-token` fra `studio-kverneriet/`. Skriptet lager bare dokumenter som mangler, og rører aldri bildet Viktor har valgt. Toppbildefeltet på landingssidene er skjult, siden toppbildene byttes her. Videoene og plakaten til forsidevideoen er ikke med.
 
 **Drikke- og barnemenyene:** PDF-ene lastes opp på hver restaurant under «Drikkemeny og barnemeny». De står på restaurantsiden, menysiden og på `/meny/#drikkemeny` og `/meny/#barnemeny`.
 

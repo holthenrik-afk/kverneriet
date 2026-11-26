@@ -4,7 +4,7 @@
 HTML-en. Originalene røres ikke. Kjør: python3 tools/build.py (varianter lages bare når de mangler)."""
 import os, re, subprocess, sys, json, shutil
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import kv
+import kv, site_images
 os.chdir(kv.ROOT)
 
 WIDTHS = [480, 800, 1200, 1600, 2000]
@@ -75,8 +75,9 @@ def unwrap(html):
         return f'<img {attrs} src="/assets/img/{m.group(2)}.jpg">'
     return PIC_RE.sub(one, html)
 
-def imgopt(html, index):
-    html = cdnopt(unwrap(html))
+def imgopt(html, index, bilder=None):
+    # Bildene Viktor har byttet i Sanity («Bilder på nettsiden») settes inn etter unwrap, så de får srcset her.
+    html = cdnopt(site_images.swap(unwrap(html), bilder))
     out = []; pos = 0
     for m in IMG_RE.finditer(html):
         name = m.group(2); entry = index.get(name)
@@ -99,9 +100,10 @@ def imgopt(html, index):
 
 def apply_all(index=None):
     index = index or json.load(open(CACHE))
+    bilder = site_images.endringer()
     for f in kv.all_files():
         if not os.path.exists(f): continue
-        s = open(f, encoding='utf-8').read(); s2 = imgopt(s, index)
+        s = open(f, encoding='utf-8').read(); s2 = imgopt(s, index, bilder)
         if s2 != s: open(f, 'w', encoding='utf-8').write(s2)
     print('imgopt ok')
 

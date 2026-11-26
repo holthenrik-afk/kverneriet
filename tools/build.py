@@ -37,7 +37,7 @@ def cta_section():
     # til «Det startet i Tønsberg».
     G.add('home.ctaAlt', 'Spisesalen på Kverneriet Tønsberg', 'The dining room at Kverneriet Tønsberg')
     return f"""  <section class="cta-band" id="om">
-    <img class="cta-band__img" src="/assets/img/hero-julebord.jpg" alt="{e(G._D['no']['home.ctaAlt'])}" loading="lazy" decoding="async">
+    <img class="cta-band__img" data-bilde="forside.om" src="/assets/img/hero-julebord.jpg" alt="{e(G._D['no']['home.ctaAlt'])}" loading="lazy" decoding="async">
     <div class="cta-band__scrim" aria-hidden="true"></div>
     <div class="cta-band__inner wrap">
       <header class="sec-head sec-head--invert sec-head--center">
@@ -84,7 +84,7 @@ def takeaway_section():
               ('ta-emballasje.jpg', '')]
     lag = '\n    '.join(
         f'<img class="cta-band__img{" cta-band__img--fade" if i else ""}" style="--kv-fade:{i}"'
-        f' src="/assets/img/{f}" alt="{e(a)}"{"" if a else " aria-hidden=\"true\""}'
+        f' data-bilde="forside.takeaway.{i + 1}" src="/assets/img/{f}" alt="{e(a)}"{"" if a else " aria-hidden=\"true\""}'
         f' loading="lazy" decoding="async">'
         for i, (f, a) in enumerate(bilder))
     # Videoen legger seg over krysstoningen når den spiller. Bildene står under som
@@ -129,7 +129,7 @@ def giftcard_section():
     return f"""  <section class="section section--accent" id="gavekort">
     <div class="wrap">
       <div class="grid-2 grid-2--start sidestilt">
-        <figure class="photo sidestilt__bilde" style="aspect-ratio:4/3"><img src="/assets/img/g-burger.jpg" alt="{e(G._D['no']['home.gcAlt'])}" loading="lazy" decoding="async"></figure>
+        <figure class="photo sidestilt__bilde" style="aspect-ratio:4/3"><img data-bilde="forside.gavekort" src="/assets/img/g-burger.jpg" alt="{e(G._D['no']['home.gcAlt'])}" loading="lazy" decoding="async"></figure>
         <div>
           <header class="sec-head">
             <div class="sec-head__rule"></div>
@@ -172,19 +172,19 @@ def locations_section():
 
 TRIO_HTML = """      <div class="venue-trio" style="margin-top:var(--space-7)">
         <a class="venue-panel" href="/majorstua/">
-          <figure class="photo" style="aspect-ratio:3/4"><picture><source type="image/webp" srcset="/assets/img/r/trio-majorstua-480.webp 480w, /assets/img/r/trio-majorstua-800.webp 800w, /assets/img/r/trio-majorstua-1200.webp 1200w, /assets/img/r/trio-majorstua-1400.webp 1400w" sizes="(max-width:760px) 100vw, 50vw"><img alt="Blå bar og grønne fløyelsbenker på Kverneriet Majorstua" loading="lazy" src="/assets/img/r/trio-majorstua-1200.jpg" srcset="/assets/img/r/trio-majorstua-480.jpg 480w, /assets/img/r/trio-majorstua-800.jpg 800w, /assets/img/r/trio-majorstua-1200.jpg 1200w, /assets/img/r/trio-majorstua-1400.jpg 1400w" sizes="(max-width:760px) 100vw, 50vw" width="1400" height="2086"></picture></figure>
+          <figure class="photo" style="aspect-ratio:3/4"><img data-bilde="forside.sted.majorstua" alt="Blå bar og grønne fløyelsbenker på Kverneriet Majorstua" loading="lazy" src="/assets/img/trio-majorstua.jpg"></figure>
           <h3 class="display-3">Majorstua</h3>
           <span class="kv-eyebrow"><span class="glyph" aria-hidden="true">⋮</span> <span data-i18n="home.card.majorstua">Kirkeveien 64B, Oslo · Burger, bar og nabolagsstemning</span></span>
           <span class="venue-panel__cta" data-i18n="act.explore">Utforsk</span>
         </a>
         <a class="venue-panel" href="/solli/">
-          <figure class="photo" style="aspect-ratio:3/4"><picture><source type="image/webp" srcset="/assets/img/r/trio-solli-480.webp 480w, /assets/img/r/trio-solli-800.webp 800w, /assets/img/r/trio-solli-1200.webp 1200w, /assets/img/r/trio-solli-1400.webp 1400w" sizes="(max-width:760px) 100vw, 50vw"><img alt="Spisesalen på Kverneriet Solli" loading="lazy" src="/assets/img/r/trio-solli-1200.jpg" srcset="/assets/img/r/trio-solli-480.jpg 480w, /assets/img/r/trio-solli-800.jpg 800w, /assets/img/r/trio-solli-1200.jpg 1200w, /assets/img/r/trio-solli-1400.jpg 1400w" sizes="(max-width:760px) 100vw, 50vw" width="1400" height="935"></picture></figure>
+          <figure class="photo" style="aspect-ratio:3/4"><img data-bilde="forside.sted.solli" alt="Spisesalen på Kverneriet Solli" loading="lazy" src="/assets/img/trio-solli.jpg"></figure>
           <h3 class="display-3">Solli</h3>
           <span class="kv-eyebrow"><span class="glyph" aria-hidden="true">⋮</span> <span data-i18n="home.card.solli">Henrik Ibsens gate 100, Oslo · Fra lunsj til cocktails</span></span>
           <span class="venue-panel__cta" data-i18n="act.explore">Utforsk</span>
         </a>
         <a class="venue-panel" href="/tonsberg/">
-          <figure class="photo" style="aspect-ratio:3/4"><picture><source type="image/webp" srcset="/assets/img/r/trio-tonsberg-480.webp 480w, /assets/img/r/trio-tonsberg-800.webp 800w, /assets/img/r/trio-tonsberg-1200.webp 1200w, /assets/img/r/trio-tonsberg-1400.webp 1400w" sizes="(max-width:760px) 100vw, 50vw"><img alt="Bryggeterrassen til Kverneriet Tønsberg med kanalen bak" loading="lazy" src="/assets/img/r/trio-tonsberg-1200.jpg" srcset="/assets/img/r/trio-tonsberg-480.jpg 480w, /assets/img/r/trio-tonsberg-800.jpg 800w, /assets/img/r/trio-tonsberg-1200.jpg 1200w, /assets/img/r/trio-tonsberg-1400.jpg 1400w" sizes="(max-width:760px) 100vw, 50vw" width="1400" height="2096"></picture></figure>
+          <figure class="photo" style="aspect-ratio:3/4"><img data-bilde="forside.sted.tonsberg" alt="Bryggeterrassen til Kverneriet Tønsberg med kanalen bak" loading="lazy" src="/assets/img/trio-tonsberg.jpg"></figure>
           <h3 class="display-3">T&oslash;nsberg</h3>
           <span class="kv-eyebrow"><span class="glyph" aria-hidden="true">⋮</span> <span data-i18n="home.card.tonsberg">Rambergveien 15, Tønsberg · Der det hele startet</span></span>
           <span class="venue-panel__cta" data-i18n="act.explore">Utforsk</span>
@@ -220,7 +220,7 @@ def craft_section():
   <section class="section section--tint">
     <div class="wrap">
       <div class="matbaand">
-        <a class="matbaand__bilde" href="{kv.url('maten')}" data-track="cta:maten:bilde" aria-hidden="true" tabindex="-1"><img src="/assets/img/folk-kokk.jpg" alt="{e(G._D['no']['home.craftAlt'])}" loading="lazy" decoding="async"></a>
+        <a class="matbaand__bilde" href="{kv.url('maten')}" data-track="cta:maten:bilde" aria-hidden="true" tabindex="-1"><img data-bilde="forside.maten" src="/assets/img/folk-kokk.jpg" alt="{e(G._D['no']['home.craftAlt'])}" loading="lazy" decoding="async"></a>
         <div class="matbaand__tekst">
           <header class="sec-head">
             <div class="sec-head__rule"></div>
@@ -465,7 +465,7 @@ def build_about():
 
   <section class="section section--flush-top">
     <div class="wrap">
-      <figure class="photo" style="aspect-ratio:16/9"><img src="/assets/img/hero-julebord.jpg" alt="Spisesalen på Kverneriet Tønsberg" loading="lazy" decoding="async"></figure>
+      <figure class="photo" style="aspect-ratio:16/9"><img data-bilde="om.bilde" src="/assets/img/hero-julebord.jpg" alt="Spisesalen på Kverneriet Tønsberg" loading="lazy" decoding="async"></figure>
     </div>
   </section>
 

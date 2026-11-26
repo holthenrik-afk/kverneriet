@@ -304,7 +304,9 @@ export const landingPage = defineType({
     defineField({name: 'eyebrow', title: 'Liten linje over tittelen', type: 'string'}),
     defineField({name: 'h1', title: 'Tittel', type: 'string'}),
     defineField({name: 'sub', title: 'Undertekst i toppen', type: 'text', rows: 2}),
-    defineField({name: 'heroImage', title: 'Toppbilde', type: 'photo'}),
+    // Toppbildet byttes under «Bilder på nettsiden» (26.11.2026). Feltet vises bare hvis noen har fylt det ut fra før.
+    defineField({name: 'heroImage', title: 'Toppbilde', type: 'photo', hidden: ({document}) => !document?.heroImage,
+      description: 'Bytt toppbildet under Bilder på nettsiden → Landingssidene i stedet.'}),
     defineField({name: 'sectionEyebrow', title: 'Liten linje over mellomtittel', type: 'string'}),
     defineField({name: 'h2', title: 'Mellomtittel', type: 'string'}),
     defineField({name: 'body', title: 'Brødtekst', type: 'richText'}),
@@ -387,5 +389,42 @@ export const siteText = defineType({
   preview: {
     select: {no: 'no', en: 'en', standardNo: 'standardNo', hvor: 'hvor'},
     prepare: ({no, en, standardNo, hvor}) => ({title: no || standardNo, subtitle: no || en ? `Endret · ${hvor}` : hvor}),
+  },
+})
+
+// Områdene i «Bilder på nettsiden». tools/site_images.py bruker de samme navnene.
+export const SITE_IMAGE_AREAS = ['Forsiden', 'Take-away', 'Landingssidene', 'Restaurantsidene', 'Om Kverneriet']
+
+// Ett dokument per bilde som står i koden (Viktor 26.11.2026). Dokumentene lages av scripts/bilder.ts
+// med bildet som står på nettsiden i dag, så Viktor ser hva han bytter. Er bildet urørt, bruker nettsiden
+// filen den alltid har brukt. Se tools/site_images.py.
+export const siteImage = defineType({
+  name: 'siteImage',
+  title: 'Bilde på nettsiden',
+  type: 'document',
+  fields: [
+    defineField({name: 'hvor', title: 'Hvor bildet står', type: 'string', readOnly: true}),
+    defineField({name: 'side', title: 'Side', type: 'string', readOnly: true}),
+    defineField({
+      name: 'photo',
+      title: 'Bilde',
+      type: 'photo',
+      description:
+        'Dra et nytt bilde inn her, eller trykk på ⋯ og velg Replace. Klikk på bildet og dra sirkelen for å velge hva som alltid skal synes når bildet beskjæres. Trykk Publish, så er det på nettsiden etter et par minutter. Fjerner du bildet, kommer det gamle tilbake.',
+    }),
+    defineField({name: 'omrade', title: 'Område', type: 'string', readOnly: true, options: {list: SITE_IMAGE_AREAS}, hidden: true}),
+    defineField({name: 'rekkefolge', title: 'Rekkefølge', type: 'number', readOnly: true, hidden: true}),
+    defineField({name: 'key', title: 'Teknisk nøkkel', type: 'string', readOnly: true, hidden: true, validation: (r) => r.required()}),
+    // Bildet og alt-teksten som sto der da dokumentet ble laget. Er de like, endrer ikke nettsiden seg.
+    defineField({name: 'standardRef', title: 'Bildet fra koden', type: 'string', readOnly: true, hidden: true}),
+    defineField({name: 'standardAlt', title: 'Alt-teksten fra koden', type: 'string', readOnly: true, hidden: true}),
+  ],
+  preview: {
+    select: {hvor: 'hvor', side: 'side', media: 'photo', ref: 'photo.asset._ref', standardRef: 'standardRef'},
+    prepare: ({hvor, side, media, ref, standardRef}) => ({
+      title: hvor,
+      subtitle: ref && standardRef && ref !== standardRef ? `Byttet · ${side}` : !ref ? `Bildet fra koden · ${side}` : side,
+      media,
+    }),
   },
 })

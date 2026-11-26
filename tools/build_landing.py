@@ -24,7 +24,7 @@ def bar_cards():
         G.add(f'{s}.barH2', *b['h2']); G.add(f'{s}.bar1', *b['p1'])
         G.add(f'{s}.barHours', f'Åpent {hn}', f'Open {he}')
         cells += (f'        <article class="bar-kort">\n'
-                  f'          <figure class="photo" style="aspect-ratio:4/3"><img src="{b["img"]}" alt="{e(b["alt"][0])}" loading="lazy"></figure>\n'
+                  f'          <figure class="photo" style="aspect-ratio:4/3"><img data-bilde="bar.{s}" src="{b["img"]}" alt="{e(b["alt"][0])}" loading="lazy"></figure>\n'
                   f'          <h3 class="display-4" style="margin-top:var(--space-4)" data-i18n="{s}.barH2">{e(b["h2"][0])}</h3>\n'
                   f'          <p style="margin-top:var(--space-3)" data-i18n="{s}.bar1">{e(b["p1"][0])}</p>\n'
                   f'          <p class="caption" style="margin-top:var(--space-3)" data-i18n="{s}.barHours">Åpent {e(hn)}</p>\n'
@@ -64,7 +64,7 @@ def page(p):
     slug = p['slug']; meta = pages.PAGES[slug]
     gallery = bar_cards() if p.get('bars') else ''
     if p.get('gallery') and not p.get('bars'):
-        cells = ''.join(f'<figure class="photo" style="aspect-ratio:{g[2] if len(g) > 2 else "1/1"}"><img src="{g[0]}" alt="{e(g[1])}" loading="lazy"></figure>' for g in p['gallery'])
+        cells = ''.join(f'<figure class="photo" style="aspect-ratio:{g[2] if len(g) > 2 else "1/1"}"><img data-bilde="side.{p["slug"]}.galleri.{i}" src="{g[0]}" alt="{e(g[1])}" loading="lazy"></figure>' for i, g in enumerate(p['gallery'], 1))
         gallery = f'''
   <section class="section section--flush-top">
     <div class="wrap"><div class="gallery-grid" style="grid-template-columns:repeat({len(p['gallery'])},1fr)">{cells}</div></div>
@@ -111,7 +111,7 @@ def page(p):
 <main id="main">
 
   <section class="hero-dark hero-dark--short">
-    <img class="hero-dark__img" src="{meta['img']}" alt="{e(p['imgAlt'])}" fetchpriority="high" decoding="async"{(' style="object-position:' + p['pos'] + '"') if p.get('pos') else ''}><div class="hero-dark__scrim" aria-hidden="true"></div>
+    <img class="hero-dark__img" data-bilde="side.{p['slug']}.topp" src="{meta['img']}" alt="{e(p['imgAlt'])}" fetchpriority="high" decoding="async"{(' style="object-position:' + p['pos'] + '"') if p.get('pos') else ''}><div class="hero-dark__scrim" aria-hidden="true"></div>
     <div class="hero-dark__content">
       <span class="kv-eyebrow">{e(p['eyebrow'])}</span>
       <h1 class="hero-title" style="margin-top:var(--space-3);max-width:16ch">{e(p['h1'])}</h1>

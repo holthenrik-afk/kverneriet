@@ -61,7 +61,7 @@ def section():
                   f'<span class="dognet__nr" aria-hidden="true">{i + 1}</span>'
                   f'<span class="dognet__tid" data-i18n="{p}.tid">{e(tid[0])}</span>'
                   f'<span class="dognet__navn" data-i18n="{p}.title">{e(tit[0])}</span></button>\n'
-                  f'          <figure class="dognet__bilde"><img src="{bilde}" alt="{e(alt[0])}" loading="lazy" decoding="async"></figure>\n'
+                  f'          <figure class="dognet__bilde"><img data-bilde="forside.dagen.{k}" src="{bilde}" alt="{e(alt[0])}" loading="lazy" decoding="async"></figure>\n'
                   f'          <div class="dognet__tekst" id="dag-{k}">\n'
                   f'            <p data-i18n="{p}.tekst">{e(tekst[0])}</p>\n'
                   f'            <div class="dognet__handling">'

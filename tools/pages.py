@@ -103,7 +103,7 @@ PAGES = {
 }
 
 def _overrides():
-    import kv
+    import kv, site_images
     for v in kv.venues()['venues']:
         if v.get('seo'):
             PAGES[v['slug']]['title'] = v['seo'].get('title') or PAGES[v['slug']]['title']
@@ -113,6 +113,8 @@ def _overrides():
         if l.get('seoTitle'): PAGES[l['slug']]['title'] = l['seoTitle']
         if l.get('seoDescription'): PAGES[l['slug']]['desc'] = l['seoDescription']
         if l.get('img'): PAGES[l['slug']]['img'] = l['img']
+        PAGES[l['slug']]['img'] = site_images.src(f"side.{l['slug']}.topp", PAGES[l['slug']]['img'])
+    PAGES['takeaway']['img'] = site_images.src('takeaway.topp', PAGES['takeaway']['img'])
 _overrides()
 
 def check():
