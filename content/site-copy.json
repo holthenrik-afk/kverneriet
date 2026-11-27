@@ -128,280 +128,327 @@
  "storyCards": [
   {
    "key": "burgere",
-   "image": "/assets/img/g-burger.jpg",
+   "image": "https://cdn.sanity.io/images/u0hod2sg/production/96a5a1dee40576c794a7a19634c2b2734b3abe1f-1400x2096.jpg",
    "alt": {
     "no": "Burger fra Kverneriet på tallerken",
-    "en": "A Kverneriet burger on a plate"
-   },
-   "stikkord": {
-    "no": "Siden 2013",
-    "en": "Since 2013"
+    "en": "Burger fra Kverneriet på tallerken"
    },
    "title": {
-    "no": "Handcrafted burgers",
-    "en": "Handcrafted burgers"
+    "_type": "localizedString",
+    "en": "Handcrafted burgers",
+    "no": "Handcrafted burgers"
    },
+   "href": "#book",
    "sub": {
-    "no": "Kraftige smaker, uventede kombinasjoner og et kjøkken som aldri står stille.",
-    "en": "Bold flavours, unexpected combinations and details worth obsessing over."
+    "_type": "localizedText",
+    "en": "Bold flavours, unexpected combinations and details worth obsessing over.",
+    "no": "Kraftige smaker, uventede kombinasjoner og et kjøkken som aldri står stille."
+   },
+   "stikkord": {
+    "_type": "localizedString",
+    "en": "Since 2013",
+    "no": "Siden 2013"
    },
    "lenketekst": {
-    "no": "Book bord",
-    "en": "Book a table"
-   },
-   "href": "#book"
+    "_type": "localizedString",
+    "en": "Book a table",
+    "no": "Book bord"
+   }
   },
   {
    "key": "julebord",
-   "image": "/assets/img/hero-julebord.jpg",
+   "image": "https://cdn.sanity.io/images/u0hod2sg/production/f889dd40294fe1ff0c5ab686d0aaa9963f819e85-3834x5112.jpg",
    "alt": {
-    "no": "Spisesalen på Kverneriet Tønsberg",
-    "en": "The dining room at Kverneriet Tønsberg"
-   },
-   "stikkord": {
     "no": "Julebord",
-    "en": "Christmas party"
+    "en": "Julebord"
    },
    "title": {
-    "no": "SAME PROCEDURE AS EVERY YEAR? IKKE HELT.",
-    "en": "SAME PROCEDURE AS EVERY YEAR? NOT QUITE."
+    "_type": "localizedString",
+    "en": "SAME PROCEDURE AS EVERY YEAR? NOT QUITE.",
+    "no": "SAME PROCEDURE AS EVERY YEAR? IKKE HELT."
    },
+   "href": "julebord",
    "sub": {
-    "no": "Samle kollegaene eller vennegjengen til julebord. Saftige burgere, gode cocktails og god stemning rundt bordet - som fort blir en ny tradisjon!",
-    "en": "Bring your colleagues or friends together for a Christmas party. Juicy burgers, great cocktails and good times - the kind that soon becomes a new tradition."
+    "_type": "localizedText",
+    "en": "Bring your colleagues or friends together for a Christmas party. Juicy burgers, great cocktails and good times - the kind that soon becomes a new tradition.",
+    "no": "Samle kollegaene eller vennegjengen til julebord. Saftige burgere, gode cocktails og god stemning rundt bordet - som fort blir en ny tradisjon!"
+   },
+   "stikkord": {
+    "_type": "localizedString",
+    "en": "Christmas Party",
+    "no": "Julebord"
    },
    "lenketekst": {
-    "no": "Les mer om julebord",
-    "en": "Read more about Christmas parties"
-   },
-   "href": "julebord"
+    "_type": "localizedString",
+    "en": "Read more about Christmas parties",
+    "no": "Les mer om julebord"
+   }
   },
   {
    "key": "lunsj",
-   "image": "/assets/img/hero-lunsj.jpg",
+   "image": "https://cdn.sanity.io/images/u0hod2sg/production/e83cf0551eaa206803cb51903c95959e75f96a25-2400x1350.jpg",
    "alt": {
-    "no": "Gjester på uteserveringen en lys ettermiddag",
-    "en": "Guests on the terrace on a bright afternoon"
-   },
-   "stikkord": {
-    "no": "JOBBLUNSJ",
-    "en": "WORK LUNCH"
+    "no": "Servitør med drikke",
+    "en": "Servitør med drikke"
    },
    "title": {
-    "no": "BURGERS MEAN BUSINESS",
-    "en": "BURGERS MEAN BUSINESS"
+    "_type": "localizedString",
+    "en": "BURGERS MEAN BUSINESS",
+    "no": "BURGERS MEAN BUSINESS"
    },
+   "href": "#book",
    "sub": {
-    "no": "Kundemøte eller lunsj med hele kontoret? Book et av våre private rom eller samle gjengen rundt et bord.",
-    "en": "Client meeting or lunch with the whole office? Book one of our private rooms or bring the whole crew together around a table."
+    "_type": "localizedText",
+    "en": "Client meeting or lunch with the whole office? Book one of our private rooms or bring the whole crew together around a table.",
+    "no": "Kundemøte eller lunsj med hele kontoret? Book et av våre private rom eller samle gjengen rundt et bord."
+   },
+   "stikkord": {
+    "_type": "localizedString",
+    "en": "WORK LUNCH",
+    "no": "JOBBLUNSJ"
    },
    "lenketekst": {
-    "no": "Book lunsj",
-    "en": "Book lunch"
+    "_type": "localizedString",
+    "en": "Book lunch",
+    "no": "Book lunsj"
    },
-   "href": "#book"
+   "pos": "50% 37%"
   },
   {
    "key": "kveld",
-   "image": "/assets/img/hero-kveld.jpg",
+   "image": "https://cdn.sanity.io/images/u0hod2sg/production/55109166e1385647a72f0736186a1c4bb83c3fde-2400x1350.jpg",
    "alt": {
     "no": "Bartender lager en drink og smiler",
-    "en": "A bartender smiling while mixing a drink"
-   },
-   "stikkord": {
-    "no": "Til sent",
-    "en": "Until late"
+    "en": "Bartender lager en drink og smiler"
    },
    "title": {
-    "no": "Kvelden hos oss",
-    "en": "Your evening with us"
+    "_type": "localizedString",
+    "en": "Your evening with us",
+    "no": "Kvelden hos oss"
    },
+   "href": "#drinks",
    "sub": {
-    "no": "Cocktailene våre fortjener en kveld helt for seg selv. And when the kitchen closes, the cocktails keep coming!",
-    "en": "Our cocktails deserve a night out of their own. And when the kitchen closes, the cocktails keep coming."
+    "_type": "localizedText",
+    "en": "Our cocktails deserve a night out of their own. And when the kitchen closes, the cocktails keep coming.",
+    "no": "Cocktailene våre fortjener en kveld helt for seg selv. And when the kitchen closes, the cocktails keep coming!"
+   },
+   "stikkord": {
+    "_type": "localizedString",
+    "en": "Until late",
+    "no": "Til sent"
    },
    "lenketekst": {
-    "no": "Se cocktailmenyen",
-    "en": "Explore our cocktail menu"
-   },
-   "href": "#drinks"
+    "_type": "localizedString",
+    "en": "Explore our cocktail menu",
+    "no": "Se cocktailmenyen"
+   }
   },
   {
    "key": "grupper",
-   "image": "/assets/img/hero-grupper.jpg",
+   "image": "https://cdn.sanity.io/images/u0hod2sg/production/75c83bfb40005b163759741de69c24c50265dc24-2750x3438.jpg",
    "alt": {
     "no": "Servitør som setter fram glass ved et langbord",
-    "en": "A server setting down glasses at a long table"
-   },
-   "stikkord": {
-    "no": "8+ Personer",
-    "en": "8+ People"
+    "en": "Servitør som setter fram glass ved et langbord"
    },
    "title": {
-    "no": "JO FLERE, JO BEDRE",
-    "en": "THE MORE, THE MERRIER"
+    "_type": "localizedString",
+    "en": "THE MORE, THE MERRIER",
+    "no": "JO FLERE, JO BEDRE"
    },
+   "href": "packages",
    "sub": {
-    "no": "Bursdag, bedriftsmiddag eller hele gjengen samlet? Velg en av våre gruppemenyer og gjør det til en helaften.",
-    "en": "Birthdays, team dinners or a night out with the whole gang. Pick one of our set menus and make a night of it."
+    "_type": "localizedText",
+    "en": "Birthdays, team dinners or a night out with the whole gang. Pick one of our set menus and make a night of it.",
+    "no": "Bursdag, bedriftsmiddag eller hele gjengen samlet? Velg en av våre gruppemenyer og gjør det til en helaften."
+   },
+   "stikkord": {
+    "_type": "localizedString",
+    "en": "8+ People",
+    "no": "8+ Personer"
    },
    "lenketekst": {
-    "no": "SE VÅRE GRUPPEMENYER",
-    "en": "EXPLORE OUR SET MENUS"
-   },
-   "href": "packages"
+    "_type": "localizedString",
+    "en": "EXPLORE OUR SET MENUS",
+    "no": "SE VÅRE GRUPPEMENYER"
+   }
   },
   {
    "key": "takeaway",
-   "image": "/assets/img/hero-takeaway.jpg",
+   "image": "https://cdn.sanity.io/images/u0hod2sg/production/fa8a242d82e0cf27f912e4bf8b161445d2aeb607-2400x1350.jpg",
    "alt": {
     "no": "Person med take-away-pose fra Kverneriet på gaten",
-    "en": "A person carrying a Kverneriet take-away bag in the street"
-   },
-   "stikkord": {
-    "no": "HENT ELLER FÅ LEVERT",
-    "en": "Pick up or delivery"
+    "en": "Person med take-away-pose fra Kverneriet på gaten"
    },
    "title": {
-    "no": "DIN SOFA. VÅRE BURGERE.",
-    "en": "YOUR SOFA. OUR BURGERS."
+    "_type": "localizedString",
+    "en": "YOUR SOFA. OUR BURGERS.",
+    "no": "DIN SOFA. VÅRE BURGERE."
    },
+   "href": "#order",
    "sub": {
-    "no": "Noen ganger frister sofaen mer enn en tur på restaurant. Helt fair! Bestill Kverneriet for henting, eller få maten levert i Oslo.",
-    "en": "Sometimes the sofa is more tempting than a night out. Fair enough! Order Kverneriet for pickup or have it delivered straight to your door in Oslo."
+    "_type": "localizedText",
+    "en": "Sometimes the sofa is more tempting than a night out. Fair enough! Order Kverneriet for pickup or have it delivered straight to your door in Oslo.",
+    "no": "Noen ganger frister sofaen mer enn en tur på restaurant. Helt fair! Bestill Kverneriet for henting, eller få maten levert i Oslo."
+   },
+   "stikkord": {
+    "_type": "localizedString",
+    "en": "Pick up or delivery",
+    "no": "HENT ELLER FÅ LEVERT"
    },
    "lenketekst": {
-    "no": "Bestill take-away",
-    "en": "Order take-away"
-   },
-   "href": "#order"
+    "_type": "localizedString",
+    "en": "Order take-away",
+    "no": "Bestill take-away"
+   }
   },
   {
    "key": "familie",
-   "image": "/assets/img/kort-familie.jpg",
+   "image": "https://cdn.sanity.io/images/u0hod2sg/production/ecad74149b83959c488f1446c585c60e49e9f368-1200x900.jpg",
    "alt": {
     "no": "Bord dekket med mat til deling",
-    "en": "A table set with food to share"
-   },
-   "stikkord": {
-    "no": "Barnemeny",
-    "en": "Kids menu"
+    "en": "Bord dekket med mat til deling"
    },
    "title": {
-    "no": "SMÅ FOODIES, STORE SMAKER",
-    "en": "GOOD FOOD FOR LITTLE FOODIES"
+    "_type": "localizedString",
+    "en": "GOOD FOOD FOR LITTLE FOODIES",
+    "no": "SMÅ FOODIES, STORE SMAKER"
    },
+   "href": "#kids",
    "sub": {
-    "no": "God mat er ikke bare for de voksne. Vi har selvfølgelig en egen meny for våre minste gjester på alle tre restaurantene.",
-    "en": "Because good food isn't just for grown-ups. Check out our kids' menu, available at all three restaurants."
+    "_type": "localizedText",
+    "en": "Because good food isn't just for grown-ups. Check out our kids' menu, available at all three restaurants.",
+    "no": "God mat er ikke bare for de voksne. Vi har selvfølgelig en egen meny for våre minste gjester på alle tre restaurantene."
+   },
+   "stikkord": {
+    "_type": "localizedString",
+    "en": "Kids menu",
+    "no": "Barnemeny"
    },
    "lenketekst": {
-    "no": "SE VÅR BARNEMENY",
-    "en": "Explore our kids' menu"
-   },
-   "href": "#kids"
+    "_type": "localizedString",
+    "en": "Explore our kids' menu",
+    "no": "SE VÅR BARNEMENY"
+   }
   }
  ],
  "occasionCards": [
   {
    "key": "privaterom",
-   "image": "/assets/img/ln-burger.jpg",
+   "image": "https://cdn.sanity.io/images/u0hod2sg/production/58f059709d07c9df54cfd07d36bac203774b1686-2400x1600.jpg",
    "alt": {
-    "no": "Burger servert sent på kvelden",
-    "en": "A burger served late in the evening"
-   },
-   "stikkord": {
-    "no": "Private Rom",
-    "en": "Private Room"
+    "no": "Chambre Séparée Tønsberg",
+    "en": "Chambre Séparée Tønsberg"
    },
    "title": {
-    "no": "CHAMBRE SÉPARÉE",
-    "en": "CHAMBRE SÉPARÉE"
+    "_type": "localizedString",
+    "en": "CHAMBRE SÉPARÉE",
+    "no": "CHAMBRE SÉPARÉE"
    },
+   "href": "selskap",
    "sub": {
-    "no": "Noen anledninger fortjener litt ekstra. Et eget rom, en intim atmosfære og den perfekte rammen for private middager, feiringer og møter utenom det vanlige.",
-    "en": "Some occasions deserve a little something extra. A private room, an intimate atmosphere and the perfect setting for private dinners, celebrations and meetings that are anything but ordinary."
+    "_type": "localizedText",
+    "en": "Some occasions deserve a little something extra. A private room, an intimate atmosphere and the perfect setting for private dinners, celebrations and meetings that are anything but ordinary.",
+    "no": "Noen anledninger fortjener litt ekstra. Et eget rom, en intim atmosfære og den perfekte rammen for private middager, feiringer og møter utenom det vanlige."
+   },
+   "stikkord": {
+    "_type": "localizedString",
+    "en": "Private Room",
+    "no": "Private Rom"
    },
    "lenketekst": {
-    "no": "Utforske våre private rom",
-    "en": "Explore our private rooms"
+    "_type": "localizedString",
+    "en": "Explore our private rooms",
+    "no": "Utforske våre private rom"
    },
-   "href": "selskap"
+   "pos": "50% 50%"
   },
   {
    "key": "bursdag",
-   "image": "/assets/img/hero-lunsj.jpg",
+   "image": "https://cdn.sanity.io/images/u0hod2sg/production/c588933af5b479014d434bf7eb5a2dcc9117da3e-2786x3483.jpg",
    "alt": {
     "no": "Gjester på uteserveringen en lys ettermiddag",
-    "en": "Guests on the terrace on a bright afternoon"
-   },
-   "stikkord": {
-    "no": "Bursdag",
-    "en": "Birthday"
+    "en": "Gjester på uteserveringen en lys ettermiddag"
    },
    "title": {
-    "no": "IT'S YOUR PARTY!",
-    "en": "IT'S YOUR PARTY!"
+    "_type": "localizedString",
+    "en": "IT'S YOUR PARTY!",
+    "no": "IT'S YOUR PARTY!"
    },
+   "href": "selskap",
    "sub": {
-    "no": "Du blir ikke yngre, men bursdagene kan bare bli bedre! Inviter favorittfolka dine, så sørger vi for at årets feiring blir en å huske.",
-    "en": "You're not getting any younger, but birthdays just keep getting better! Bring your favourite people, and we'll make sure this year's celebration is one to remember."
+    "_type": "localizedText",
+    "en": "You're not getting any younger, but birthdays just keep getting better! Bring your favourite people, and we'll make sure this year's celebration is one to remember.",
+    "no": "Du blir ikke yngre, men bursdagene kan bare bli bedre! Inviter favorittfolka dine, så sørger vi for at årets feiring blir en å huske."
+   },
+   "stikkord": {
+    "_type": "localizedString",
+    "en": "Birthday",
+    "no": "Bursdag"
    },
    "lenketekst": {
-    "no": "LES MER OM BURSDAGSFEIRING",
-    "en": "EXPLORE BIRTHDAY CELEBRATIONS"
+    "_type": "localizedString",
+    "en": "EXPLORE BIRTHDAY CELEBRATIONS",
+    "no": "LES MER OM BURSDAGSFEIRING"
    },
-   "href": "selskap"
+   "pos": "48% 34%"
   },
   {
    "key": "selskap",
-   "image": "/assets/img/hero-selskap.jpg",
+   "image": "https://cdn.sanity.io/images/u0hod2sg/production/d1acbcdead011201de60026b32f0bb9ab6873156-1039x1556.jpg",
    "alt": {
     "no": "Gjester ved bordene på uteserveringen",
-    "en": "Guests at the tables on the terrace"
-   },
-   "stikkord": {
-    "no": "9-60 personer",
-    "en": "9–60 PEOPLE"
+    "en": "Gjester ved bordene på uteserveringen"
    },
    "title": {
-    "no": "VI TRENGER ET STØRRE BORD.",
-    "en": "WE'RE GONNA NEED A BIGGER TABLE."
+    "_type": "localizedString",
+    "en": "WE'RE GONNA NEED A BIGGER TABLE.",
+    "no": "VI TRENGER ET STØRRE BORD."
    },
+   "href": "selskap",
    "sub": {
-    "no": "Store planer? Stor feiring? Perfekt. Samle hele gjengen, så fikser vi maten, drikken og den gode stemningen.",
-    "en": "Big plans? Big celebrations? Perfect. Round up the whole gang and leave the food, drinks and good times to us."
+    "_type": "localizedText",
+    "en": "Big plans? Big celebrations? Perfect. Round up the whole gang and leave the food, drinks and good times to us.",
+    "no": "Store planer? Stor feiring? Perfekt. Samle hele gjengen, så fikser vi maten, drikken og den gode stemningen."
+   },
+   "stikkord": {
+    "_type": "localizedString",
+    "en": "9–60 PEOPLE",
+    "no": "9-60 personer"
    },
    "lenketekst": {
-    "no": "LES MER OM SELSKAP",
-    "en": "Explore groups & events"
-   },
-   "href": "selskap"
+    "_type": "localizedString",
+    "en": "Explore groups & events",
+    "no": "LES MER OM SELSKAP"
+   }
   },
   {
    "key": "utdrikningslag",
-   "image": "/assets/img/index-hero.jpg",
+   "image": "https://cdn.sanity.io/images/u0hod2sg/production/1429ec0bc182fc8bf3f3b91af9c545a26edf294a-1210x618.png",
    "alt": {
-    "no": "Burger fra Kverneriet på tallerken",
-    "en": "A Kverneriet burger on the plate"
-   },
-   "stikkord": {
     "no": "UTDRIKNINGSLAG",
-    "en": "BACHELOR(ETTE) PARTY"
+    "en": "UTDRIKNINGSLAG"
    },
    "title": {
-    "no": "FØRST FEST. SÅ JA!",
-    "en": "FIRST THE PARTY. THEN THE “I DO”!"
+    "_type": "localizedString",
+    "en": "FIRST THE PARTY. THEN THE “I DO”!",
+    "no": "FØRST FEST. SÅ JA!"
    },
+   "href": "selskap",
    "sub": {
-    "no": "Før noen sier ja, skal hele gjengen ha sitt å si. Start feiringen hos oss med god mat, noe i glasset og historier som kanskje ikke trenger å bli med i bryllupstalen.",
-    "en": "Before anyone says yes, the whole gang gets their say. Start the celebration with us: good food, something in your glass and stories that might not make the wedding speech."
+    "_type": "localizedText",
+    "en": "Before anyone says yes, the whole gang gets their say. Start the celebration with us: good food, something in your glass and stories that might not make the wedding speech.",
+    "no": "Før noen sier ja, skal hele gjengen ha sitt å si. Start feiringen hos oss med god mat, noe i glasset og historier som kanskje ikke trenger å bli med i bryllupstalen."
+   },
+   "stikkord": {
+    "_type": "localizedString",
+    "en": "BACHELOR(ETTE) PARTY",
+    "no": "UTDRIKNINGSLAG"
    },
    "lenketekst": {
-    "no": "Les mer om utdrikningslag",
-    "en": "Read more about bachelor(ette) parties"
-   },
-   "href": "selskap"
+    "_type": "localizedString",
+    "en": "Read more about bachelor(ette) parties",
+    "no": "Les mer om utdrikningslag"
+   }
   }
  ]
 }

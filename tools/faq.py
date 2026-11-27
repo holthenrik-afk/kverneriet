@@ -82,14 +82,17 @@ def venue_faq(v):
     return q + extra(slug)
 
 def kids_answer(v, lang):
-    items = kids_items(v['slug']); pdf = v['menuPdf']['kids']
+    """Prisen er alltid «fra» den billigste barnemenyen i Innstillinger → Selskap og pakker (99 kr, Viktor 27.11.2026).
+    Retter som koster mindre enn det, f.eks. fries alene, er ikke en barnemeny og tas ikke med."""
+    k = PK['kids']; pdf = v['menuPdf']['kids']
+    items = [i for i in kids_items(v['slug']) if int(re.search(r'\d+', i['price']).group()) >= k]
+    lenke = {'no': f' <a href="{pdf}" rel="noopener" target="_blank">Se barnemenyen (PDF)</a>.', 'en': f' <a href="{pdf}" rel="noopener" target="_blank">See the kids menu (PDF)</a>.'}[lang] if pdf else ''
     if items:
-        lo = min(int(re.search(r'\d+', i['price']).group()) for i in items); hi = max(int(re.search(r'\d+', i['price']).group()) for i in items)
         names = ', '.join(i['name'] for i in items)
-        if lang == 'no': return f'Ja. Barnemenyen har {names} ({lo}–{hi} kr).' + (f' <a href="{pdf}" rel="noopener" target="_blank">Se barnemenyen (PDF)</a>.' if pdf else '')
-        return f'Yes. The kids menu has {names} (NOK {lo}–{hi}).' + (f' <a href="{pdf}" rel="noopener" target="_blank">See the kids menu (PDF)</a>.' if pdf else '')
-    if lang == 'no': return f'Ved selskapsbooking tilbyr vi barnemeny til {PK["kids"]} kr for gjester under 12. Ellers finner du barnevennlige retter som fries, chicken tenders og soft serve på menyen – spør oss, så hjelper vi.'
-    return f'For group bookings we offer a kids menu at NOK {PK["kids"]} for guests under 12. Otherwise the menu has child-friendly options like fries, chicken tenders and soft serve – just ask.'
+        if lang == 'no': return f'Ja. Barnemenyen for gjester under 12 koster fra {k} kr og har {names}.' + lenke
+        return f'Yes. The kids menu for guests under 12 starts at NOK {k} and has {names}.' + lenke
+    if lang == 'no': return f'Ja. Barnemenyen for gjester under 12 koster fra {k} kr.' + lenke
+    return f'Yes. The kids menu for guests under 12 starts at NOK {k}.' + lenke
 
 def general_faq():
     return _general_faq() + extra('index')
@@ -164,8 +167,8 @@ def _landing_faq(slug):
              'Can I fit a burger into a one-hour lunch break?', 'Yes. Burgers are cooked to order and come out fast, and the fries are prepped over three days. Short on time? Pre-order take-away and pick it up.'),
         ],
         'julebord': [
-            ('faq.jul.price', 'Hva koster julebord hos Kverneriet?', f'Grupper over 8 (7 i Tønsberg) velger én matpakke for hele bordet: {pk_no} per person. Barnemeny {PK["kids"]} kr for gjester under 12.',
-             'How much is a Christmas party at Kverneriet?', f'Groups larger than 8 (7 in Tønsberg) choose one food package for the whole table: {pk_en} per person. Kids menu NOK {PK["kids"]} for guests under 12.'),
+            ('faq.jul.price', 'Hva koster julebord hos Kverneriet?', f'Grupper over 8 (7 i Tønsberg) velger én matpakke for hele bordet: {pk_no} per person. Barnemeny fra {PK["kids"]} kr for gjester under 12.',
+             'How much is a Christmas party at Kverneriet?', f'Groups larger than 8 (7 in Tønsberg) choose one food package for the whole table: {pk_en} per person. Kids menu from NOK {PK["kids"]} for guests under 12.'),
             ('faq.jul.where', 'Hvor kan vi ha julebord?', 'På alle tre restaurantene: Majorstua og Solli i Oslo, og Tønsberg. Baren holder åpent etter at kjøkkenet stenger, så kvelden kan fortsette etter maten.',
              'Where can we hold the party?', 'At all three restaurants: Majorstua and Solli in Oslo, and Tønsberg. The bar stays open after the kitchen closes, so the evening can continue after dinner.'),
             ('faq.jul.how', 'Hvordan bestiller vi julebord?', 'Send en gruppeforespørsel med antall, dato og tidsrom. Vi svarer på e-post med forslag til bord og meny. Bordet er bekreftet når du har fått bekreftelsen fra oss.',
@@ -176,10 +179,10 @@ def _landing_faq(slug):
         'selskap': [
             ('faq.sel.size', 'Hvor stor må gruppen være?', 'Grupper over 8 (7 i Tønsberg) booker som selskap og velger matpakke for bordet. Mindre grupper booker online som vanlig, eller kommer innom – vi har mange drop-in-bord.',
              'How big does the group need to be?', 'Groups larger than 8 (7 in Tønsberg) book as a party and choose a food package for the table. Smaller groups book online as usual, or just drop in – we keep plenty of walk-in tables.'),
-            ('faq.sel.packages', 'Hva inneholder matpakkene?', ' '.join(f'{p["name"]} ({p["price"]} kr): {p["desc"]}' for p in PK['items']),
-             'What is in the food packages?', ' '.join(f'{p["name"]} (NOK {p["price"]}): {p.get("introEn") or p["desc"]}' for p in PK['items'])),
-            ('faq.sel.kids', 'Kan barn være med?', f'Selvfølgelig. Barnemeny til {PK["kids"]} kr for gjester under 12 – hamburger med fries, chicken tenders med fries eller ostetoast.',
-             'Can children come?', f'Of course. Kids menu at NOK {PK["kids"]} for guests under 12 – a hamburger with fries, chicken tenders with fries, or a ham and cheese toastie.'),
+            ('faq.sel.packages', 'Hva inneholder matpakkene?', ' '.join(f'{p["name"]} ({p["price"]} kr): {p["desc"]}' for p in PK['items']) + ' <a href="/packages/">Se selskapsmenyene</a>.',
+             'What is in the food packages?', ' '.join(f'{p["name"]} (NOK {p["price"]}): {p.get("introEn") or p["desc"]}' for p in PK['items']) + ' <a href="/packages/">See the set menus</a>.'),
+            ('faq.sel.kids', 'Kan barn være med?', f'Selvfølgelig. Barnemeny fra {PK["kids"]} kr for gjester under 12 – hamburger med fries, chicken tenders med fries eller ostetoast.',
+             'Can children come?', f'Of course. Kids menu from NOK {PK["kids"]} for guests under 12 – a hamburger with fries, chicken tenders with fries, or a ham and cheese toastie.'),
             ('faq.sel.how', 'Hvordan booker vi?', 'Trykk «Send gruppeforespørsel», velg restaurant og fyll inn antall, dato og tidsrom. Vi svarer på e-post, og bordet er bekreftet når du har fått bekreftelsen.',
              'How do we book?', 'Press “Send group request”, choose a restaurant and fill in headcount, date and time window. We reply by e-mail, and the table is confirmed once you have our confirmation.'),
         ],
@@ -397,9 +400,9 @@ def GRUPPER():
              'Do you have vegetarian dishes?',
              'Yes, there are vegetarian options on the menu and several dishes can be adapted. Ask your server and we will help you find something.'),
             ('faq.s.kids', 'Er det barnevennlig?',
-             'Ja. Barnemenyen finnes på alle tre restaurantene og har hamburger med fries, chicken tenders med fries, ostetoast eller bare fries, fra 89 til 169 kr. Den kommer med tegninger og oppgaver mens de venter på maten.',
+             f'Ja. Barnemenyen finnes på alle tre restaurantene og har hamburger med fries, chicken tenders med fries eller ostetoast, fra {PK["kids"]} kr. Den kommer med tegninger og oppgaver mens de venter på maten.',
              'Is it child friendly?',
-             'Yes. The kids menu is available at all three restaurants and has a hamburger with fries, chicken tenders with fries, a ham and cheese toastie, or just fries, from NOK 89 to 169. It comes with drawings and puzzles while they wait.'),
+             f'Yes. The kids menu is available at all three restaurants and has a hamburger with fries, chicken tenders with fries or a ham and cheese toastie, from NOK {PK["kids"]}. It comes with drawings and puzzles while they wait.'),
             ('faq.s.pris', 'Hva koster en burger?',
              f'Burgerne koster fra {burger_range("majorstua")[0]} til {burger_range("majorstua")[1]} kr, med 150 g patty av kjøtt vi kverner selv. Fries kommer i tillegg, fra {fries_from() or 84} kr. <a href="/meny/">Se hele menyen med priser</a>.',
              'What does a burger cost?',

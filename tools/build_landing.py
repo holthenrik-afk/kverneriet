@@ -84,6 +84,10 @@ def page(p):
         cta_primary = f'<a class="btn btn--primary btn--lg" href="/majorstua/#booking" data-book-open data-book-mode="large" data-track="lp:{slug}:group" data-i18n="lp.groupCta">Send gruppeforespørsel</a>'
     cta_secondary = (f'<a class="btn btn--ghost btn--md" href="/meny/" data-i18n="act.seeMenu">Se menyen</a>' if p.get('cta2') == 'menu'
                      else f'<a class="btn btn--ghost btn--md" href="/takeaway/" data-order-open data-track="lp:{slug}:takeaway" data-i18n="act.order">Bestill take-away</a>')
+    # Selskap og julebord: mange skjønner ikke hva selskapsmenyene er, så siden med pakkene er én knapp unna (Viktor 27.11.2026)
+    if slug in ('selskap', 'julebord'):
+        G.add('lp.packagesCta', 'Se selskapsmenyene', 'See the set menus')
+        cta_secondary += f'\n          <a class="btn btn--outline btn--md" href="/packages/" data-track="lp:{slug}:packages" data-i18n="lp.packagesCta">Se selskapsmenyene</a>'
     # Baren og late night: drikkemenyene er det gjesten leter etter (Viktor 23.11.2026)
     if slug in ('cocktails', 'late-night'):
         G.add('lp.drinksMenus', 'Se drikkemenyene', 'See the drinks menus')

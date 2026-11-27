@@ -2,13 +2,60 @@ import {defineConfig} from 'sanity'
 import {structureTool, type StructureBuilder} from 'sanity/structure'
 import {visionTool} from '@sanity/vision'
 import {schemaTypes} from './schemaTypes'
-import {SITE_IMAGE_AREAS, SITE_TEXT_AREAS} from './schemaTypes/documents'
+import {LANDING_PAGES, SITE_IMAGE_AREAS, SITE_TEXT_AREAS} from './schemaTypes/documents'
 import {PostPreview} from './preview/PostPreview'
 
 // Kortene på forsiden står både øverst og inne i «Tekster på nettsiden», der Viktor leter etter tekstene.
 // Det er samme dokument begge steder.
 const karuseller = (S: StructureBuilder) =>
   S.listItem().title('Karusellene på forsiden').id('frontCarousels').child(S.document().schemaType('frontCarousels').documentId('frontCarousels').title('Karusellene på forsiden'))
+
+const enkelt = (S: StructureBuilder, id: string, type: string, tittel: string) =>
+  S.listItem().title(tittel).id(id).child(S.document().schemaType(type).documentId(id).title(tittel))
+
+// Drikkemenyene og barnemenyen i PDF ligger under Menyer, der Viktor leter (27.11.2026).
+const pdfer = (S: StructureBuilder) => enkelt(S, 'menuPdfs', 'menuPdfs', 'Drikkemeny og barnemeny (PDF)')
+const privateRom = (S: StructureBuilder) => enkelt(S, 'privateRooms', 'privateRooms', 'Private rom (Chambre Séparée)')
+
+const menyer = (S: StructureBuilder) =>
+  S.listItem().title('Menyer').id('menyer').child(
+    S.list()
+      .title('Menyer')
+      .items([
+        pdfer(S),
+        S.divider(),
+        S.listItem().title('Matmenyene (skrives inn)').child(S.documentTypeList('menu').title('Matmenyene')),
+      ]),
+  )
+
+// Landingssidene med sidenavn (Fries, Julebord …), i «Tekster på nettsiden» → Landingssider og på toppnivå.
+// Det er de samme dokumentene begge steder (Viktor 27.11.2026: fant ikke teksten på Fries og Julebord).
+const LANDINGSSIDER = LANDING_PAGES.map((p) => `/${p.value}/`)
+const landingssider = (S: StructureBuilder) =>
+  S.listItem().title('Landingssider').id('landingssider').child(
+    S.list()
+      .title('Landingssider')
+      .items([
+        ...LANDING_PAGES.map((p) => enkelt(S, `landing-${p.value}`, 'landingPage', p.title)),
+        privateRom(S),
+        S.divider(),
+        S.listItem().title('Lenker og knapper på landingssidene og /packages/').child(
+          S.documentTypeList('siteText')
+            .title('Lenker og knapper')
+            .filter('_type == "siteText" && omrade == "Landingssider"')
+            .defaultOrdering([{field: 'rekkefolge', direction: 'asc'}])
+            .initialValueTemplates([]),
+        ),
+        S.listItem().title('Spørsmål og svar på landingssidene').child(
+          S.documentTypeList('siteText')
+            .title('Spørsmål og svar på landingssidene')
+            .filter('_type == "siteText" && key match "faq.*" && hvor in $sider')
+            .params({sider: LANDINGSSIDER})
+            .defaultOrdering([{field: 'rekkefolge', direction: 'asc'}])
+            .initialValueTemplates([]),
+        ),
+      ]),
+  )
 
 // «Bilder på nettsiden» samler alle bildene, også de som har en plass fra før (karusellene, restaurantene
 // og presseomtalene), så Viktor finner alle bildene på ett sted (26.11.2026).
@@ -29,6 +76,7 @@ const bilder = (S: StructureBuilder) =>
         ),
         S.divider(),
         karuseller(S),
+        privateRom(S),
         S.listItem().title('Restaurantene: toppbilde, om-bilde, galleri og menybilde').child(S.documentTypeList('venue').title('Restauranter')),
         S.listItem().title('Presseomtaler').child(S.documentTypeList('pressItem').title('Presseomtaler').defaultOrdering([{field: 'order', direction: 'asc'}])),
         S.listItem().title('Blogginnlegg').child(S.documentTypeList('post').title('Blogginnlegg').defaultOrdering([{field: 'publishedAt', direction: 'desc'}])),
@@ -64,7 +112,7 @@ export default defineConfig({
                   ),
                   S.divider(),
                   ...SITE_TEXT_AREAS.map((omrade) =>
-                    S.listItem().title(omrade).child(
+                    omrade === 'Landingssider' ? landingssider(S) : S.listItem().title(omrade).child(
                       S.documentTypeList('siteText')
                         .title(omrade)
                         .filter('_type == "siteText" && omrade == $omrade')
@@ -77,14 +125,16 @@ export default defineConfig({
             ),
             bilder(S),
             karuseller(S),
+            privateRom(S),
             S.divider(),
             S.listItem().title('Restauranter').child(S.documentTypeList('venue').title('Restauranter')),
-            S.listItem().title('Menyer').child(S.documentTypeList('menu').title('Menyer')),
+            menyer(S),
+            pdfer(S),
             S.divider(),
             S.listItem().title('Blogg').child(S.documentTypeList('post').title('Blogginnlegg').defaultOrdering([{field: 'publishedAt', direction: 'desc'}])),
             S.listItem().title('Presseomtaler').child(S.documentTypeList('pressItem').title('Presseomtaler').defaultOrdering([{field: 'order', direction: 'asc'}])),
             S.listItem().title('Spørsmål og svar').child(S.documentTypeList('faqItem').title('Spørsmål og svar')),
-            S.listItem().title('Landingssider').child(S.documentTypeList('landingPage').title('Landingssider')),
+            landingssider(S),
             S.divider(),
             S.listItem().title('Innstillinger').id('siteSettings').child(S.document().schemaType('siteSettings').documentId('siteSettings')),
           ]),
@@ -93,9 +143,9 @@ export default defineConfig({
   ],
   schema: {
     types: schemaTypes,
-    templates: (prev) => prev.filter((t) => !['siteSettings', 'siteText', 'siteImage', 'frontCarousels'].includes(t.schemaType)),
+    templates: (prev) => prev.filter((t) => !['siteSettings', 'siteText', 'siteImage', 'frontCarousels', 'menuPdfs', 'privateRooms', 'landingPage'].includes(t.schemaType)),
   },
   document: {
-    actions: (prev, {schemaType}) => (['siteSettings', 'siteText', 'siteImage', 'frontCarousels'].includes(schemaType) ? prev.filter((a) => !['unpublish', 'delete', 'duplicate'].includes(a.action || '')) : prev),
+    actions: (prev, {schemaType}) => (['siteSettings', 'siteText', 'siteImage', 'frontCarousels', 'menuPdfs', 'privateRooms', 'landingPage'].includes(schemaType) ? prev.filter((a) => !['unpublish', 'delete', 'duplicate'].includes(a.action || '')) : prev),
   },
 })

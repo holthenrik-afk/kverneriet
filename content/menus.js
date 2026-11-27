@@ -569,7 +569,7 @@ window.KV_CONTENT={
             "items": [
               {
                 "name": "Hamburger & Fries",
-                "price": "169.-",
+                "price": "179.-",
                 "description": "100 g beef patty, ketchup and fries on the side.",
                 "allergens": [
                   "H",
@@ -1758,7 +1758,7 @@ window.KV_CONTENT={
             "items": [
               {
                 "name": "Hamburger & Fries",
-                "price": "169.-",
+                "price": "179.-",
                 "description": "100 g beef patty, ketchup and fries on the side.",
                 "allergens": [
                   "H",

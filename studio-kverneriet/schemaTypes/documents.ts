@@ -39,8 +39,11 @@ export const siteSettings = defineType({
     defineField({name: 'packagesNote', title: 'Regel for selskap', type: 'string', group: 'packages'}),
     defineField({name: 'packages', title: 'Matpakker', type: 'array', of: [{type: 'packageItem'}], group: 'packages',
       description: 'Står på /packages/, i bookingskjemaet og på selskapssidene. Dra for å endre rekkefølgen.'}),
-    defineField({name: 'kidsPrice', title: 'Barnemeny ved selskap (kr)', type: 'number', group: 'packages'}),
-    defineField({name: 'kidsNote', title: 'Merknad barnemeny', type: 'string', group: 'packages'}),
+    defineField({name: 'kidsPrice', title: 'Barnemeny fra (kr)', type: 'number', group: 'packages',
+      description: 'Prisen på den billigste barnemenyen. Står som «Barnemeny fra 99 kr» på /packages/, i bookingskjemaet og i spørsmål og svar.',
+      validation: (r) => r.required().min(1)}),
+    // Brukes ikke på nettsiden lenger (27.11.2026). Skjult, men verdien står i datasettet.
+    defineField({name: 'kidsNote', title: 'Merknad barnemeny', type: 'string', group: 'packages', hidden: true}),
     defineField({name: 'heroSub', title: 'Den lille linjen over overskriften på forsiden', description: 'Står over «Handcrafted burgers». Brukes også av Google, så «burgerrestaurant» og stedene bør være med.', type: 'localizedString', group: 'hero'}),
     defineField({name: 'heroLede', title: 'Ingress i toppen av forsiden', type: 'localizedText', group: 'hero'}),
     defineField({name: 'brandStory', title: 'Kort om Kverneriet (brukes i søk og AI-svar)', type: 'localizedText', group: 'story'}),
@@ -102,7 +105,6 @@ export const venue = defineType({
   groups: [
     {name: 'basic', title: 'Grunnlag', default: true},
     {name: 'hours', title: 'Åpningstider'},
-    {name: 'pdf', title: 'Drikkemeny og barnemeny'},
     {name: 'booking', title: 'Booking og take-away'},
     {name: 'content', title: 'Tekst og bilder'},
   ],
@@ -164,10 +166,10 @@ export const venue = defineType({
         defineField({name: 'foodora', title: 'Foodora', type: 'url'}),
       ],
     }),
-    defineField({name: 'drinksPdf', title: 'Drikkemeny (PDF)', type: 'file', options: {accept: 'application/pdf'}, group: 'pdf',
-      description: 'Last opp ny drikkemeny og trykk Publish. Den vises på restaurantsiden, på menysiden og på /meny/#drikkemeny, som «Se cocktailmenyen» på forsiden går til.'}),
-    defineField({name: 'kidsPdf', title: 'Barnemeny (PDF)', type: 'file', options: {accept: 'application/pdf'}, group: 'pdf',
-      description: 'Vises på menysiden og på /meny/#barnemeny.'}),
+    // Flyttet til dokumentet «Drikkemeny og barnemeny (PDF)» (menuPdfs) 27.11.2026. Feltene er skjult, og nettsiden
+    // leser dem bare hvis det dokumentet mangler.
+    defineField({name: 'drinksPdf', title: 'Drikkemeny (PDF)', type: 'file', options: {accept: 'application/pdf'}, hidden: true, readOnly: true}),
+    defineField({name: 'kidsPdf', title: 'Barnemeny (PDF)', type: 'file', options: {accept: 'application/pdf'}, hidden: true, readOnly: true}),
     defineField({name: 'heroImage', title: 'Toppbilde', type: 'photo', group: 'content'}),
     defineField({name: 'heroSub', title: 'Undertekst i toppen', type: 'localizedString', group: 'content'}),
     defineField({name: 'slogan', title: 'Slagord', type: 'localizedString', group: 'content'}),
@@ -286,6 +288,12 @@ export const post = defineType({
   preview: {select: {title: 'title', subtitle: 'publishedAt', media: 'mainImage'}},
 })
 
+// Landingssidene i samme rekkefølge som kv.LANDING_SLUGS i tools/kv.py.
+export const LANDING_PAGES = [
+  {title: 'Lunsj', value: 'lunsj'}, {title: 'Middag', value: 'middag'}, {title: 'Julebord', value: 'julebord'}, {title: 'Selskap', value: 'selskap'},
+  {title: 'Cocktails', value: 'cocktails'}, {title: 'Late night', value: 'late-night'}, {title: 'Fries', value: 'fries'}, {title: 'Soft serve', value: 'soft-serve'},
+]
+
 export const landingPage = defineType({
   name: 'landingPage',
   title: 'Landingsside',
@@ -295,26 +303,30 @@ export const landingPage = defineType({
       name: 'slug',
       title: 'Side',
       type: 'string',
-      options: {list: [{title: 'Lunsj', value: 'lunsj'}, {title: 'Middag', value: 'middag'}, {title: 'Julebord', value: 'julebord'}, {title: 'Selskap', value: 'selskap'}, {title: 'Cocktails', value: 'cocktails'}, {title: 'Late night', value: 'late-night'}, {title: 'Fries', value: 'fries'}, {title: 'Soft serve', value: 'soft-serve'}]},
+      options: {list: LANDING_PAGES},
       validation: (r) => r.required(),
       readOnly: true,
     }),
     defineField({name: 'seoTitle', title: 'SEO-tittel (maks 60)', type: 'string', validation: (r) => r.max(60)}),
     defineField({name: 'seoDescription', title: 'SEO-beskrivelse (maks 155)', type: 'text', rows: 3, validation: (r) => r.max(155)}),
-    defineField({name: 'eyebrow', title: 'Liten linje over tittelen', type: 'string'}),
-    defineField({name: 'h1', title: 'Tittel', type: 'string'}),
-    defineField({name: 'sub', title: 'Undertekst i toppen', type: 'text', rows: 2}),
+    defineField({name: 'eyebrow', title: 'Liten linje over tittelen', type: 'string', description: 'Står over den store tittelen øverst på siden.'}),
+    defineField({name: 'h1', title: 'Tittel', type: 'string', description: 'Den store tittelen øverst på siden.'}),
+    defineField({name: 'sub', title: 'Undertekst i toppen', type: 'text', rows: 2, description: 'Teksten under tittelen øverst på siden.'}),
     // Toppbildet byttes under «Bilder på nettsiden» (26.11.2026). Feltet vises bare hvis noen har fylt det ut fra før.
     defineField({name: 'heroImage', title: 'Toppbilde', type: 'photo', hidden: ({document}) => !document?.heroImage,
       description: 'Bytt toppbildet under Bilder på nettsiden → Landingssidene i stedet.'}),
     defineField({name: 'sectionEyebrow', title: 'Liten linje over mellomtittel', type: 'string'}),
-    defineField({name: 'h2', title: 'Mellomtittel', type: 'string'}),
-    defineField({name: 'body', title: 'Brødtekst', type: 'richText'}),
-    defineField({name: 'factsTitle', title: 'Tittel på faktakortet', type: 'string'}),
+    defineField({name: 'h2', title: 'Mellomtittel', type: 'string', description: 'Tittelen over brødteksten, f.eks. «Derfor bruker vi tre dager på en pommes frites» på Fries.'}),
+    defineField({name: 'body', title: 'Brødtekst', type: 'richText', description: 'Avsnittene under mellomtittelen.'}),
+    defineField({name: 'factsTitle', title: 'Tittel på faktakortet', type: 'string', description: 'Kortet ved siden av brødteksten, f.eks. «Godt å vite».'}),
     defineField({name: 'facts', title: 'Faktapunkter', type: 'array', of: [{type: 'fact'}]}),
     defineField({name: 'factsNote', title: 'Merknad under faktakortet', type: 'string'}),
   ],
-  preview: {select: {title: 'h1', subtitle: 'slug'}},
+  // Listen viser sidenavnet (Fries, Julebord …), ikke tittelen, så sidene er lette å finne (Viktor 27.11.2026).
+  preview: {
+    select: {slug: 'slug', h1: 'h1'},
+    prepare: ({slug, h1}) => ({title: LANDING_PAGES.find((p) => p.value === slug)?.title || slug, subtitle: h1 ? `/${slug}/ · ${h1}` : `/${slug}/`}),
+  },
 })
 
 // Områdene i «Tekster på nettsiden». tools/sanity_tekster.py bruker de samme navnene.
@@ -428,3 +440,77 @@ export const siteImage = defineType({
     }),
   },
 })
+
+// Drikkemenyene og barnemenyen i PDF, samlet på ett sted under Menyer (Viktor 27.11.2026). Før lå de i en egen
+// fane i hver restaurant, og der fant han dem ikke. Barnemenyen er én fil for alle tre restaurantene.
+const pdfFelt = (name: string, title: string, description: string) =>
+  defineField({name, title, type: 'file', options: {accept: 'application/pdf'}, description})
+
+export const menuPdfs = defineType({
+  name: 'menuPdfs',
+  title: 'Drikkemeny og barnemeny (PDF)',
+  type: 'document',
+  fields: [
+    pdfFelt('kidsPdf', 'Barnemeny (PDF), lik på alle tre restaurantene',
+      'Last opp den nye barnemenyen og trykk Publish. Den vises på menysidene, på /meny/#barnemeny og i spørsmål og svar. Fjerner du filen, forsvinner knappene.'),
+    pdfFelt('drinksMajorstua', 'Drikkemeny Majorstua (PDF)', 'Vises på /majorstua/, på menysiden for Majorstua og på /meny/#drikkemeny.'),
+    pdfFelt('drinksSolli', 'Drikkemeny Solli (PDF)', 'Vises på /solli/, på menysiden for Solli og på /meny/#drikkemeny.'),
+    pdfFelt('drinksTonsberg', 'Drikkemeny Tønsberg (PDF)', 'Vises på /tonsberg/, på menysiden for Tønsberg og på /meny/#drikkemeny.'),
+  ],
+  preview: {prepare: () => ({title: 'Drikkemeny og barnemeny (PDF)'})},
+})
+
+// Private rom (Chambre Séparée): én seksjon per restaurant med bilde og tekst, og en knapp som åpner skjemaet for
+// større grupper på den restauranten (Viktor 27.11.2026). Siden ligger på /private-rom/ og bygges bare når
+// «Vis siden på nettsiden» er slått på og minst ett rom har både bilde og tekst. Se build_private_rooms() i tools/build_info.py.
+export const privateRoom = defineType({
+  name: 'privateRoom',
+  title: 'Rom',
+  type: 'object',
+  fields: [
+    defineField({name: 'restaurant', title: 'Restaurant', type: 'string', options: {list: VENUE_SLUGS}, validation: (r) => r.required().error('Velg restaurant')}),
+    defineField({name: 'title', title: 'Navn på rommet', type: 'localizedString', description: 'F.eks. «Chambre Séparée Solli».', validation: (r) => r.required()}),
+    defineField({name: 'text', title: 'Tekst', type: 'localizedText', description: 'Om rommet: hvordan det ser ut, hva det passer til og hvor mange det er plass til.'}),
+    defineField({name: 'photo', title: 'Bilde', type: 'photo'}),
+    defineField({name: 'plasser', title: 'Antall plasser (valgfritt)', type: 'localizedString', description: 'Står under navnet, f.eks. «Inntil 16 gjester».'}),
+  ],
+  preview: {
+    select: {title: 'title.no', restaurant: 'restaurant', media: 'photo', tekst: 'text.no'},
+    prepare: ({title, restaurant, media, tekst}) => ({
+      title,
+      subtitle: [VENUE_SLUGS.find((v) => v.value === restaurant)?.title, !media || !tekst ? 'mangler bilde eller tekst, vises ikke' : ''].filter(Boolean).join(' · '),
+      media,
+    }),
+  },
+})
+
+export const privateRooms = defineType({
+  name: 'privateRooms',
+  title: 'Private rom (Chambre Séparée)',
+  type: 'document',
+  fields: [
+    defineField({
+      name: 'vis',
+      title: 'Vis siden på nettsiden',
+      type: 'boolean',
+      initialValue: false,
+      description:
+        'Slå på når tekst og bilder er klare, og trykk Publish. Siden kommer på kverneriet.no/private-rom/, og kortet «Chambre Séparée» på forsiden lenker dit. Rom uten bilde eller tekst vises ikke.',
+    }),
+    defineField({name: 'eyebrow', title: 'Liten linje over tittelen', type: 'localizedString'}),
+    defineField({name: 'title', title: 'Tittel', type: 'localizedString', validation: (r) => r.required()}),
+    defineField({name: 'intro', title: 'Ingress', type: 'localizedText'}),
+    defineField({
+      name: 'rooms',
+      title: 'Rommene',
+      type: 'array',
+      of: [{type: 'privateRoom'}],
+      description: 'Ett rom per restaurant. Dra for å bytte rekkefølge. Bildet og teksten bytter side for hvert rom.',
+      validation: (r) => r.max(3),
+    }),
+    defineField({name: 'seoTitle', title: 'SEO-tittel (maks 60)', type: 'string', validation: (r) => r.max(60)}),
+    defineField({name: 'seoDescription', title: 'SEO-beskrivelse (maks 155)', type: 'text', rows: 3, validation: (r) => r.max(155)}),
+  ],
+  preview: {select: {vis: 'vis'}, prepare: ({vis}) => ({title: 'Private rom (Chambre Séparée)', subtitle: vis ? 'Vises på /private-rom/' : 'Skjult på nettsiden'})},
+})
+

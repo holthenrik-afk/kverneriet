@@ -494,7 +494,7 @@ def build_packages():
     G.add('pk.perPerson', 'per person', 'per person')
     G.add('pk.everyone', 'Alle får', 'Everyone gets')
     G.add('pk.share', 'Bordet deler', 'The table shares')
-    G.add('pk.kids', f'Barnemeny {pk["kids"]} kr for gjester under 12.', f'Kids menu NOK {pk["kids"]} for guests under 12.')
+    G.add('pk.kids', f'Barnemeny fra {pk["kids"]} kr for gjester under 12 år.', f'Kids menu from NOK {pk["kids"]} for guests under 12.')
     G.add('pk.allergy', 'Har noen allergier eller spesielle behov, si fra når dere sender forespørselen, så finner vi en løsning.',
           'If anyone has allergies or special requirements, let us know in your request and we will find a solution.')
     G.add('pk.prices', 'Vi tar forbehold om endringer i prisene.', 'We reserve the right to change prices.')
@@ -556,8 +556,98 @@ def build_packages():
     print(kv.path('packages'), 'ok')
 
 
+ROM_SIDE = 'private-rom'
+ROM_FIL = 'private-rom/index.html'
+
+
+def private_rom():
+    """Innholdet til /private-rom/ fra Sanity (content/private-rooms.json) og rommene som er klare: de har restaurant,
+    navn, bilde og tekst. Siden vises bare når «Vis siden på nettsiden» er slått på og minst ett rom er klart."""
+    d = kv.load_json('private-rooms.json', {}) or {}
+    klare = [r for r in d.get('rooms') or []
+             if r.get('restaurant') in kv.VENUE_SLUGS and (r.get('title') or {}).get('no')
+             and (r.get('photo') or {}).get('url') and ((r.get('text') or {}).get('no') or '').strip()]
+    return d, (klare if d.get('vis') else [])
+
+
+def registrer_private_rom():
+    """Legger /private-rom/ i kv.PAGES når siden skal vises. Brukes av build_private_rooms() og tools/sanity_tekster.py."""
+    d, rom = private_rom()
+    if rom: kv.register(ROM_SIDE, ROM_FIL, '/private-rom/')
+    return d, rom
+
+
+def build_private_rooms():
+    """Private rom (Chambre Séparée): én seksjon per restaurant med bilde og tekst, som bytter side, og en knapp som
+    åpner skjemaet for større grupper på den restauranten (Viktor 27.11.2026). Er siden skjult eller ingen rom klare,
+    finnes den ikke: den kommer ikke i sitemap, og kortet på forsiden lenker til /selskap/ (tools/carousel.py)."""
+    d, rom = registrer_private_rom()
+    if not rom:
+        if os.path.exists(ROM_FIL):
+            os.remove(ROM_FIL); print(ROM_FIL, 'fjernet (skjult i Sanity eller ingen rom med bilde og tekst)')
+        if os.path.isdir(os.path.dirname(ROM_FIL)) and not os.listdir(os.path.dirname(ROM_FIL)): os.rmdir(os.path.dirname(ROM_FIL))
+        return
+    lok = lambda f, std: (d.get(f) or {}) if (d.get(f) or {}).get('no') else std
+    navn = {v['slug']: v for v in V['venues']}
+    steder = [navn[r['restaurant']]['name'] for r in rom]
+    steder_tekst = steder[0] if len(steder) == 1 else ', '.join(steder[:-1]) + ' og ' + steder[-1]
+    tittel, eyebrow = lok('title', {'no': 'Chambre Séparée', 'en': 'Chambre Séparée'}), lok('eyebrow', {'no': 'Private rom', 'en': 'Private rooms'})
+    intro = lok('intro', {'no': '', 'en': ''})
+    std_desc = f'Et eget rom til private middager, feiringer og møter på Kverneriet {steder_tekst}. Send en forespørsel direkte til restauranten.'
+    pages.PAGES[ROM_SIDE] = dict(title=(d.get('seoTitle') or 'Private rom og chambre séparée | Kverneriet')[:60],
+                                 desc=(d.get('seoDescription') or std_desc)[:155], img=rom[0]['photo']['url'])
+    G.add('rom.eyebrow', eyebrow['no'], eyebrow.get('en') or eyebrow['no'])
+    G.add('rom.title', tittel['no'], tittel.get('en') or tittel['no'])
+    G.add('rom.cta', 'Send forespørsel om rommet', 'Send booking request')
+    ingress = ''
+    if intro.get('no'):
+        G.add('rom.intro', intro['no'], intro.get('en') or intro['no'])
+        ingress = f'      <p class="lede" style="margin-top:var(--space-5)" data-i18n="rom.intro">{e(intro["no"])}</p>\n'
+    seksjoner = ''
+    for i, r in enumerate(rom):
+        s = r['restaurant']; v = navn[s]; f = r['photo']
+        G.add(f'rom.{s}.navn', r['title']['no'], r['title'].get('en') or r['title']['no'])
+        G.add(f'rom.{s}.tekst', r['text']['no'].strip(), ((r['text'].get('en') or '').strip() or r['text']['no'].strip()))
+        plasser = ''
+        if (r.get('plasser') or {}).get('no'):
+            G.add(f'rom.{s}.plasser', r['plasser']['no'], r['plasser'].get('en') or r['plasser']['no'])
+            plasser = f'\n          <p class="caption" style="margin-top:var(--space-2)" data-i18n="rom.{s}.plasser">{e(r["plasser"]["no"])}</p>'
+        h = r.get('hotspot') or {}
+        pos = f' style="object-position:{round(h["x"] * 100)}% {round(h["y"] * 100)}%"' if isinstance(h.get('x'), (int, float)) and isinstance(h.get('y'), (int, float)) else ''
+        anledning = f'{r["title"]["no"]}'
+        seksjoner += f"""
+  <section class="section{' section--flush-top' if i else ''}" id="{s}">
+    <div class="wrap grid-2{' grid-2--flip' if i % 2 else ''}">
+      <figure class="photo" style="aspect-ratio:4/3"><img src="{e(f['url'])}" alt="{e(f.get('alt') or r['title']['no'])}" loading="{'eager' if i == 0 else 'lazy'}" decoding="async"{pos}></figure>
+      <div>
+        <header class="sec-head">
+          <div class="sec-head__rule"></div>
+          <span class="kv-eyebrow">{e(v['fullName'])}</span>
+          <h2 class="display-3" data-i18n="rom.{s}.navn">{e(r['title']['no'])}</h2>
+        </header>{plasser}
+        <p class="rom__tekst" style="margin-top:var(--space-5)" data-i18n="rom.{s}.tekst">{e(r['text']['no'].strip())}</p>
+        <div style="margin-top:var(--space-6);display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn--primary btn--md" href="{kv.url(s)}#booking" data-book-open data-book-venue="{s}" data-book-mode="large" data-book-occasion="{e(anledning)}" data-track="rom:{s}:forespørsel" data-i18n="rom.cta">Send forespørsel om rommet</a>
+          <a class="btn btn--ghost btn--md" href="{kv.url(s)}">{e(v['fullName'])}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+"""
+    body = f"""      <header class="sec-head">
+        <div class="sec-head__rule"></div>
+        <span class="kv-eyebrow" data-i18n="rom.eyebrow">{e(eyebrow['no'])}</span>
+        <h1 class="display-1 display-1--lang" data-i18n="rom.title">{e(tittel['no'])}</h1>
+      </header>
+{ingress}    </div>
+  </section>
+{seksjoner}"""
+    kv.write(ROM_SIDE, side(ROM_SIDE, 'rom.title', tittel['no'], body))
+    print(ROM_FIL, 'ok', f'({len(rom)} rom)')
+
+
 def build():
-    build_kontakt(); build_personvern(); build_maten(); build_apningstider(); build_packages()
+    build_kontakt(); build_personvern(); build_maten(); build_apningstider(); build_packages(); build_private_rooms()
 
 
 if __name__ == '__main__':

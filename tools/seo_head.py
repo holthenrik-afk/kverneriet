@@ -188,7 +188,7 @@ def ld_for(slug, html):
     else:
         kind = {'om': 'AboutPage', 'kontakt': 'ContactPage'}.get(slug)
         ld.append(webpage(slug, {"@type": kind} if kind else None))
-        name = {'takeaway': 'Take-away', 'lunsj': 'Lunsj', 'middag': 'Middag', 'julebord': 'Julebord', 'selskap': 'Selskap og grupper', 'cocktails': 'Cocktails', 'late-night': 'Late night', 'om': 'Om Kverneriet', 'fries': 'Fries', 'soft-serve': 'Soft serve', 'sporsmal': 'Spørsmål og svar', 'kontakt': 'Kontakt', 'personvern': 'Personvern', 'apningstider': 'Åpningstider', 'packages': 'Selskapsmenyer'}.get(slug, slug.replace('-', ' ').capitalize())
+        name = {'takeaway': 'Take-away', 'lunsj': 'Lunsj', 'middag': 'Middag', 'julebord': 'Julebord', 'selskap': 'Selskap og grupper', 'cocktails': 'Cocktails', 'late-night': 'Late night', 'om': 'Om Kverneriet', 'fries': 'Fries', 'soft-serve': 'Soft serve', 'sporsmal': 'Spørsmål og svar', 'kontakt': 'Kontakt', 'personvern': 'Personvern', 'apningstider': 'Åpningstider', 'packages': 'Selskapsmenyer', 'private-rom': 'Private rom'}.get(slug, slug.replace('-', ' ').capitalize())
         ld.append(crumbs(("Kverneriet", DOMAIN), (name, kv.abs_url(slug))))
     pairs = faq.from_html(html)
     if pairs: ld.append(faq.ld(pairs))
@@ -251,7 +251,7 @@ def llms():
     lines += ['', '## Sider']
     for s in kv.PAGES: lines.append(f'- [{pages.PAGES[s]["title"]}]({kv.abs_url(s)}): {pages.PAGES[s]["desc"]}')
     pk = ORG['packages']
-    lines += ['', '## Selskap og julebord', f'- {pk["note"]}'] + [f'- {p["name"]}: {p["price"]} kr per person. {p["desc"]}' for p in pk['items']] + [f'- Barnemeny: {pk["kids"]} kr (under 12 år).']
+    lines += ['', '## Selskap og julebord', f'- {pk["note"]}'] + [f'- {p["name"]}: {p["price"]} kr per person. {p["desc"]}' for p in pk['items']] + [f'- Barnemeny: fra {pk["kids"]} kr (under 12 år).']
     lines += ['', '## Presse (utvalg)']
     for m in MD.MEDIA[:10]:
         lines.append(f'- {OUTLET_NAMES.get(m["outlet"], m["outlet"])} {m["date"]}{(" – " + m["rating"]) if m["rating"] else ""}: «{m["quote"]}» {m["url"]}')
@@ -269,16 +269,13 @@ def when_to_use():
     grense = {v['name']: v['groupThreshold'] for v in vs}
     vanlig = max(set(grense.values()), key=list(grense.values()).count)
     unntak = ''.join(f' ({n} i {k})' for k, n in grense.items() if n != vanlig)
-    # Den vanlige barnemenyen (fra menyene), ikke selskapsprisen i packages.kids
-    barn = [int(re.search(r'\d+', i['price']).group()) for v in vs for i in faq.kids_items(v['slug'])]
     lev = [v['name'] for v in vs if v['channels'].get('wolt') or v['channels'].get('foodora')]
     return [
         '- Burger i Oslo (Majorstuen eller Solli plass) eller i Tønsberg (Kaldnes brygge), fra en rask lunsj til en lang middag.',
         f'- Lunsj: {lunsj}. Hele menyen serveres fra kjøkkenet åpner.',
         f'- Middag: {sent}.',
         f'- Grupper og julebord: bord for inntil {vanlig} personer{unntak} bookes online. Større grupper sender en forespørsel på {kv.abs_url("selskap")} og velger én matpakke for hele bordet, fra {min(p["price"] for p in pk["items"])} kr per person.',
-        (f'- Familier: barnemeny på alle tre restaurantene, fra {min(barn)} til {max(barn)} kr. Ved selskap koster barnemenyen {pk["kids"]} kr for gjester under 12 år.' if barn else
-         f'- Familier: ved selskap koster barnemenyen {pk["kids"]} kr for gjester under 12 år.'),
+        f'- Familier: barnemeny på alle tre restaurantene, fra {pk["kids"]} kr for gjester under 12 år.',
         '- Hund er velkommen på alle tre restaurantene.',
         '- Glutenfritt: burgerbrød uten gluten, melk og egg. Friesene er naturlig glutenfrie. Allergenene står i menyen til hver restaurant.',
         f'- Take-away: hent selv på alle tre restaurantene.' + (f' På {" og ".join(lev)} kan maten også leveres med Wolt eller Foodora.' if lev else '') + f' Se {kv.abs_url("takeaway")}.',

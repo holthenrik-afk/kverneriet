@@ -1,5 +1,5 @@
 {
-  "_comment": "Generert av tools/fetch_sanity.py 2026-11-24 – rediger i Sanity, ikke her.",
+  "_comment": "Generert av tools/fetch_sanity.py 2026-11-27 – rediger i Sanity, ikke her.",
   "org": {
     "name": "Kverneriet",
     "legalName": "Kverneriet AS",
@@ -27,13 +27,13 @@
           "everyone": [
             "Valgfri 150 g-burger (ikke Fondue Cheeseburger Deluxe)"
           ],
-          "everyoneEn": [
-            "A 150 g burger of their choice (Fondue Cheeseburger Deluxe excluded)"
-          ],
           "share": [
             "Thin cut fries – original og trøffel/persille",
             "Thick cut fries – original og parmesan/persille",
             "Et utvalg dipper"
+          ],
+          "everyoneEn": [
+            "A 150 g burger of their choice (Fondue Cheeseburger Deluxe excluded)"
           ],
           "shareEn": [
             "Thin cut fries – original and truffle parsley",
@@ -50,15 +50,15 @@
           "everyone": [
             "Valgfri 150 g-burger (ikke Fondue Cheeseburger Deluxe)"
           ],
-          "everyoneEn": [
-            "A 150 g burger of their choice (Fondue Cheeseburger Deluxe excluded)"
-          ],
           "share": [
             "Truffled tater tots med trøffelpecorino",
             "Hot & spicy chicken wings med selleri og blåmuggostdip",
             "Thin cut fries – original og trøffel/persille",
             "Thick cut fries – original og parmesan/persille",
             "Et utvalg dipper"
+          ],
+          "everyoneEn": [
+            "A 150 g burger of their choice (Fondue Cheeseburger Deluxe excluded)"
           ],
           "shareEn": [
             "Truffled tater tots with truffle pecorino",
@@ -78,10 +78,6 @@
             "Valgfri 150 g-burger (ikke Fondue Cheeseburger Deluxe)",
             "Kveldens dessert fra kjøkkenet"
           ],
-          "everyoneEn": [
-            "A 150 g burger of their choice (Fondue Cheeseburger Deluxe excluded)",
-            "The chef's evening dessert"
-          ],
           "share": [
             "Chili cheese-baller med tre typer chili",
             "Truffled tater tots med trøffelpecorino",
@@ -90,6 +86,10 @@
             "Thin cut fries – original og trøffel/persille",
             "Thick cut fries – original og parmesan/persille",
             "Et utvalg dipper"
+          ],
+          "everyoneEn": [
+            "A 150 g burger of their choice (Fondue Cheeseburger Deluxe excluded)",
+            "The chef's evening dessert"
           ],
           "shareEn": [
             "Chili cheese balls made with three types of chili",
@@ -102,8 +102,8 @@
           ]
         }
       ],
-      "kids": 169,
-      "kidsNote": "Barnemeny 169 kr for gjester under 12 ved selskapsbooking (fra kverneriet.com sitt bookingskjema)."
+      "kids": 99,
+      "kidsNote": "Barnemeny for gjester under 12 ved selskapsbooking (fra kverneriet.com sitt bookingskjema)."
     },
     "deliveryMarkup": "15–20 %",
     "orgNumber": "999523609",
@@ -285,52 +285,22 @@
         },
         "gallery": [
           {
-            "alt": "Blå bar og fløyelsbenker på Kverneriet Majorstua",
-            "h": 2086,
-            "url": "https://cdn.sanity.io/images/u0hod2sg/production/fb500a18a5f6d7e20d0fd8f361c768af037438ed-1400x2086.jpg",
-            "w": 1400
+            "alt": "Baren på Majorstuen",
+            "h": 3621,
+            "url": "https://cdn.sanity.io/images/u0hod2sg/production/653e1e8a25867279220f273ed4435d4b8d703eaa-3621x3621.jpg",
+            "w": 3621
           },
           {
-            "alt": "Servitør bærer to burgere på tallerkener",
-            "h": 2096,
-            "url": "https://cdn.sanity.io/images/u0hod2sg/production/96a5a1dee40576c794a7a19634c2b2734b3abe1f-1400x2096.jpg",
-            "w": 1400
+            "alt": "Restaurangen på majorstuen",
+            "h": 1600,
+            "url": "https://cdn.sanity.io/images/u0hod2sg/production/a7da68c0f159b18cc8ceca95b45e89fd270bfa74-1067x1600.jpg",
+            "w": 1067
           },
           {
-            "alt": "Trippelkokte fries med urter",
-            "h": 801,
-            "url": "https://cdn.sanity.io/images/u0hod2sg/production/37772e85c7257b09f28aeb1c8832edc631440b13-1200x801.jpg",
-            "w": 1200
-          },
-          {
-            "alt": "Grillede patties med smeltet blåmuggost",
-            "h": 801,
-            "url": "https://cdn.sanity.io/images/u0hod2sg/production/c982e10d38fda1ed882143e9fb883132e21388af-1200x801.jpg",
-            "w": 1200
-          },
-          {
-            "alt": "Soft serve med Oreo-smuler",
-            "h": 801,
-            "url": "https://cdn.sanity.io/images/u0hod2sg/production/1327a25f19e07d5b9aecd75fe76b03d0a3525bb2-1200x801.jpg",
-            "w": 1200
-          },
-          {
-            "alt": "Toast fra menyen",
-            "h": 1796,
-            "url": "https://cdn.sanity.io/images/u0hod2sg/production/bf919d0646c3776b2fa286d3679454fd469ef305-1200x1796.jpg",
-            "w": 1200
-          },
-          {
-            "alt": "Skivede tomater til burgerne",
-            "h": 801,
-            "url": "https://cdn.sanity.io/images/u0hod2sg/production/50fee0ac40f873d772161de3bc70b4b6019ace57-1200x801.jpg",
-            "w": 1200
-          },
-          {
-            "alt": "Trøffelfries med parmesan",
-            "h": 801,
-            "url": "https://cdn.sanity.io/images/u0hod2sg/production/73d5d7242b94ffbe339097eaa8a40db504c6ca5f-1200x801.jpg",
-            "w": 1200
+            "alt": "Burgere i baren",
+            "h": 1067,
+            "url": "https://cdn.sanity.io/images/u0hod2sg/production/fcddd7931dd445e0b06da9cc1d2376dbf32d8af3-1600x1067.jpg",
+            "w": 1600
           }
         ]
       },
@@ -668,10 +638,10 @@
           "no": "Restauranten ligger på Kaldnes brygge i Rambergveien 15, med uteservering ved kanalen og utsikt mot Tønsberg brygge. Menyen er den bredeste av de tre, med salater, ribs, wings og kyllingretter i tillegg til burgerne. Tønsbergs Blad kalte det «ren nytelse» i 2020 og ga oss 5 av 6 i 2024."
         },
         "heroImg": {
-          "alt": "Uteserveringen til Kverneriet Tønsberg på Kaldnes brygge med utsikt over kanalen mot Tønsberg brygge",
-          "h": 2994,
-          "url": "https://cdn.sanity.io/images/u0hod2sg/production/f0a99c94d4b98962eeb2bdbc78ac1e248027a31e-2000x2994.jpg",
-          "w": 2000
+          "alt": "Kverneriet Tønsberg på Kaldnes brygge med utsikt over kanalen mot Tønsberg brygge",
+          "h": 1600,
+          "url": "https://cdn.sanity.io/images/u0hod2sg/production/f090d1153151f37560c37612d02eea326a625e77-2400x1600.jpg",
+          "w": 2400
         },
         "aboutImg": {
           "alt": "Lunsjbord med salater, toast, eggs benedict og cocktails på Kverneriet Tønsberg",
@@ -682,39 +652,33 @@
         "gallery": [
           {
             "alt": "Bord på bryggeterrassen til Kverneriet Tønsberg med kanalen bak",
-            "h": 2096,
-            "url": "https://cdn.sanity.io/images/u0hod2sg/production/1cce75c0f4965469f45d9a3b70ade88d6126d75d-1400x2096.jpg",
-            "w": 1400
+            "h": 1600,
+            "url": "https://cdn.sanity.io/images/u0hod2sg/production/cc7cb44349beed3635d4e41003f72527cfa674cf-2400x1600.jpg",
+            "w": 2400
           },
           {
-            "alt": "Burger med smeltet ost, jalapeño og paprika på Kverneriet Tønsberg",
-            "h": 2096,
-            "url": "https://cdn.sanity.io/images/u0hod2sg/production/a0da856890dd482848bd2a9bef1a2a74ee1bb17e-1400x2096.jpg",
-            "w": 1400
+            "alt": "Servitør ved bord ",
+            "h": 2832,
+            "url": "https://cdn.sanity.io/images/u0hod2sg/production/82344493d49e5bf39be42d1844cf06eb38874664-4240x2832.jpg",
+            "w": 4240
           },
           {
-            "alt": "Kverneriets take-away-eske i naturmaterialer",
-            "h": 1000,
-            "url": "https://cdn.sanity.io/images/u0hod2sg/production/889f99b6751e8e6501d31f7b0427cd2a865a9f4e-1000x1000.jpg",
-            "w": 1000
+            "alt": "David & Viktor i baren i Tønsberg",
+            "h": 943,
+            "url": "https://cdn.sanity.io/images/u0hod2sg/production/513b7c0f32d594f19594c464e30d5c94eb1a0de6-960x943.jpg",
+            "w": 960
           },
           {
-            "alt": "Servitør bærer to burgere på tallerkener",
-            "h": 2096,
-            "url": "https://cdn.sanity.io/images/u0hod2sg/production/96a5a1dee40576c794a7a19634c2b2734b3abe1f-1400x2096.jpg",
-            "w": 1400
+            "alt": "Gjester ved uteserveringen",
+            "h": 1350,
+            "url": "https://cdn.sanity.io/images/u0hod2sg/production/732c5296e1ee1a996a9be4609d3ac073765c855e-2400x1350.jpg",
+            "w": 2400
           },
           {
-            "alt": "Øl tappes fra tappekrana i baren",
-            "h": 1796,
-            "url": "https://cdn.sanity.io/images/u0hod2sg/production/6056795e43f352771f25eec61e9eadb4dce6faf8-1200x1796.jpg",
-            "w": 1200
-          },
-          {
-            "alt": "Trippelkokte fries med trøffel og parmesan",
-            "h": 935,
-            "url": "https://cdn.sanity.io/images/u0hod2sg/production/ff3d7812d55fade2ccb147a5ce63cbc23c8bc745-1400x935.jpg",
-            "w": 1400
+            "alt": "Chambre Séparée i Tønsberg",
+            "h": 1600,
+            "url": "https://cdn.sanity.io/images/u0hod2sg/production/58f059709d07c9df54cfd07d36bac203774b1686-2400x1600.jpg",
+            "w": 2400
           }
         ]
       },

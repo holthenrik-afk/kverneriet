@@ -35,6 +35,7 @@ def _href(h, k):
     if h in PDF_ANKER: return f'{kv.url("meny")}#{PDF_ANKER[h]}', spor
     if h == 'giftcard': return ORG['giftcard'], f'target="_blank" rel="noopener" {spor}'
     if h.startswith(('http://', 'https://')): return h, f'target="_blank" rel="noopener" {spor}'
+    if h == 'private-rom' and h not in kv.PAGES: return kv.url('selskap'), spor  # siden er skjult i Sanity
     if h not in kv.PAGES:
         print(f'  karusell: ukjent side «{h}» på kortet «{k}», lenker til forsiden'); return '/', spor
     return kv.url(h), spor

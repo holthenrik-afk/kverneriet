@@ -1,1 +1,25 @@
-{}
+{
+ "forside.dagen.lunsj": {
+  "url": "https://cdn.sanity.io/images/u0hod2sg/production/82344493d49e5bf39be42d1844cf06eb38874664-4240x2832.jpg"
+ },
+ "forside.dagen.middag": {
+  "url": "https://cdn.sanity.io/images/u0hod2sg/production/5742935d8eac6af825f9eceffc9274d9c849480b-3733x5599.jpg",
+  "alt": "Boss burger"
+ },
+ "forside.gavekort": {
+  "url": "https://cdn.sanity.io/images/u0hod2sg/production/44255422e816bbaacfba46b7f22dabc6e5de6b8b-2832x4240.jpg"
+ },
+ "forside.om": {
+  "url": "https://cdn.sanity.io/images/u0hod2sg/production/513b7c0f32d594f19594c464e30d5c94eb1a0de6-960x943.jpg",
+  "alt": "David & Viktor"
+ },
+ "forside.sted.tonsberg": {
+  "url": "https://cdn.sanity.io/images/u0hod2sg/production/f090d1153151f37560c37612d02eea326a625e77-2400x1600.jpg"
+ },
+ "om.bilde": {
+  "url": "https://cdn.sanity.io/images/u0hod2sg/production/f090d1153151f37560c37612d02eea326a625e77-2400x1600.jpg"
+ },
+ "side.julebord.topp": {
+  "url": "https://cdn.sanity.io/images/u0hod2sg/production/f889dd40294fe1ff0c5ab686d0aaa9963f819e85-3834x5112.jpg"
+ }
+}

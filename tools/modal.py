@@ -20,8 +20,12 @@ G.add('f.src.tiktok', 'TikTok', 'TikTok')
 G.add('ta.eyebrow', 'Ta Kverneriet med hjem', 'Take Kverneriet home')
 G.add('book.largeIntro', 'Grupper over 8 (7 i Tønsberg) sender en forespørsel og velger én matpakke for hele bordet. Vi svarer på e-post.', 'Groups larger than 8 (7 in Tønsberg) send a request and choose one food package for the whole table. We reply by e-mail.')
 G.add('f.package', 'Matpakke', 'Food package')
-_BARN = kv.venues()['org']['packages']['kids']  # barnemeny ved selskap, fra Innstillinger → Selskap og pakker
-G.add('f.packageHint', f'Bordet velger én pakke. Barnemeny {_BARN} kr for gjester under 12.', f'The table chooses one package. Kids menu NOK {_BARN} for guests under 12.')
+# Lenken til selskapsmenyene under menyvalget, med Viktors egne ord (27.11.2026). Den åpner i ny fane,
+# så det gjesten har fylt ut i skjemaet, blir stående.
+G.add('book.packagesLink', 'Mer info om våre ulike selskapsmenyer', 'More about our set menus')
+_BARN = kv.venues()['org']['packages']['kids']  # den billigste barnemenyen, fra Innstillinger → Selskap og pakker
+# Viktors ordlyd (27.11.2026), med prisen fra Innstillinger, så den aldri står skrevet inn i en tekst
+G.add('f.packageHint', f'Bordet velger én meny. Barnemeny fra {_BARN} kr for gjester under 12.', f'The table chooses one set menu. Kids menu from NOK {_BARN} for guests under 12.')
 G.add('f.src.press', 'Avis eller anmeldelse', 'Newspaper or review')
 G.add('f.src.other', 'Annet', 'Other')
 G.add('f.submit', 'Send forespørsel', 'Send request')
@@ -89,7 +93,7 @@ def booking_form(prefix, with_venue_picker, venue=None):
           </div>
           <div class="form-grid-2">
             <div class="field">{req(prefix, 'guests', 'f.guests', 'Gjester')}<div class="select-wrap"><select id="{prefix}-lb-guests" name="guests" required><option>8</option><option>9</option><option>10</option><option>12</option><option>15</option><option>20+</option></select></div></div>
-            <div class="field"><label class="field__label" for="{prefix}-lb-package"><span data-i18n="f.package">Matpakke</span></label><div class="select-wrap"><select id="{prefix}-lb-package" name="package"><option value="" data-i18n="f.packagePick">Velg matpakke</option>{''.join(f'<option>{p["name"]} ({p["price"]} kr)</option>' for p in ORG['packages']['items'])}</select></div><span class="field__hint" data-i18n="f.packageHint">Bordet velger én pakke. Barnemeny {ORG['packages']['kids']} kr for gjester under 12.</span></div>
+            <div class="field"><label class="field__label" for="{prefix}-lb-package"><span data-i18n="f.package">Matpakke</span></label><div class="select-wrap"><select id="{prefix}-lb-package" name="package"><option value="" data-i18n="f.packagePick">Velg matpakke</option>{''.join(f'<option>{p["name"]} ({p["price"]} kr)</option>' for p in ORG['packages']['items'])}</select></div><span class="field__hint" data-i18n="f.packageHint">Bordet velger én meny. Barnemeny fra {ORG['packages']['kids']} kr for gjester under 12.</span><a class="field__hint field__lenke" href="/packages/" target="_blank" rel="noopener" data-track="booking:skjema:packages" data-i18n="book.packagesLink">Mer info om våre ulike selskapsmenyer</a></div>
           </div>
           <div class="form-grid-2">
             <div class="field"><label class="field__label" for="{prefix}-lb-kids" data-i18n="f.kids">Barnemenyer</label><div class="select-wrap"><select id="{prefix}-lb-kids" name="kids"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div></div>

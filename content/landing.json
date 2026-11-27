@@ -295,7 +295,7 @@
    ],
    [
     "Barn",
-    "Barnemeny 169 kr for gjester under 12"
+    "Barnemeny fra 99 kr for gjester under 12"
    ],
    [
     "Baren",
@@ -420,7 +420,7 @@
       "_key": "s35",
       "_type": "span",
       "marks": [],
-      "text": "Grupper over 8 (7 i Tønsberg) velger én matpakke for hele bordet, så maten kommer samlet og raskt. Fyll ut forespørselen med antall, dato og tidsrom, så finner vi plass. Skal dere ha barn med, har vi egen barnemeny til 169 kr for gjester under 12."
+      "text": "Grupper over 8 (7 i Tønsberg) velger én matpakke for hele bordet, så maten kommer samlet og raskt. Fyll ut forespørselen med antall, dato og tidsrom, så finner vi plass. Skal dere ha barn med, har vi egen barnemeny fra 99 kr for gjester under 12."
      }
     ],
     "markDefs": [],
@@ -447,7 +447,7 @@
    ],
    [
     "Barn",
-    "Barnemeny 169 kr for gjester under 12"
+    "Barnemeny fra 99 kr for gjester under 12"
    ],
    [
     "Allergier",
@@ -720,9 +720,48 @@
   "sec_eyebrow": "Håndverket",
   "h2": "Derfor bruker vi tre dager på en pommes frites",
   "body": [
-   "De fleste steder kommer friesene i en frossen pose. Våre gjør ikke det. Potetene kuttes her, og så går de gjennom tre runder over tre dager: først koking, så kjøling, og til slutt frityr i det øyeblikket du bestiller. Det er den siste runden som gir skallet som knaser, og de to første som gjør at innmaten fortsatt smaker potet.",
-   "Hvorfor så mye arbeid for noe som ligger ved siden av burgeren? Fordi det ligger der hver eneste gang. Månedsburgeren skifter, menyen endrer seg litt, men friesene er alltid på tallerkenen. Da synes vi de fortjener den samme oppmerksomheten som kjøttet vi kverner selv.",
-   "American Fries er tynt kuttet og står på menyen alle tre stedene. Du kan ta dem som de er med en av dipsene, eller toppe dem med trøffel og persille, parmesan og persille, eller Fully Loaded. Til selskap setter vi både tynne og tykke på bordet, så alle får prøve begge deler."
+   {
+    "_key": "b0",
+    "_type": "block",
+    "children": [
+     {
+      "_key": "s0",
+      "_type": "span",
+      "marks": [],
+      "text": "De fleste steder kommer friesene i en frossen pose. Våre gjør ikke det. Potetene kuttes her, og så går de gjennom tre runder over tre dager: først koking, så kjøling, og til slutt frityr i det øyeblikket du bestiller. Det er den siste runden som gir skallet som knaser, og de to første som gjør at innmaten fortsatt smaker potet."
+     }
+    ],
+    "markDefs": [],
+    "style": "normal"
+   },
+   {
+    "_key": "b1",
+    "_type": "block",
+    "children": [
+     {
+      "_key": "s1",
+      "_type": "span",
+      "marks": [],
+      "text": "Hvorfor så mye arbeid for noe som ligger ved siden av burgeren? Fordi det ligger der hver eneste gang. Månedsburgeren skifter, menyen endrer seg litt, men friesene er alltid på tallerkenen. Da synes vi de fortjener den samme oppmerksomheten som kjøttet vi kverner selv."
+     }
+    ],
+    "markDefs": [],
+    "style": "normal"
+   },
+   {
+    "_key": "b2",
+    "_type": "block",
+    "children": [
+     {
+      "_key": "s2",
+      "_type": "span",
+      "marks": [],
+      "text": "American Fries er tynt kuttet og står på menyen alle tre stedene. Du kan ta dem som de er med en av dipsene, eller toppe dem med trøffel og persille, parmesan og persille, eller Fully Loaded. Til selskap setter vi både tynne og tykke på bordet, så alle får prøve begge deler."
+     }
+    ],
+    "markDefs": [],
+    "style": "normal"
+   }
   ],
   "gallery": [
    [
@@ -786,7 +825,9 @@
     "lunch",
     "Lunsj"
    ]
-  ]
+  ],
+  "seoTitle": "Tre dagers fries – håndlagde pommes frites | Kverneriet",
+  "seoDescription": "Friesene våre tar tre dager: kokes, kjøles og frityrstekes når du bestiller. Naturlig glutenfrie. Majorstua, Solli plass og Tønsberg."
  },
  {
   "slug": "soft-serve",
@@ -801,9 +842,48 @@
   "sec_eyebrow": "Desserten",
   "h2": "Hvorfor softisen vår smaker annerledes",
   "body": [
-   "Soft Serve Deluxe lages på 100 % melk fra jerseykyr, levert av Jerseymeieriet. Jerseymelk har mer fett og protein enn vanlig helmelk, og det merkes med en gang: softisen blir tyngre, rikere og mer kremet enn den du får fra et vanlig softisapparat. Ingrediensene er i hovedsak melk og fløte, og ikke stort mer.",
-   "Toppingene lager vi selv, og de er ikke de samme alle steder. Majorstua har Blueberry Cheesecake og Chocolate Deluxe, Solli har Lemon and Crumble og Choco-nuts, og i Tønsberg finner du Pistachio Twist. Oreo-smuler får du overalt.",
-   "Vil du heller ha den i glass, lager vi milkshake av den samme melken: Oreo, sjokolade eller jordbær. Softis og milkshake står på menyen hele året på alle tre restaurantene, og du trenger ikke spise burger først. De fleste gjør det likevel."
+   {
+    "_key": "b0",
+    "_type": "block",
+    "children": [
+     {
+      "_key": "s0",
+      "_type": "span",
+      "marks": [],
+      "text": "Soft Serve Deluxe lages på 100 % melk fra jerseykyr, levert av Jerseymeieriet. Jerseymelk har mer fett og protein enn vanlig helmelk, og det merkes med en gang: softisen blir tyngre, rikere og mer kremet enn den du får fra et vanlig softisapparat. Ingrediensene er i hovedsak melk og fløte, og ikke stort mer."
+     }
+    ],
+    "markDefs": [],
+    "style": "normal"
+   },
+   {
+    "_key": "b1",
+    "_type": "block",
+    "children": [
+     {
+      "_key": "s1",
+      "_type": "span",
+      "marks": [],
+      "text": "Toppingene lager vi selv, og de er ikke de samme alle steder. Majorstua har Blueberry Cheesecake og Chocolate Deluxe, Solli har Lemon and Crumble og Choco-nuts, og i Tønsberg finner du Pistachio Twist. Oreo-smuler får du overalt."
+     }
+    ],
+    "markDefs": [],
+    "style": "normal"
+   },
+   {
+    "_key": "b2",
+    "_type": "block",
+    "children": [
+     {
+      "_key": "s2",
+      "_type": "span",
+      "marks": [],
+      "text": "Vil du heller ha den i glass, lager vi milkshake av den samme melken: Oreo, sjokolade eller jordbær. Softis og milkshake står på menyen hele året på alle tre restaurantene, og du trenger ikke spise burger først. De fleste gjør det likevel."
+     }
+    ],
+    "markDefs": [],
+    "style": "normal"
+   }
   ],
   "gallery": [
    [
@@ -878,6 +958,8 @@
     "lunch",
     "Lunsj"
    ]
-  ]
+  ],
+  "seoTitle": "Soft serve av Jersey-melk – dessert | Kverneriet",
+  "seoDescription": "Soft Serve Deluxe lages på 100 % Jersey-melk fra Jerseymeieriet. Rikere og mer kremet enn vanlig softis. Også som milkshake. Oslo og Tønsberg."
  }
 ]

@@ -1,0 +1,66 @@
+{
+ "eyebrow": {
+  "_type": "localizedString",
+  "en": "Private rooms",
+  "no": "Private rom"
+ },
+ "intro": {
+  "_type": "localizedText",
+  "en": "Some occasions deserve a little something extra. A private room, an intimate atmosphere and the perfect setting for private dinners, celebrations and meetings that are anything but ordinary.",
+  "no": "Noen anledninger fortjener litt ekstra. Et eget rom, en intim atmosfære og den perfekte rammen for private middager, feiringer og møter utenom det vanlige."
+ },
+ "rooms": [
+  {
+   "_key": "majorstua",
+   "hotspot": null,
+   "photo": null,
+   "plasser": null,
+   "restaurant": "majorstua",
+   "text": null,
+   "title": {
+    "_type": "localizedString",
+    "en": "Chambre Séparée Majorstua",
+    "no": "Chambre Séparée Majorstua"
+   }
+  },
+  {
+   "_key": "solli",
+   "hotspot": null,
+   "photo": null,
+   "plasser": null,
+   "restaurant": "solli",
+   "text": null,
+   "title": {
+    "_type": "localizedString",
+    "en": "Chambre Séparée Solli",
+    "no": "Chambre Séparée Solli"
+   }
+  },
+  {
+   "_key": "tonsberg",
+   "hotspot": null,
+   "photo": {
+    "alt": "Chambre Séparée i Tønsberg",
+    "h": 1600,
+    "url": "https://cdn.sanity.io/images/u0hod2sg/production/58f059709d07c9df54cfd07d36bac203774b1686-2400x1600.jpg",
+    "w": 2400
+   },
+   "plasser": null,
+   "restaurant": "tonsberg",
+   "text": null,
+   "title": {
+    "_type": "localizedString",
+    "en": "Chambre Séparée Tønsberg",
+    "no": "Chambre Séparée Tønsberg"
+   }
+  }
+ ],
+ "seoDescription": null,
+ "seoTitle": null,
+ "title": {
+  "_type": "localizedString",
+  "en": "Chambre Séparée",
+  "no": "Chambre Séparée"
+ },
+ "vis": false
+}

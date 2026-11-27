@@ -15,7 +15,7 @@ const time = (name: string, title: string) =>
     name,
     title,
     type: 'string',
-    validation: (r) => r.regex(/^\d{2}:\d{2}$/, {name: 'klokkeslett', invert: false}).error('Skriv som 11:30'),
+    validation: (r) => [r.required().error('Skriv klokkeslettet, f.eks. 11:30'), r.regex(/^\d{2}:\d{2}$/, {name: 'klokkeslett', invert: false}).error('Skriv som 11:30')],
   })
 
 export const kitchenHours = defineType({
@@ -23,7 +23,7 @@ export const kitchenHours = defineType({
   title: 'Kjøkkentid',
   type: 'object',
   fields: [
-    defineField({name: 'days', title: 'Dager', type: 'array', of: [{type: 'string'}], options: {list: DAYS}, validation: (r) => r.min(1)}),
+    defineField({name: 'days', title: 'Dager', type: 'array', of: [{type: 'string'}], options: {list: DAYS}, validation: (r) => r.required().min(1).error('Velg minst én dag')}),
     time('opens', 'Åpner'),
     time('closes', 'Stenger'),
   ],
@@ -38,7 +38,7 @@ export const barHours = defineType({
   title: 'Bartid',
   type: 'object',
   fields: [
-    defineField({name: 'days', title: 'Dager', type: 'array', of: [{type: 'string'}], options: {list: DAYS}, validation: (r) => r.min(1)}),
+    defineField({name: 'days', title: 'Dager', type: 'array', of: [{type: 'string'}], options: {list: DAYS}, validation: (r) => r.required().min(1).error('Velg minst én dag')}),
     time('closes', 'Stenger'),
   ],
   preview: {
@@ -207,8 +207,10 @@ export const CARD_LINKS = [
   {title: 'En side på nettsiden', value: 'side'},
   {title: 'Annen lenke', value: 'url'},
 ]
-// Verdiene må finnes i kv.PAGES i tools/kv.py. En ukjent side lenker til forsiden.
+// Verdiene må finnes i kv.PAGES i tools/kv.py. En ukjent side lenker til forsiden. Private rom lenker til
+// /selskap/ så lenge siden er skjult (tools/carousel.py).
 export const CARD_PAGES = [
+  {title: 'Private rom (Chambre Séparée)', value: 'private-rom'},
   {title: 'Lunsj', value: 'lunsj'},
   {title: 'Middag', value: 'middag'},
   {title: 'Late night', value: 'late-night'},
@@ -248,7 +250,7 @@ export const carouselCard = defineType({
       type: 'string',
       options: {list: CARD_LINKS},
       initialValue: 'book',
-      description: 'Drikke- og barnemenyene åpner en side med PDF-ene fra alle tre restaurantene. Last opp nye PDF-er under Restauranter.',
+      description: 'Drikke- og barnemenyene åpner en side med PDF-ene fra alle tre restaurantene. Last opp nye PDF-er under Menyer → Drikkemeny og barnemeny (PDF).',
       validation: (r) => r.required(),
     }),
     defineField({

@@ -369,6 +369,9 @@ html{scroll-behavior:smooth}
 .field{display:grid;gap:6px}
 .field__label{font-family:var(--font-cond);font-size:12px;font-weight:700;letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--text-muted)}
 .field__hint{font-size:var(--type-caption);color:var(--text-faint)}
+/* Lenken til /packages/ under menyvalget i skjemaet for større grupper (Viktor 27.11.2026) */
+.field__lenke{display:block;margin-top:2px;color:var(--text-muted);text-decoration:underline;text-underline-offset:2px}
+.field__lenke:hover{color:var(--text-strong)}
 /* Obligatoriske felt: * i merkefargen, uten understreking (abbr får den fra nettleseren). */
 .req{text-decoration:none;border:0;color:var(--text-accent);font-weight:700;cursor:help}
 .check .req{font-size:var(--type-caption)}
@@ -486,7 +489,11 @@ html{scroll-behavior:smooth}
   .press-row--flip .press-row__photo{order:0}
   .press-row--flip .press-row__quotes{order:0}
 }
+/* /private-rom/: bildet og teksten bytter side for hvert rom på store skjermer (Viktor 27.11.2026) */
+.grid-2--flip>.photo{order:2}
+.rom__tekst{white-space:pre-line}
 @media (max-width:900px){
+  .grid-2--flip>.photo{order:0}
   .grid-2{grid-template-columns:1fr;gap:var(--space-6)}
   .menu-layout{grid-template-columns:1fr}
   .gallery-grid{grid-template-columns:repeat(2,1fr)}

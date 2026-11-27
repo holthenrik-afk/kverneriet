@@ -198,6 +198,9 @@
       bk._kv.setMode(opts.bookMode||'online');
       bk._kv.reset();
     }
+    var anl=bk&&bk.querySelector('.bk-large [name="occasion"]');
+    if(anl&&opts.occasion){anl.value=opts.occasion;anl.setAttribute('data-auto','1');}
+    else if(anl&&anl.getAttribute('data-auto')){anl.value='';anl.removeAttribute('data-auto');}
     lastFocus=document.activeElement;
     modal.classList.add('is-open');
     document.body.style.overflow='hidden';
@@ -213,7 +216,7 @@
   }
   document.addEventListener('click',function(e){
     var book=e.target.closest('[data-book-open]');
-    if(book){e.preventDefault();openModal('book',{venue:book.getAttribute('data-book-venue'),bookMode:book.getAttribute('data-book-mode')});return;}
+    if(book){e.preventDefault();openModal('book',{venue:book.getAttribute('data-book-venue'),bookMode:book.getAttribute('data-book-mode'),occasion:book.getAttribute('data-book-occasion')});return;}
     var opener=e.target.closest('[data-order-open]');
     if(opener){e.preventDefault();openModal('ta');return;}
     var amode=e.target.closest('#action-mode [data-amode]');

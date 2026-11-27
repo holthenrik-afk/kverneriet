@@ -99,6 +99,9 @@ def main():
     faqs = q('*[_type == "faqItem"] | order(order asc) { page, question, answer, order }')
     kort = f'{{ _key, stikkord, title, sub, lenketekst, lenke, side, url, "hotspot": photo.hotspot{{x, y}}, {img("photo")} }}'
     karuseller = q(f'*[_id == "frontCarousels"][0] {{ storyCards[] {kort}, occasionCards[] {kort} }}') or {}
+    # Drikkemenyene og barnemenyen (PDF) har eget dokument fra 27.11.2026. Finnes det ikke, brukes feltene på restauranten.
+    pdfer = q('*[_id == "menuPdfs"][0] { "kids": kidsPdf.asset->url, "majorstua": drinksMajorstua.asset->url, "solli": drinksSolli.asset->url, "tonsberg": drinksTonsberg.asset->url }')
+    rom = q(f'*[_id == "privateRooms"][0] {{ vis, eyebrow, title, intro, seoTitle, seoDescription, rooms[] {{ _key, restaurant, title, text, plasser, "hotspot": photo.hotspot{{x, y}}, {img("photo")} }} }}')
     bilder = q('*[_type == "siteImage"] { key, standardRef, standardAlt, "ref": photo.asset._ref, "url": photo.asset->url, "alt": photo.alt, "hotspot": photo.hotspot{x, y} }')
 
     # --- venues.json (samme form som før, + copy/seo)
@@ -128,7 +131,9 @@ def main():
             'hours': {'kitchen': tider(v, 'kitchen', ('opens', 'closes')), 'bar': tider(v, 'bar', ('closes',)),
                       'special': special(v)},
             'lunch': v.get('lunch', ''), 'channels': {'pickup': (v.get('channels') or {}).get('pickup'), 'wolt': (v.get('channels') or {}).get('wolt'), 'foodora': (v.get('channels') or {}).get('foodora')},
-            'menuPdf': {'drinks': v.get('drinksPdf'), 'kids': v.get('kidsPdf')},  # bare fra Sanity: fjernes en PDF i Studio, forsvinner knappen
+            # Bare fra Sanity: fjernes en PDF i Studio, forsvinner knappen. Feltene på restauranten brukes bare hvis
+            # dokumentet «Drikkemeny og barnemeny (PDF)» ikke finnes.
+            'menuPdf': {'drinks': pdfer.get(v['slug']), 'kids': pdfer.get('kids')} if pdfer is not None else {'drinks': v.get('drinksPdf'), 'kids': v.get('kidsPdf')},
             'copy': c, 'seo': o.get('seo', {}),
         })
     json.dump({'_comment': f'Generert av tools/fetch_sanity.py {datetime.date.today().isoformat()} – rediger i Sanity, ikke her.', 'org': org, 'venues': out_v}, open('content/venues.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
@@ -187,6 +192,8 @@ def main():
     sc['faqExtra'] = faqs
     json.dump(sc, open('content/site-copy.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     json.dump(posts, open('content/blog.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    # --- private-rooms.json: siden /private-rom/ (Chambre Séparée), se build_private_rooms() i tools/build_info.py
+    json.dump(rom or {}, open('content/private-rooms.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     # --- site-images.json: bare bildene Kverneriet har byttet under «Bilder på nettsiden», se tools/site_images.py
     json.dump(site_images.fra_sanity(bilder), open('content/site-images.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
