@@ -35,6 +35,17 @@ def special(v):
         out.append(r)
     return out
 
+def tider(v, felt, noekler):
+    """Åpningstidene for kjøkken eller bar. En halvferdig rad (en ny, tom rad i Studio, eller en uten dager
+    eller klokkeslett) hoppes over med en advarsel. Før 27.11.2026 stoppet en slik rad hele bygget."""
+    ut = []
+    for h in v.get(felt) or []:
+        if not h.get('days') or not all(h.get(k) for k in noekler):
+            print(f'fetch_sanity: hopper over en halvferdig rad i {felt} for {v.get("slug")} ({h.get("_key")})'); continue
+        ut.append({'days': h['days'], **{k: h[k] for k in noekler}})
+    return ut
+
+
 def pakke(p):
     """En matpakke slik /packages/ og bookingskjemaet bruker den. Tomme lister og tekster tas ikke med."""
     d = {'name': p['name'], 'price': p['price'], 'desc': p.get('desc', '')}
@@ -114,7 +125,7 @@ def main():
             'slug': v['slug'], 'name': v['name'], 'fullName': v['fullName'], 'city': v['city'], 'area': v.get('area', ''), 'areaCues': v.get('areaCues') or [], 'since': v.get('since', ''),
             'tagline': v.get('tagline', ''), 'address': v['address'], 'geo': {'lat': v['geo']['lat'], 'lng': v['geo']['lng']} if v.get('geo') else o.get('geo'),
             'maps': v.get('maps') or o.get('maps'), 'facebook': v.get('facebook'), 'email': v.get('email'), 'zenchef': v.get('zenchef'), 'groupThreshold': v.get('groupThreshold') or 8,
-            'hours': {'kitchen': [{'days': h['days'], 'opens': h['opens'], 'closes': h['closes']} for h in v.get('kitchen') or []], 'bar': [{'days': h['days'], 'closes': h['closes']} for h in v.get('bar') or []],
+            'hours': {'kitchen': tider(v, 'kitchen', ('opens', 'closes')), 'bar': tider(v, 'bar', ('closes',)),
                       'special': special(v)},
             'lunch': v.get('lunch', ''), 'channels': {'pickup': (v.get('channels') or {}).get('pickup'), 'wolt': (v.get('channels') or {}).get('wolt'), 'foodora': (v.get('channels') or {}).get('foodora')},
             'menuPdf': {'drinks': v.get('drinksPdf'), 'kids': v.get('kidsPdf')},  # bare fra Sanity: fjernes en PDF i Studio, forsvinner knappen
