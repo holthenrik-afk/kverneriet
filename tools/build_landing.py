@@ -60,6 +60,73 @@ def hours_section():
   </section>"""
 
 
+def julebord_film(knapper):
+    """Julebordfilmen (Henrik 01.12.2026), stående 9:16 med tekst brent inn. Den spiller uten lyd når den er synlig,
+    og gjesten kan slå på lyden. Kuttet etter innholdet: originalen har 34 sekunder svart på slutten."""
+    G.add('jul.film.eyebrow', 'Julebord hos Kverneriet', 'Christmas parties at Kverneriet')
+    G.add('jul.film.label', 'Film om julebord hos Kverneriet', 'Film about Christmas parties at Kverneriet')
+    return f"""
+  <section class="section section--flush-top" id="film">
+    <div class="wrap">
+      <header class="sec-head sec-head--center"><div class="sec-head__rule"></div><span class="kv-eyebrow" data-i18n="jul.film.eyebrow">Julebord hos Kverneriet</span></header>
+      <figure class="lp-film">
+        <video class="lp-film__video" controls playsinline muted loop preload="none" poster="/assets/video/julebord-plakat.jpg" width="720" height="1280" data-lp-film data-i18n-label="jul.film.label" aria-label="Film om julebord hos Kverneriet"><source src="/assets/video/julebord.mp4" type="video/mp4"></video>
+      </figure>
+      <div class="lp-film__knapper">
+        {knapper}
+      </div>
+    </div>
+  </section>"""
+
+
+def julebord_rom():
+    """Private rom på /julebord/: én rad per restaurant, under hverandre (Henrik 01.12.2026). Innholdet er det samme
+    som på /private-rom/ (dokumentet «Private rom (Chambre Séparée)» i Sanity). Mangler et rom tekst, står en kort
+    standardtekst, og mangler det bilde, står teksten alene. Knappen åpner skjemaet for større grupper på den restauranten."""
+    d = kv.load_json('private-rooms.json', {}) or {}
+    rom = [r for r in d.get('rooms') or [] if r.get('restaurant') in kv.VENUE_SLUGS and (r.get('title') or {}).get('no')]
+    if not rom: return ''
+    navn = {v['slug']: v for v in V['venues']}
+    tittel = (d.get('title') or {}) if (d.get('title') or {}).get('no') else {'no': 'Chambre Séparée', 'en': 'Chambre Séparée'}
+    intro = d.get('intro') or {}
+    G.add('jul.rom.eyebrow', 'Private rom', 'Private rooms')
+    G.add('jul.rom.title', tittel['no'], tittel.get('en') or tittel['no'])
+    G.add('rom.cta', 'Send forespørsel om rommet', 'Send booking request')
+    ingress = ''
+    if intro.get('no'):
+        G.add('jul.rom.intro', intro['no'], intro.get('en') or intro['no'])
+        ingress = f'\n      <p class="lede" style="margin-top:var(--space-4);max-width:62ch" data-i18n="jul.rom.intro">{e(intro["no"])}</p>'
+    rader = ''
+    for i, r in enumerate(rom):
+        s = r['restaurant']; v = navn[s]; f = r.get('photo') or {}
+        paa, at = ('i', 'in') if s == 'tonsberg' else ('på', 'at')
+        tekst_no = ((r.get('text') or {}).get('no') or '').strip() or f'Et eget rom for julebordet {paa} {v["name"]}. Send en forespørsel, så kommer vi tilbake med forslag til bord og meny.'
+        tekst_en = ((r.get('text') or {}).get('en') or '').strip() or (((r.get('text') or {}).get('no') or '').strip()) or f'A private room for your Christmas party {at} {v["name"]}. Send a request and we will come back with a table and menu proposal.'
+        G.add(f'julrom.{s}.navn', r['title']['no'], r['title'].get('en') or r['title']['no'])
+        G.add(f'julrom.{s}.tekst', tekst_no, tekst_en)
+        h = r.get('hotspot') or {}
+        pos = f' style="object-position:{round(h["x"] * 100)}% {round(h["y"] * 100)}%"' if isinstance(h.get('x'), (int, float)) and isinstance(h.get('y'), (int, float)) else ''
+        bilde = (f'<figure class="photo" style="aspect-ratio:3/2"><img src="{e(f["url"])}" alt="{e(f.get("alt") or r["title"]["no"])}" loading="lazy" decoding="async"{pos}></figure>\n        '
+                 if f.get('url') else '')
+        rader += f"""
+      <div class="rom-rad grid-2{' grid-2--flip' if i % 2 else ''}{'' if bilde else ' rom-rad--tekst'}" id="rom-{s}">
+        {bilde}<div>
+          <span class="kv-eyebrow">{e(v['fullName'])}</span>
+          <h3 class="display-3" style="margin-top:var(--space-2)" data-i18n="julrom.{s}.navn">{e(r['title']['no'])}</h3>
+          <p class="rom__tekst" style="margin-top:var(--space-4)" data-i18n="julrom.{s}.tekst">{e(tekst_no)}</p>
+          <div style="margin-top:var(--space-5)"><a class="btn btn--primary btn--md" href="{kv.url(s)}#booking" data-book-open data-book-venue="{s}" data-book-mode="large" data-book-occasion="{e('Julebord, ' + r['title']['no'])}" data-track="lp:julebord:rom:{s}" data-i18n="rom.cta">Send forespørsel om rommet</a></div>
+        </div>
+      </div>"""
+    return f"""
+  <section class="section section--tint" id="private-rom">
+    <div class="wrap">
+      <header class="sec-head"><div class="sec-head__rule"></div><span class="kv-eyebrow" data-i18n="jul.rom.eyebrow">Private rom</span><h2 class="display-2" data-i18n="jul.rom.title">{e(tittel['no'])}</h2></header>{ingress}
+      <div class="rom-rader">{rader}
+      </div>
+    </div>
+  </section>"""
+
+
 def page(p):
     slug = p['slug']; meta = pages.PAGES[slug]
     gallery = bar_cards() if p.get('bars') else ''
@@ -84,10 +151,19 @@ def page(p):
         cta_primary = f'<a class="btn btn--primary btn--lg" href="/majorstua/#booking" data-book-open data-book-mode="large" data-track="lp:{slug}:group" data-i18n="lp.groupCta">Send gruppeforespørsel</a>'
     cta_secondary = (f'<a class="btn btn--ghost btn--md" href="/meny/" data-i18n="act.seeMenu">Se menyen</a>' if p.get('cta2') == 'menu'
                      else f'<a class="btn btn--ghost btn--md" href="/takeaway/" data-order-open data-track="lp:{slug}:takeaway" data-i18n="act.order">Bestill take-away</a>')
+    # Julebord: to knapper til samme bookingvindu, begge med julebord fylt ut. 8 eller flere sender gruppeforespørsel,
+    # opptil 7 booker bord online. Take-away hører ikke hjemme her (Henrik 01.12.2026).
+    if slug == 'julebord':
+        G.add('lp.xmasGroup', 'Send gruppeforespørsel (8+)', 'Send a group request (8+)')
+        G.add('lp.xmasBook', 'Book bord (opptil 7)', 'Book a table (up to 7)')
+        jul = 'href="/majorstua/#booking" data-book-open data-book-occasion="Julebord"'
+        cta_primary = (f'<a class="btn btn--primary btn--lg" {jul} data-book-mode="large" data-track="lp:julebord:group" data-i18n="lp.xmasGroup">Send gruppeforespørsel (8+)</a>\n'
+                       f'        <a class="btn btn--primary btn--lg" {jul} data-book-mode="online" data-track="lp:julebord:book" data-i18n="lp.xmasBook">Book bord (opptil 7)</a>')
+        cta_secondary = ''
     # Selskap og julebord: mange skjønner ikke hva selskapsmenyene er, så siden med pakkene er én knapp unna (Viktor 27.11.2026)
     if slug in ('selskap', 'julebord'):
         G.add('lp.packagesCta', 'Se selskapsmenyene', 'See the set menus')
-        cta_secondary += f'\n          <a class="btn btn--outline btn--md" href="/packages/" data-track="lp:{slug}:packages" data-i18n="lp.packagesCta">Se selskapsmenyene</a>'
+        cta_secondary += f'{chr(10) + "          " if cta_secondary else ""}<a class="btn btn--outline btn--md" href="/packages/" data-track="lp:{slug}:packages" data-i18n="lp.packagesCta">Se selskapsmenyene</a>'
     # Baren og late night: drikkemenyene er det gjesten leter etter (Viktor 23.11.2026)
     if slug in ('cocktails', 'late-night'):
         G.add('lp.drinksMenus', 'Se drikkemenyene', 'See the drinks menus')
@@ -154,7 +230,7 @@ def page(p):
       </div>
     </div>
   </section>
-{gallery}{press}
+{julebord_film(cta_primary.replace('btn--lg', 'btn--md')) + julebord_rom() if slug == 'julebord' else ''}{gallery}{press}
 {faq.section(faq.landing_faq(slug))}
   <section class="section section--flush-top">
     <div class="wrap">

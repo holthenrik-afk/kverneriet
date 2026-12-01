@@ -22,6 +22,9 @@ G.add('book.largeIntro', 'Grupper over 8 (7 i Tønsberg) sender en forespørsel 
 G.add('f.package', 'Matpakke', 'Food package')
 # Lenken til selskapsmenyene under menyvalget, med Viktors egne ord (27.11.2026). Den åpner i ny fane,
 # så det gjesten har fylt ut i skjemaet, blir stående.
+# Når en knapp åpner online booking for en anledning (f.eks. julebord på /julebord/). Bookingen skjer i Zenchef,
+# som siden ikke kan fylle ut, så gjesten bes skrive det i kommentarfeltet. {o} er anledningen (Henrik 01.12.2026).
+G.add('book.occasionNote', 'Booker du for {o}? Skriv «{o}» i kommentarfeltet, så vet vi det.', 'Booking for {o}? Write “{o}” in the comment field so we know.')
 G.add('book.packagesLink', 'Mer info om våre ulike selskapsmenyer', 'More about our set menus')
 _BARN = kv.venues()['org']['packages']['kids']  # den billigste barnemenyen, fra Innstillinger → Selskap og pakker
 # Viktors ordlyd (27.11.2026), med prisen fra Innstillinger, så den aldri står skrevet inn i en tekst
@@ -73,6 +76,7 @@ def booking_form(prefix, with_venue_picker, venue=None):
           <button type="button" aria-pressed="false" data-mode="large" data-i18n="book.large">Større grupper</button>
         </div>
         <div class="bk-online stack-4" style="margin-top:var(--space-5)">
+          <p class="bk-online__notat" hidden data-i18n="book.occasionNote">Booker du for {{o}}? Skriv «{{o}}» i kommentarfeltet, så vet vi det.</p>
           {f'<p class="bk-online__intro" data-i18n="book.onlineIntro" data-i18n-n="{kv.venue(venue)["groupThreshold"]}">Bord for inntil {kv.venue(venue)["groupThreshold"]} personer booker du direkte her og får bekreftelse med en gang. Er dere flere, velg «Større grupper».</p>' if venue else '<p class="bk-online__intro" data-i18n="book.pickVenue">Velg restaurant over, så åpner bookingen her.</p>'}
           <div class="bk-frame" aria-live="polite"></div>
           <p class="caption bk-zenchef-fallback"{'' if venue else ' hidden'}><a class="bk-zenchef-link" href="{zenchef_url(venue) if venue else ''}" target="_blank" rel="noopener" data-i18n="book.openWindow">Åpne online booking i eget vindu</a></p>

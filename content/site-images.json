@@ -11,7 +11,8 @@
  },
  "forside.om": {
   "url": "https://cdn.sanity.io/images/u0hod2sg/production/513b7c0f32d594f19594c464e30d5c94eb1a0de6-960x943.jpg",
-  "alt": "David & Viktor"
+  "alt": "David & Viktor",
+  "pos": "52.5% 26.3%"
  },
  "forside.sted.tonsberg": {
   "url": "https://cdn.sanity.io/images/u0hod2sg/production/f090d1153151f37560c37612d02eea326a625e77-2400x1600.jpg"

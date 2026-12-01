@@ -21,7 +21,7 @@ UT = 'sanity-tekster.ndjson'
 OMRADE = {
     'home': 'Forsiden', 'dag': 'Forsiden', 'maten': 'Maten', 'story': 'Forsiden', 'occ': 'Forsiden', 'craft': 'Forsiden', 'kar': 'Forsiden', 'media': 'Forsiden', 'press': 'Forsiden',
     'nav': 'Meny og bunnlinje', 'foot': 'Meny og bunnlinje', 'consent': 'Meny og bunnlinje', 'a11y': 'Meny og bunnlinje', 'video': 'Meny og bunnlinje', 'nf': 'Meny og bunnlinje',
-    'act': 'Knapper', 'rom': 'Landingssider',
+    'act': 'Knapper', 'rom': 'Landingssider', 'jul': 'Landingssider',
     'book': 'Booking og skjema', 'f': 'Booking og skjema', 'modal': 'Booking og skjema',
     'v': 'Restaurantsidene', 'hours': 'Restaurantsidene', 'addr': 'Restaurantsidene', 'contact': 'Restaurantsidene', 'practical': 'Restaurantsidene',
     'majorstua': 'Restaurantsidene', 'solli': 'Restaurantsidene', 'tonsberg': 'Restaurantsidene', 'maj': 'Restaurantsidene', 'sol': 'Restaurantsidene', 'ton': 'Restaurantsidene',
@@ -32,7 +32,7 @@ OMRADE = {
 # her siden 24.11.2026, fordi Viktor leter etter forsidetekstene under «Forsiden» og ikke fant dem i Innstillinger.
 # Feltene i Innstillinger er skrivebeskyttet og gir standardteksten. Kortene i karusellene (story.*, occ.*) redigeres på kortet.
 UTELATES = re.compile(r'^(dr?\.|sh\.|maten\.[^.]+\.body$|.*\.barHours$|.*\.lunch$|.*\.since$|kontakt\.\w+\.kitchen$'
-                      r'|home\.(heroSub|lede)$|om\.p\d+$|craft\.\d+\.(title|sub)$|faq\.x\.|story\.|occ\.|pk\.\d+\.|rom\.(eyebrow|title|intro|majorstua|solli|tonsberg)\b'
+                      r'|home\.(heroSub|lede)$|om\.p\d+$|craft\.\d+\.(title|sub)$|faq\.x\.|story\.|occ\.|pk\.\d+\.|rom\.(eyebrow|title|intro|majorstua|solli|tonsberg)\b|julrom\.|jul\.rom\.(title|intro)$'
                       r'|(majorstua|solli|tonsberg)\.(heroSub|slogan|about1|about2)$)')
 TIDER = re.compile(r'\d{1,2}[.:]\d{2}|\d+\s*kr\b|\bkr\s*\d+', re.I)
 SIDENAVN = {'index.html': 'Forsiden'}

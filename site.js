@@ -201,6 +201,11 @@
     var anl=bk&&bk.querySelector('.bk-large [name="occasion"]');
     if(anl&&opts.occasion){anl.value=opts.occasion;anl.setAttribute('data-auto','1');}
     else if(anl&&anl.getAttribute('data-auto')){anl.value='';anl.removeAttribute('data-auto');}
+    var notat=bk&&bk.querySelector('.bk-online__notat');
+    if(notat){
+      if(opts.occasion){var o=opts.occasion.toLowerCase();notat.textContent=((window.KVT&&window.KVT('book.occasionNote'))||notat.textContent).split('{o}').join(o);notat.hidden=false;}
+      else notat.hidden=true;
+    }
     lastFocus=document.activeElement;
     modal.classList.add('is-open');
     document.body.style.overflow='hidden';
@@ -227,6 +232,23 @@
     if(e.target.closest('[data-order-close]')){e.preventDefault();closeModal();}
   });
   document.addEventListener('kv:lang',function(){setModalMode(modalMode);});
+  // Julebordfilmen på /julebord/: spiller uten lyd når den er synlig, pauser når den ikke er det. Pauser gjesten selv,
+  // spilles den ikke av igjen automatisk. Står stille for dem som har bedt om mindre bevegelse.
+  (function(){
+    var filmer=document.querySelectorAll('video[data-lp-film]');
+    if(!filmer.length||!('IntersectionObserver' in window))return;
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      var f=e.target;if(f.getAttribute('data-bruker'))return;
+      if(e.isIntersecting){var p=f.play();if(p&&p.catch)p.catch(function(){});}
+      else if(!f.paused){f._kvAuto=true;f.pause();}
+    });},{threshold:.5});
+    Array.prototype.forEach.call(filmer,function(f){
+      // Nettleseren pauser stum video i en skjult fane for å spare strøm. Det er ikke gjesten som har pauset.
+      f.addEventListener('pause',function(){if(f._kvAuto){f._kvAuto=false;return;}if(!f.ended&&!document.hidden)f.setAttribute('data-bruker','1');});
+      io.observe(f);
+    });
+  })();
   var modalParam=new URLSearchParams(location.search).get('modal');
   if(modalParam==='book'||modalParam==='ta')openModal(modalParam);
   document.addEventListener('keydown',function(e){

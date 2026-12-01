@@ -26,7 +26,12 @@
   {
    "_key": "solli",
    "hotspot": null,
-   "photo": null,
+   "photo": {
+    "alt": "Chambre Séparée på Solli, med langbord dekket til selskap",
+    "h": 4672,
+    "url": "https://cdn.sanity.io/images/u0hod2sg/production/bcdd83ed69f46f95009acca48bb2d67652352497-7008x4672.jpg",
+    "w": 7008
+   },
    "plasser": null,
    "restaurant": "solli",
    "text": null,

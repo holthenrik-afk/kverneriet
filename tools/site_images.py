@@ -160,6 +160,17 @@ def swap(html, over=None):
     return TAG.sub(en, html)
 
 
+def posisjon(h):
+    """object-position fra hotspoten i Sanity, slik at hele hotspot-området står synlig på så mange skjermformater
+    som mulig (Henrik 01.12.2026: ansiktene på forsiden skal alltid synes). Med object-fit: cover og object-position p
+    ligger bildeutsnittet [p·(1−v), p·(1−v)+v], der v er andelen av bildet som synes. Området [c−s/2, c+s/2] får best
+    plass når p = (c − s/2) / (1 − s). Uten størrelse på hotspoten brukes midtpunktet som før."""
+    def akse(c, s):
+        if not isinstance(s, (int, float)) or s <= 0 or s >= 1: return c
+        return min(1, max(0, (c - s / 2) / (1 - s)))
+    return f'{round(akse(h["x"], h.get("width")) * 100, 1):g}% {round(akse(h["y"], h.get("height")) * 100, 1):g}%'
+
+
 def fra_sanity(docs):
     """content/site-images.json fra dokumentene i Sanity. Bare det som er endret, kommer med:
     et annet bilde enn det som sto der da dokumentet ble laget, ny alt-tekst eller en hotspot."""
@@ -172,7 +183,7 @@ def fra_sanity(docs):
         if d.get('ref') and (d.get('alt') or '').strip() and d['alt'].strip() != (d.get('standardAlt') or '').strip(): e['alt'] = d['alt'].strip()
         h = d.get('hotspot') or {}
         if d.get('ref') and isinstance(h.get('x'), (int, float)) and isinstance(h.get('y'), (int, float)):
-            e['pos'] = f'{round(h["x"] * 100)}% {round(h["y"] * 100)}%'
+            e['pos'] = posisjon(h)
         if e: ut[key] = e
     return ut
 

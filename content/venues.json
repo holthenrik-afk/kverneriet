@@ -1,5 +1,5 @@
 {
-  "_comment": "Generert av tools/fetch_sanity.py 2026-11-27 – rediger i Sanity, ikke her.",
+  "_comment": "Generert av tools/fetch_sanity.py 2026-12-01 – rediger i Sanity, ikke her.",
   "org": {
     "name": "Kverneriet",
     "legalName": "Kverneriet AS",
@@ -264,8 +264,8 @@
           "no": "Burger, bar og nabolagsstemning."
         },
         "about1": {
-          "en": "Kverneriet Majorstua opened in 2015 at Kirkeveien 64B, three minutes from Majorstuen metro. Green velvet booths, a blue bar and space between the tables have made it a place the neighbourhood keeps coming back to: a quick lunch Tuesday to Friday from 11, dinner with the family, or a long evening at the bar.",
-          "no": "Kverneriet Majorstua åpnet i 2015 i Kirkeveien 64B, tre minutter fra Majorstuen T-bane. Lokalet har grønne fløyelsbenker, blå bar og god plass mellom bordene, og er blitt et sted folk i nabolaget kommer tilbake til: en rask lunsj tirsdag til fredag fra kl. 11, middag med familien, eller en lang kveld i baren."
+          "en": "Kverneriet Majorstua opened in 2015 at Kirkeveien 64B, three minutes from Majorstuen metro. Green velvet booths, a blue bar and space between the tables have made it a place the neighbourhood keeps coming back to: a quick lunch Tuesday to Friday, dinner with the family, or a long evening at the bar.",
+          "no": "Kverneriet Majorstua åpnet i 2015 i Kirkeveien 64B, tre minutter fra Majorstuen T-bane. Lokalet har grønne fløyelsbenker, blå bar og god plass mellom bordene, og er blitt et sted folk i nabolaget kommer tilbake til: en rask lunsj tirsdag til fredag, middag med familien, eller en lang kveld i baren."
         },
         "about2": {
           "en": "The kitchen and the bar stay open through the evening. Finansavisen gave us 5 out of 6 in 2026 and thinks Kverneriet “should play one of the lead roles on Oslo’s burger scene”.",
@@ -297,10 +297,28 @@
             "w": 1067
           },
           {
+            "alt": "Burgere på grillen",
+            "h": 1600,
+            "url": "https://cdn.sanity.io/images/u0hod2sg/production/d00646a6036aff348c9d9c26768652739c14e122-1280x1600.jpg",
+            "w": 1280
+          },
+          {
+            "alt": "Boss Burger",
+            "h": 5599,
+            "url": "https://cdn.sanity.io/images/u0hod2sg/production/5742935d8eac6af825f9eceffc9274d9c849480b-3733x5599.jpg",
+            "w": 3733
+          },
+          {
             "alt": "Burgere i baren",
             "h": 1067,
             "url": "https://cdn.sanity.io/images/u0hod2sg/production/fcddd7931dd445e0b06da9cc1d2376dbf32d8af3-1600x1067.jpg",
             "w": 1600
+          },
+          {
+            "alt": "Småretter ",
+            "h": 1920,
+            "url": "https://cdn.sanity.io/images/u0hod2sg/production/ec1e1bc5abc23470c0165927c9d29021c67a2d20-1536x1920.png",
+            "w": 1536
           }
         ]
       },
@@ -464,9 +482,9 @@
         },
         "aboutImg": {
           "alt": "Uteserveringen til Kverneriet Solli ved Solli plass med parasoller og rottingstoler",
-          "h": 935,
-          "url": "https://cdn.sanity.io/images/u0hod2sg/production/7fbc988c02fe1ae9e0ad5c207ebe2760091e93f7-1400x935.jpg",
-          "w": 1400
+          "h": 4000,
+          "url": "https://cdn.sanity.io/images/u0hod2sg/production/d6d1de913d6a403d32c55f0c154dd7da2084c721-6000x4000.jpg",
+          "w": 6000
         },
         "gallery": [
           {
@@ -476,10 +494,16 @@
             "w": 1400
           },
           {
-            "alt": "Burger på marmorbord på Kverneriet Solli",
-            "h": 935,
-            "url": "https://cdn.sanity.io/images/u0hod2sg/production/44e341209fe40b5e675433a067e82ff4a083a496-1400x935.jpg",
-            "w": 1400
+            "alt": "Cocktail - Tinkerbell",
+            "h": 1600,
+            "url": "https://cdn.sanity.io/images/u0hod2sg/production/fec00a2ee750424b58b186acc23da929ceee3b2e-1078x1600.jpg",
+            "w": 1078
+          },
+          {
+            "alt": "Bar på Solli",
+            "h": 2832,
+            "url": "https://cdn.sanity.io/images/u0hod2sg/production/30c5559c9d54f3ef66c3527687e38c4ac7ec6994-4240x2832.jpg",
+            "w": 4240
           },
           {
             "alt": "Rød cocktail på marmorbaren",
@@ -488,22 +512,28 @@
             "w": 1200
           },
           {
-            "alt": "Trøffelfries med parmesan",
-            "h": 801,
-            "url": "https://cdn.sanity.io/images/u0hod2sg/production/73d5d7242b94ffbe339097eaa8a40db504c6ca5f-1200x801.jpg",
-            "w": 1200
+            "alt": "Dudes med øl",
+            "h": 4000,
+            "url": "https://cdn.sanity.io/images/u0hod2sg/production/42eb4069fda792a42d1f4da471cf6bb3c23914a7-6000x4000.jpg",
+            "w": 6000
           },
           {
-            "alt": "Servitør bærer to burgere på tallerkener",
-            "h": 2096,
-            "url": "https://cdn.sanity.io/images/u0hod2sg/production/96a5a1dee40576c794a7a19634c2b2734b3abe1f-1400x2096.jpg",
-            "w": 1400
+            "alt": "Restaurangen",
+            "h": 2832,
+            "url": "https://cdn.sanity.io/images/u0hod2sg/production/8241e0cad3eb66bf52dba48720bbc1b74a8e91f1-4240x2832.jpg",
+            "w": 4240
           },
           {
-            "alt": "Soft serve med karamell",
-            "h": 801,
-            "url": "https://cdn.sanity.io/images/u0hod2sg/production/df4f11f77c9540a96c56f76619269c5ab590b824-1200x801.jpg",
-            "w": 1200
+            "alt": "Smårätter",
+            "h": 1920,
+            "url": "https://cdn.sanity.io/images/u0hod2sg/production/ec1e1bc5abc23470c0165927c9d29021c67a2d20-1536x1920.png",
+            "w": 1536
+          },
+          {
+            "alt": "Gjester som koser sig",
+            "h": 4000,
+            "url": "https://cdn.sanity.io/images/u0hod2sg/production/f009622c8ed2bff9c3d6747e7a82996320a49adb-6000x4000.jpg",
+            "w": 6000
           }
         ]
       },
@@ -644,10 +674,10 @@
           "w": 2400
         },
         "aboutImg": {
-          "alt": "Lunsjbord med salater, toast, eggs benedict og cocktails på Kverneriet Tønsberg",
-          "h": 2100,
-          "url": "https://cdn.sanity.io/images/u0hod2sg/production/6c08d4be13c6c634743b0c10ecb96d9cec44346e-1400x2100.jpg",
-          "w": 1400
+          "alt": "Restaurangen i Tønsberg",
+          "h": 1600,
+          "url": "https://cdn.sanity.io/images/u0hod2sg/production/f090d1153151f37560c37612d02eea326a625e77-2400x1600.jpg",
+          "w": 2400
         },
         "gallery": [
           {
@@ -657,10 +687,28 @@
             "w": 2400
           },
           {
+            "alt": "Smårätter och gjester som skåler",
+            "h": 1556,
+            "url": "https://cdn.sanity.io/images/u0hod2sg/production/d1acbcdead011201de60026b32f0bb9ab6873156-1039x1556.jpg",
+            "w": 1039
+          },
+          {
             "alt": "Servitør ved bord ",
             "h": 2832,
             "url": "https://cdn.sanity.io/images/u0hod2sg/production/82344493d49e5bf39be42d1844cf06eb38874664-4240x2832.jpg",
             "w": 4240
+          },
+          {
+            "alt": "Servitør bærer to burgere på tallerkener",
+            "h": 2096,
+            "url": "https://cdn.sanity.io/images/u0hod2sg/production/96a5a1dee40576c794a7a19634c2b2734b3abe1f-1400x2096.jpg",
+            "w": 1400
+          },
+          {
+            "alt": "Øl tappes fra tappekrana i baren",
+            "h": 1796,
+            "url": "https://cdn.sanity.io/images/u0hod2sg/production/6056795e43f352771f25eec61e9eadb4dce6faf8-1200x1796.jpg",
+            "w": 1200
           },
           {
             "alt": "David & Viktor i baren i Tønsberg",

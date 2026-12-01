@@ -372,6 +372,7 @@ html{scroll-behavior:smooth}
 /* Lenken til /packages/ under menyvalget i skjemaet for større grupper (Viktor 27.11.2026) */
 .field__lenke{display:block;margin-top:2px;color:var(--text-muted);text-decoration:underline;text-underline-offset:2px}
 .field__lenke:hover{color:var(--text-strong)}
+.bk-online__notat{font-size:var(--type-caption);color:var(--text-body);background:var(--paper-100,#f3efe7);border-left:3px solid var(--red-500,#c8463f);padding:8px 12px;border-radius:4px}
 /* Obligatoriske felt: * i merkefargen, uten understreking (abbr får den fra nettleseren). */
 .req{text-decoration:none;border:0;color:var(--text-accent);font-weight:700;cursor:help}
 .check .req{font-size:var(--type-caption)}
@@ -492,6 +493,13 @@ html{scroll-behavior:smooth}
 /* /private-rom/: bildet og teksten bytter side for hvert rom på store skjermer (Viktor 27.11.2026) */
 .grid-2--flip>.photo{order:2}
 .rom__tekst{white-space:pre-line}
+/* /julebord/: filmen (stående 9:16) og de private rommene under hverandre (Henrik 01.12.2026) */
+.lp-film{max-width:380px;margin:var(--space-6) auto 0}
+.lp-film__video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000;border-radius:8px}
+.lp-film__knapper{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:var(--space-6)}
+.rom-rader{margin-top:var(--space-7)}
+.rom-rad+.rom-rad{margin-top:var(--space-8)}
+.rom-rad--tekst{grid-template-columns:1fr;max-width:62ch}
 @media (max-width:900px){
   .grid-2--flip>.photo{order:0}
   .grid-2{grid-template-columns:1fr;gap:var(--space-6)}
@@ -740,7 +748,9 @@ html{scroll-behavior:smooth}
 .meny-pdf__knapper{display:flex;flex-wrap:wrap;gap:10px;margin-top:var(--space-5)}
 
 /* ---------- Heldekkende CTA-bånd ---------- */
-.cta-band{position:relative;isolation:isolate;overflow:hidden;background:var(--teal-900)}
+/* min-height: på ultrabrede skjermer blir bildet så stort at båndet bare viser en smal stripe av det. Fra ca. 2700 px
+   blir båndet derfor litt høyere, så hotspoten (f.eks. ansiktene i om-båndet) fortsatt får plass (Henrik 01.12.2026). */
+.cta-band{position:relative;isolation:isolate;overflow:hidden;background:var(--teal-900);min-height:25vw}
 .cta-band__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 /* Svart 60 %. Målt mot alle bildene, på det lyseste punktet under hver tekst:
    45 % gir 3,36:1, 50 % gir 4,00, 55 % gir 4,74 og 60 % gir 5,74. Kravet for

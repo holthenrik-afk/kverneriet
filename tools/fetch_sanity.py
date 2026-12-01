@@ -102,7 +102,7 @@ def main():
     # Drikkemenyene og barnemenyen (PDF) har eget dokument fra 27.11.2026. Finnes det ikke, brukes feltene på restauranten.
     pdfer = q('*[_id == "menuPdfs"][0] { "kids": kidsPdf.asset->url, "majorstua": drinksMajorstua.asset->url, "solli": drinksSolli.asset->url, "tonsberg": drinksTonsberg.asset->url }')
     rom = q(f'*[_id == "privateRooms"][0] {{ vis, eyebrow, title, intro, seoTitle, seoDescription, rooms[] {{ _key, restaurant, title, text, plasser, "hotspot": photo.hotspot{{x, y}}, {img("photo")} }} }}')
-    bilder = q('*[_type == "siteImage"] { key, standardRef, standardAlt, "ref": photo.asset._ref, "url": photo.asset->url, "alt": photo.alt, "hotspot": photo.hotspot{x, y} }')
+    bilder = q('*[_type == "siteImage"] { key, standardRef, standardAlt, "ref": photo.asset._ref, "url": photo.asset->url, "alt": photo.alt, "hotspot": photo.hotspot{x, y, width, height} }')
 
     # --- venues.json (samme form som før, + copy/seo)
     old = kv.venues(); oldv = {v['slug']: v for v in old['venues']}
