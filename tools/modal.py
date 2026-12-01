@@ -30,6 +30,8 @@ G.add('book.occasionNote', 'Booker du for {o}? Skriv «{o}» i kommentarfeltet, 
 G.add('book.packagesLink', 'Mer info om våre ulike selskapsmenyer', 'More about our set menus')
 _BARN = kv.venues()['org']['packages']['kids']  # den billigste barnemenyen, fra Innstillinger → Selskap og pakker
 # Viktors ordlyd (27.11.2026), med prisen fra Innstillinger, så den aldri står skrevet inn i en tekst
+# Feltet «Gjester under 18 år» (name=kids) handler om alkohol, ikke om barnemenyen. Barnemenyen gjelder
+# gjester under 12 og står i hintet under selskapsmenyen (Henrik 01.12.2026).
 G.add('f.packageHint', f'Bordet velger én meny. Barnemeny fra {_BARN} kr for gjester under 12.', f'The table chooses one set menu. Kids menu from NOK {_BARN} for guests under 12.')
 G.add('f.src.press', 'Avis eller anmeldelse', 'Newspaper or review')
 G.add('f.src.other', 'Annet', 'Other')
