@@ -20,6 +20,8 @@ G.add('f.src.tiktok', 'TikTok', 'TikTok')
 G.add('ta.eyebrow', 'Ta Kverneriet med hjem', 'Take Kverneriet home')
 G.add('book.largeIntro', 'Grupper over 8 (7 i Tønsberg) sender en forespørsel og velger én matpakke for hele bordet. Vi svarer på e-post.', 'Groups larger than 8 (7 in Tønsberg) send a request and choose one food package for the whole table. We reply by e-mail.')
 G.add('f.package', 'Matpakke', 'Food package')
+G.add('f.pickTime', 'Velg tid', 'Choose a time')
+G.add('f.latestBeforeEarliest', 'Seneste start kan ikke være før tidligste start.', 'The latest start cannot be before the earliest start.')
 # Lenken til selskapsmenyene under menyvalget, med Viktors egne ord (27.11.2026). Den åpner i ny fane,
 # så det gjesten har fylt ut i skjemaet, blir stående.
 # Når en knapp åpner online booking for en anledning (f.eks. julebord på /julebord/). Bookingen skjer i Zenchef,
@@ -47,6 +49,22 @@ VENUES = [(v['slug'], v['name']) for v in V['venues']]
 ZENCHEF = 'https://bookings.zenchef.com/results?rid={rid}&lang=no'
 
 def zenchef_url(slug): return ZENCHEF.format(rid=kv.venue(slug)['zenchef'])
+
+def _kvarter():
+    """Klokkeslett i kvarter fra det første kjøkkenet åpner til en time før det siste stenger (Viktor 01.12.2026:
+    kvarterintervaller i stedet for minutter). En liste i stedet for type="time", fordi telefonene ikke følger step."""
+    tider = [h for v in kv.venues()['venues'] for h in v['hours']['kitchen']]
+    fra = min(int(h['opens'][:2]) * 60 + int(h['opens'][3:5]) for h in tider)
+    til = max(int(h['closes'][:2]) * 60 + int(h['closes'][3:5]) for h in tider) - 60
+    fra -= fra % 15
+    return [f'{m // 60:02d}:{m % 60:02d}' for m in range(fra, til + 1, 15)]
+
+
+def _tidsvalg(prefix, name):
+    valg = ''.join(f'<option>{t}</option>' for t in _kvarter())
+    return (f'<div class="select-wrap"><select id="{prefix}-lb-{name}" name="{name}" required>'
+            f'<option value="" data-i18n="f.pickTime">Velg tid</option>{valg}</select></div>')
+
 
 def req(prefix, name, key, label):
     """Label med synlig *-merke for obligatoriske felt. Stjernen ligger utenfor data-i18n-elementet,
@@ -92,16 +110,16 @@ def booking_form(prefix, with_venue_picker, venue=None):
           <div class="field">{req(prefix, 'email', 'f.email', 'E-postadresse')}<input id="{prefix}-lb-email" name="email" type="email" required autocomplete="email"></div>
           <div class="form-grid-3">
             <div class="field">{req(prefix, 'date', 'f.date', 'Dato for besøket')}<input id="{prefix}-lb-date" name="date" type="date" required></div>
-            <div class="field"><label class="field__label" for="{prefix}-lb-earliest" data-i18n="f.earliest">Tidligste start</label><input id="{prefix}-lb-earliest" name="earliest" type="time"></div>
-            <div class="field"><label class="field__label" for="{prefix}-lb-latest" data-i18n="f.latest">Seneste start</label><input id="{prefix}-lb-latest" name="latest" type="time"></div>
+            <div class="field">{req(prefix, 'earliest', 'f.earliest', 'Tidligste start')}{_tidsvalg(prefix, 'earliest')}</div>
+            <div class="field">{req(prefix, 'latest', 'f.latest', 'Seneste start')}{_tidsvalg(prefix, 'latest')}</div>
           </div>
           <div class="form-grid-2">
             <div class="field">{req(prefix, 'guests', 'f.guests', 'Gjester')}<div class="select-wrap"><select id="{prefix}-lb-guests" name="guests" required><option>8</option><option>9</option><option>10</option><option>12</option><option>15</option><option>20+</option></select></div></div>
-            <div class="field"><label class="field__label" for="{prefix}-lb-package"><span data-i18n="f.package">Matpakke</span></label><div class="select-wrap"><select id="{prefix}-lb-package" name="package"><option value="" data-i18n="f.packagePick">Velg matpakke</option>{''.join(f'<option>{p["name"]} ({p["price"]} kr)</option>' for p in ORG['packages']['items'])}</select></div><span class="field__hint" data-i18n="f.packageHint">Bordet velger én meny. Barnemeny fra {ORG['packages']['kids']} kr for gjester under 12.</span><a class="field__hint field__lenke" href="/packages/" target="_blank" rel="noopener" data-track="booking:skjema:packages" data-i18n="book.packagesLink">Mer info om våre ulike selskapsmenyer</a></div>
+            <div class="field">{req(prefix, 'package', 'f.package', 'Matpakke')}<div class="select-wrap"><select id="{prefix}-lb-package" name="package" required><option value="" data-i18n="f.packagePick">Velg matpakke</option>{''.join(f'<option>{p["name"]} ({p["price"]} kr)</option>' for p in ORG['packages']['items'])}</select></div><span class="field__hint" data-i18n="f.packageHint">Bordet velger én meny. Barnemeny fra {ORG['packages']['kids']} kr for gjester under 12.</span><a class="field__hint field__lenke" href="/packages/" target="_blank" rel="noopener" data-track="booking:skjema:packages" data-i18n="book.packagesLink">Mer info om våre ulike selskapsmenyer</a></div>
           </div>
           <div class="form-grid-2">
-            <div class="field"><label class="field__label" for="{prefix}-lb-kids" data-i18n="f.kids">Barnemenyer</label><div class="select-wrap"><select id="{prefix}-lb-kids" name="kids"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div></div>
-            <div class="field"><label class="field__label" for="{prefix}-lb-occasion" data-i18n="f.occasion">Hva er anledningen?</label><input id="{prefix}-lb-occasion" name="occasion" type="text"></div>
+            <div class="field">{req(prefix, 'kids', 'f.kids', 'Barnemenyer')}<div class="select-wrap"><select id="{prefix}-lb-kids" name="kids" required><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div></div>
+            <div class="field">{req(prefix, 'occasion', 'f.occasion', 'Hva er anledningen?')}<input id="{prefix}-lb-occasion" name="occasion" type="text" required></div>
           </div>
           <div class="field"><label class="field__label" for="{prefix}-lb-request" data-i18n="f.request">Andre ønsker?</label><textarea id="{prefix}-lb-request" name="request" rows="3"></textarea></div>
           <div class="field"><label class="field__label" for="{prefix}-lb-source" data-i18n="f.source">Hvor hørte du om oss?</label><div class="select-wrap"><select id="{prefix}-lb-source" name="source">

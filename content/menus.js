@@ -170,16 +170,17 @@ window.KV_CONTENT={
             "intro": "We put our heart and soul into all elements in our burgers. We grind all meat ourselves from high quality beef and serve our burgers medium plus to well done. All burgers are served with 150 g beef patty if not otherwise stated.",
             "items": [
               {
-                "name": "Into The Wild",
+                "name": "Ribbe Royale (Burger of the Month #92)",
                 "price": "289.-",
-                "description": "A celebration of Nordic autumn flavours. Juicy beef, creamy wild mushroom mayo, melted Gruyère and thyme-roasted mushrooms come together in a crispy garlic brioche dusted with wild mushroom powder. Finished with a bright lingonberry & green apple relish and toasted hazelnuts for the perfect balance of rich, earthy, sweet and tangy.",
+                "description": "A little Christmas magic, Norwegian style. Juicy smash patty, slow-cooked ribbe, roasted apples, thyme & honey mayo, all brought together with an umami rich prune BBQ sauce and crispy rosemary-salted mandel potato crisps. Ho ho ho!",
+                "quote": "By: Piotr Pilarski",
                 "allergens": [
                   "H",
                   "M",
                   "E",
                   "SY",
                   "SN",
-                  "N"
+                  "S"
                 ]
               },
               {
@@ -791,16 +792,17 @@ window.KV_CONTENT={
             "intro": "We put our heart and soul into all elements in our burgers. We grind all meat ourselves from high quality beef and serve our burgers medium plus to well done. All burgers are served with 150 g beef patty if not otherwise stated.",
             "items": [
               {
-                "name": "Into The Wild",
+                "name": "Ribbe Royale (Burger of the Month #92)",
                 "price": "289.-",
-                "description": "A celebration of Nordic autumn flavours. Juicy beef, creamy wild mushroom mayo, melted Gruyère and thyme-roasted mushrooms come together in a crispy garlic brioche dusted with wild mushroom powder. Finished with a bright lingonberry & green apple relish and toasted hazelnuts for the perfect balance of rich, earthy, sweet and tangy.",
+                "description": "A little Christmas magic, Norwegian style. Juicy smash patty, slow-cooked ribbe, roasted apples, thyme & honey mayo, all brought together with an umami rich prune BBQ sauce and crispy rosemary-salted mandel potato crisps. Ho ho ho!",
+                "quote": "By: Piotr Pilarski",
                 "allergens": [
                   "H",
                   "M",
                   "E",
                   "SY",
                   "SN",
-                  "N"
+                  "S"
                 ]
               },
               {
@@ -1169,6 +1171,12 @@ window.KV_CONTENT={
                 "description": "+4cl matching spirit"
               }
             ]
+          },
+          {
+            "id": "Kids Menu",
+            "label": "Kids Menu",
+            "title": "Kids Menu",
+            "items": []
           }
         ]
       }
@@ -1368,16 +1376,17 @@ window.KV_CONTENT={
             "intro": "We put our heart and soul into all elements in our burgers. We grind all meat ourselves from high quality beef and serve our burgers medium plus to well done. All burgers are served with 150 g beef patty if not otherwise stated.",
             "items": [
               {
-                "name": "Into The Wild",
+                "name": "Ribbe Royale (Burger of the Month #92)",
                 "price": "289.-",
-                "description": "A celebration of Nordic autumn flavours. Juicy beef, creamy wild mushroom mayo, melted Gruyère and thyme-roasted mushrooms come together in a crispy garlic brioche dusted with wild mushroom powder. Finished with a bright lingonberry & green apple relish and toasted hazelnuts for the perfect balance of rich, earthy, sweet and tangy.",
+                "description": "A little Christmas magic, Norwegian style. Juicy smash patty, slow-cooked ribbe, roasted apples, thyme & honey mayo, all brought together with an umami rich prune BBQ sauce and crispy rosemary-salted mandel potato crisps. Ho ho ho!",
+                "quote": "By: Piotr Pilarski",
                 "allergens": [
                   "H",
                   "M",
                   "E",
                   "SY",
                   "SN",
-                  "N"
+                  "S"
                 ]
               },
               {

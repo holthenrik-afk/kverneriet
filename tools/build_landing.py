@@ -151,6 +151,7 @@ def page(p):
         cta_primary = f'<a class="btn btn--primary btn--lg" href="/majorstua/#booking" data-book-open data-book-mode="large" data-track="lp:{slug}:group" data-i18n="lp.groupCta">Send gruppeforespørsel</a>'
     cta_secondary = (f'<a class="btn btn--ghost btn--md" href="/meny/" data-i18n="act.seeMenu">Se menyen</a>' if p.get('cta2') == 'menu'
                      else f'<a class="btn btn--ghost btn--md" href="/takeaway/" data-order-open data-track="lp:{slug}:takeaway" data-i18n="act.order">Bestill take-away</a>')
+    # Julebord: «Se menyen» i toppen går til selskapsmenyene på /packages/ (Henrik 01.12.2026).
     # Julebord: to knapper til samme bookingvindu, begge med julebord fylt ut. 8 eller flere sender gruppeforespørsel,
     # opptil 7 booker bord online. Take-away hører ikke hjemme her (Henrik 01.12.2026).
     if slug == 'julebord':
@@ -198,7 +199,7 @@ def page(p):
       <p class="hero-sub">{e(p['sub'])}</p>
       <div style="display:flex;gap:12px;margin-top:var(--space-6);flex-wrap:wrap">
         {cta_primary}
-        <a class="btn btn--paper btn--lg" href="/meny/" data-i18n="act.seeMenu">Se menyen</a>
+        <a class="btn btn--paper btn--lg" href="{'/packages/' if slug == 'julebord' else '/meny/'}"{' data-track="lp:julebord:packages"' if slug == 'julebord' else ''} data-i18n="act.seeMenu">Se menyen</a>
       </div>
     </div>
   </section>
