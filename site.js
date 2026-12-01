@@ -352,6 +352,7 @@
         if(modeSeg)Array.prototype.forEach.call(modeSeg.querySelectorAll('button'),function(b){var on=b.getAttribute('data-mode')===mode;b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',on?'true':'false');});
         if(online)online.hidden=mode!=='online';
         if(large)large.hidden=mode!=='large';
+        if(large&&mode==='large'&&!large.getAttribute('data-t0'))large.setAttribute('data-t0',String(Date.now()));
         if(sent)sent.hidden=true;
         loadFrame();
       },
@@ -378,22 +379,40 @@
         var venue=root.getAttribute('data-venue');
         if(!venue){var vs=root.querySelector('.bk-venue button');if(vs)vs.focus();return;}
         track('booking:'+venue+':'+(form===large?'group':'online'),{kv_source:src?src.value:'',kv_newsletter:nl?!!nl.checked:false});
-        if(form===large){
-          var to=root.getAttribute('data-email-'+venue)||'book.major@kverneriet.com';
-          var f=function(n){var el=form.querySelector('[name="'+n+'"]');return (el&&el.value)||'–';};
-          var body=['Gruppeforespørsel – Kverneriet '+VENUE_NAMES[venue],'','Navn: '+f('name'),'Telefon: '+f('phone'),'E-post: '+f('email'),'Dato: '+f('date'),'Tidligste start: '+f('earliest'),'Seneste start: '+f('latest'),'Antall gjester: '+f('guests'),'Matpakke: '+f('package'),'Barnemenyer: '+f('kids'),'Anledning: '+f('occasion'),'Andre ønsker: '+f('request'),'Hørte om oss via: '+f('source'),'Nyhetsbrev: '+(nl&&nl.checked?'ja':'nei'),'','(Sendt fra kverneriet.no)'].join('\r\n');
-          window.location.href='mailto:'+to+'?subject='+encodeURIComponent('Gruppeforespørsel '+f('date')+' – '+f('guests')+' gjester')+'&body='+encodeURIComponent(body);
+        var skjema=form===large&&root.getAttribute('data-skjema');
+        if(skjema){
+          // Gruppeforespørselen sendes rett fra siden (Viktor 01.12.2026). Feiler det, åpnes e-postprogrammet som før.
+          var v=function(n){var el=form.querySelector('[name="'+n+'"]');return el?(el.type==='checkbox'?el.checked:el.value):'';};
+          var t0=+(form.getAttribute('data-t0')||0);
+          var data={venue:venue,page:location.pathname,ms:t0?Date.now()-t0:null};
+          ['name','phone','email','date','earliest','latest','guests','package','kids','occasion','request','source','consent','newsletter','nettside'].forEach(function(n){data[n]=v(n);});
+          fetch(skjema,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+            .then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok||!j.ok)throw new Error(j.feil||r.status);});})
+            .then(function(){vis(true);})
+            .catch(function(){track('booking:'+venue+':group-fallback');sendMail();vis(false);});
+          return;
         }
-        window.setTimeout(function(){
+        if(form===large)sendMail();
+        window.setTimeout(function(){vis(false);},600);
+        function vis(direkte){
           if(btn){btn.disabled=false;btn.textContent=btn.getAttribute('data-label')||btn.textContent;}
           if(online)online.hidden=true;
           if(large)large.hidden=true;
           if(sent){
             sent.hidden=false;
             var badge=sent.querySelector('.badge');
-            if(badge){var base=t('book.sentBadge')||'Forespørsel sendt';badge.textContent=base+' – Kverneriet '+VENUE_NAMES[venue];}
+            if(badge){var base=t(direkte?'book.sentBadgeDirekte':'book.sentBadge')||'Forespørsel sendt';badge.textContent=base+' – Kverneriet '+VENUE_NAMES[venue];}
+            var tekst=sent.querySelector('[data-i18n="book.sentBody"],[data-i18n="book.sentBodyDirekte"]');
+            if(tekst){var k=direkte?'book.sentBodyDirekte':'book.sentBody';tekst.setAttribute('data-i18n',k);var tt=t(k);if(tt)tekst.textContent=tt;}
+            if(direkte){form.reset();form.removeAttribute('data-t0');}
           }
-        },600);
+        }
+        function sendMail(){
+          var to=root.getAttribute('data-email-'+venue)||'book.major@kverneriet.com';
+          var f=function(n){var el=form.querySelector('[name="'+n+'"]');return (el&&el.value)||'–';};
+          var body=['Gruppeforespørsel – Kverneriet '+VENUE_NAMES[venue],'','Navn: '+f('name'),'Telefon: '+f('phone'),'E-post: '+f('email'),'Dato: '+f('date'),'Tidligste start: '+f('earliest'),'Seneste start: '+f('latest'),'Antall gjester: '+f('guests'),'Matpakke: '+f('package'),'Barnemenyer: '+f('kids'),'Anledning: '+f('occasion'),'Andre ønsker: '+f('request'),'Hørte om oss via: '+f('source'),'Nyhetsbrev: '+(nl&&nl.checked?'ja':'nei'),'','(Sendt fra kverneriet.no)'].join('\r\n');
+          window.location.href='mailto:'+to+'?subject='+encodeURIComponent('Gruppeforespørsel '+f('date')+' – '+f('guests')+' gjester')+'&body='+encodeURIComponent(body);
+        }
       });
     }
     wire(large);

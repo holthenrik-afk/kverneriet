@@ -562,6 +562,7 @@ html{scroll-behavior:smooth}
 /* Lenken til /packages/ under menyvalget i skjemaet for større grupper (Viktor 27.11.2026) */
 .field__lenke{display:block;margin-top:2px;color:var(--text-muted);text-decoration:underline;text-underline-offset:2px}
 .field__lenke:hover{color:var(--text-strong)}
+.bk-hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 .bk-online__notat{font-size:var(--type-caption);color:var(--text-body);background:var(--paper-100,#f3efe7);border-left:3px solid var(--red-500,#c8463f);padding:8px 12px;border-radius:4px}
 /* Obligatoriske felt: * i merkefargen, uten understreking (abbr får den fra nettleseren). */
 .req{text-decoration:none;border:0;color:var(--text-accent);font-weight:700;cursor:help}

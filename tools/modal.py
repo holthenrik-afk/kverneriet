@@ -35,6 +35,9 @@ G.add('f.src.press', 'Avis eller anmeldelse', 'Newspaper or review')
 G.add('f.src.other', 'Annet', 'Other')
 G.add('f.submit', 'Send forespørsel', 'Send request')
 G.add('book.sentBadge', 'Forespørsel klar', 'Request ready')
+G.add('book.sentBadgeDirekte', 'Forespørsel sendt', 'Request sent')
+G.add('book.sentBodyDirekte', 'Takk! Forespørselen er sendt til restauranten. Vi svarer på e-post, og bordet er bekreftet når du har fått svar fra oss.',
+      'Thank you! Your request has been sent to the restaurant. We reply by e-mail, and the table is confirmed once you have our answer.')
 G.add('book.sentBody', 'E-postprogrammet ditt åpner med forespørselen ferdig utfylt – trykk send. Vi svarer på e-post, og bordet er bekreftet når du har fått svar fra oss.', 'Your e-mail app opens with the request filled in – just press send. We reply by e-mail, and the table is confirmed once you have our answer.')
 G.add('book.again', 'Send en ny forespørsel', 'Send another request')
 G.add('foot.hours', 'Åpningstider', 'Opening hours')
@@ -87,6 +90,10 @@ def booking_form(prefix, with_venue_picker, venue=None):
     zc = ' '.join(f'data-zenchef-{v["slug"]}="{ZENCHEF.format(rid=v["zenchef"])}"' for v in V['venues'])
     thr = ' '.join(f'data-threshold-{v["slug"]}="{v["groupThreshold"]}"' for v in V['venues'])
     mail = ' '.join(f'data-email-{v["slug"]}="{v["email"]}"' for v in V['venues'])
+    # Gruppeforespørselen sendes rett fra siden når funksjonen i AWS er satt opp (tools/aws/gruppeforesporsel).
+    # Uten content/skjema.json åpner skjemaet e-postprogrammet som før.
+    url = (kv.load_json('skjema.json', {}) or {}).get('gruppeforesporsel')
+    mail += f' data-skjema="{kv.esc(url)}"' if url else ''
     return f'''<div class="bk{'' if venue else ' bk--novenue'}" data-venue="{venue or ''}" {zc} {thr} {mail}>
         {picker}
         <div class="seg seg--block bk-mode" role="group" aria-label="Bookingtype">
@@ -121,6 +128,7 @@ def booking_form(prefix, with_venue_picker, venue=None):
             <div class="field">{req(prefix, 'kids', 'f.kids', 'Barnemenyer')}<div class="select-wrap"><select id="{prefix}-lb-kids" name="kids" required><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div></div>
             <div class="field">{req(prefix, 'occasion', 'f.occasion', 'Hva er anledningen?')}<input id="{prefix}-lb-occasion" name="occasion" type="text" required></div>
           </div>
+          <div class="bk-hp" aria-hidden="true"><label>Nettside <input name="nettside" type="text" tabindex="-1" autocomplete="off"></label></div>
           <div class="field"><label class="field__label" for="{prefix}-lb-request" data-i18n="f.request">Andre ønsker?</label><textarea id="{prefix}-lb-request" name="request" rows="3"></textarea></div>
           <div class="field"><label class="field__label" for="{prefix}-lb-source" data-i18n="f.source">Hvor hørte du om oss?</label><div class="select-wrap"><select id="{prefix}-lb-source" name="source">
             <option value="google" data-i18n="f.src.google">Google</option><option value="social" data-i18n="f.src.social">Instagram eller Facebook</option><option value="tiktok" data-i18n="f.src.tiktok">TikTok</option><option value="friends" data-i18n="f.src.friends">Anbefalt av venner</option><option value="walk" data-i18n="f.src.walk">Gikk forbi</option><option value="press" data-i18n="f.src.press">Avis eller anmeldelse</option><option value="other" data-i18n="f.src.other">Annet</option>

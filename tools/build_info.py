@@ -286,7 +286,14 @@ def build_personvern():
             ('p', 'p4',
              f'{bk} behandler opplysningene på vegne av restauranten og har egne retningslinjer for informasjonskapsler i bookingvinduet.',
              f'{bk} processes the information on behalf of the restaurant and has its own cookie policy for the booking window.'),
-        ]),
+        ] + ([
+            # Kommer med når gruppeforespørselen sendes rett fra siden (content/skjema.json, tools/aws/gruppeforesporsel)
+            ('p', 'p5',
+             'Sender du en forespørsel for større grupper, går den som e-post til restauranten gjennom Amazon Web Services (Amazon SES) i Stockholm, '
+             'som behandler opplysningene på vegne av Kverneriet. Nettsiden lagrer ikke forespørselen, og e-posten ligger hos restauranten til den ikke trengs lenger.',
+             'If you send a request for a larger group, it is sent as an e-mail to the restaurant through Amazon Web Services (Amazon SES) in Stockholm, '
+             'which processes the information on behalf of Kverneriet. The website does not store the request, and the e-mail stays with the restaurant until it is no longer needed.'),
+        ] if (kv.load_json('skjema.json', {}) or {}).get('gruppeforesporsel') else [])),
         ('nyhetsbrev', 'Nyhetsbrevet', 'The newsletter', [
             ('p', 'p1',
              'Melder du deg på nyhetsbrevet, lagrer vi e-postadressen din i Mailchimp, og navnet ditt hvis du oppgir det. Mailchimp registrerer om du åpner brevet og hva du klikker på, så vi ser hva gjestene er interessert i. '
