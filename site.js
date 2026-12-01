@@ -372,6 +372,8 @@
         e.preventDefault();
         var tidl=form.querySelector('[name="earliest"]'),sen=form.querySelector('[name="latest"]');
         if(tidl&&sen){sen.setCustomValidity(tidl.value&&sen.value&&sen.value<tidl.value?(t('f.latestBeforeEarliest')||'Seneste start kan ikke være før tidligste start.'):'');}
+        var gj=form.querySelector('[name="guests"]'),u18=form.querySelector('[name="kids"]');
+        if(gj&&u18){u18.setCustomValidity(parseInt(u18.value,10)>parseInt(gj.value,10)?(t('f.under18TooMany')||'Kan ikke være flere enn totalt antall gjester.'):'');}
         if(!form.reportValidity())return;
         var btn=form.querySelector('button[type="submit"]');
         if(btn){btn.disabled=true;btn.textContent=t('f.sending')||'…';}
@@ -416,7 +418,7 @@
       });
     }
     wire(large);
-    if(large)large.addEventListener('change',function(e){if(e.target.name==='earliest'||e.target.name==='latest'){var s=large.querySelector('[name="latest"]');if(s)s.setCustomValidity('');}});
+    if(large)large.addEventListener('change',function(e){if(e.target.name==='earliest'||e.target.name==='latest'){var s=large.querySelector('[name="latest"]');if(s)s.setCustomValidity('');}if(e.target.name==='guests'||e.target.name==='kids'){var k=large.querySelector('[name="kids"]');if(k)k.setCustomValidity('');}});
     var today=new Date();var iso=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
     Array.prototype.forEach.call(root.querySelectorAll('input[type="date"]'),function(i){i.setAttribute('min',iso);if(!i.value)i.value=iso;});
     var again=root.querySelector('.bk-again');

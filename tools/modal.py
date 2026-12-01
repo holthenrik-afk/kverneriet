@@ -21,6 +21,7 @@ G.add('ta.eyebrow', 'Ta Kverneriet med hjem', 'Take Kverneriet home')
 G.add('book.largeIntro', 'Grupper over 8 (7 i Tønsberg) sender en forespørsel og velger én matpakke for hele bordet. Vi svarer på e-post.', 'Groups larger than 8 (7 in Tønsberg) send a request and choose one food package for the whole table. We reply by e-mail.')
 G.add('f.package', 'Matpakke', 'Food package')
 G.add('f.pickTime', 'Velg tid', 'Choose a time')
+G.add('f.under18TooMany', 'Kan ikke være flere enn totalt antall gjester.', 'Cannot be more than the total number of guests.')
 G.add('f.latestBeforeEarliest', 'Seneste start kan ikke være før tidligste start.', 'The latest start cannot be before the earliest start.')
 # Lenken til selskapsmenyene under menyvalget, med Viktors egne ord (27.11.2026). Den åpner i ny fane,
 # så det gjesten har fylt ut i skjemaet, blir stående.
@@ -127,7 +128,7 @@ def booking_form(prefix, with_venue_picker, venue=None):
             <div class="field"><label class="field__label" for="{prefix}-lb-package" data-i18n="f.package">Matpakke</label><div class="select-wrap"><select id="{prefix}-lb-package" name="package"><option value="" data-i18n="f.packagePick">Velg matpakke</option>{''.join(f'<option>{p["name"]} ({p["price"]} kr)</option>' for p in ORG['packages']['items'])}</select></div><span class="field__hint" data-i18n="f.packageHint">Bordet velger én meny. Barnemeny fra {ORG['packages']['kids']} kr for gjester under 12.</span><a class="field__hint field__lenke" href="/packages/" target="_blank" rel="noopener" data-track="booking:skjema:packages" data-i18n="book.packagesLink">Mer info om våre ulike selskapsmenyer</a></div>
           </div>
           <div class="form-grid-2">
-            <div class="field">{req(prefix, 'kids', 'f.kids', 'Gjester under 18 år')}<div class="select-wrap"><select id="{prefix}-lb-kids" name="kids" required><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div></div>
+            <div class="field">{req(prefix, 'kids', 'f.kids', 'Gjester under 18 år')}<div class="select-wrap"><select id="{prefix}-lb-kids" name="kids" required>{''.join(f'<option>{n}</option>' for n in [*range(11), 12, 15, '20+'])}</select></div></div>
             <div class="field">{req(prefix, 'occasion', 'f.occasion', 'Hva er anledningen?')}<input id="{prefix}-lb-occasion" name="occasion" type="text" required></div>
           </div>
           <div class="bk-hp" aria-hidden="true"><label>Nettside <input name="nettside" type="text" tabindex="-1" autocomplete="off"></label></div>
