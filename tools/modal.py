@@ -121,11 +121,11 @@ def booking_form(prefix, with_venue_picker, venue=None):
             <div class="field">{req(prefix, 'latest', 'f.latest', 'Seneste start')}{_tidsvalg(prefix, 'latest')}</div>
           </div>
           <div class="form-grid-2">
-            <div class="field">{req(prefix, 'guests', 'f.guests', 'Gjester')}<div class="select-wrap"><select id="{prefix}-lb-guests" name="guests" required><option>8</option><option>9</option><option>10</option><option>12</option><option>15</option><option>20+</option></select></div></div>
+            <div class="field">{req(prefix, 'guests', 'f.guests', 'Totalt antall gjester')}<div class="select-wrap"><select id="{prefix}-lb-guests" name="guests" required><option>8</option><option>9</option><option>10</option><option>12</option><option>15</option><option>20+</option></select></div></div>
             <div class="field"><label class="field__label" for="{prefix}-lb-package" data-i18n="f.package">Matpakke</label><div class="select-wrap"><select id="{prefix}-lb-package" name="package"><option value="" data-i18n="f.packagePick">Velg matpakke</option>{''.join(f'<option>{p["name"]} ({p["price"]} kr)</option>' for p in ORG['packages']['items'])}</select></div><span class="field__hint" data-i18n="f.packageHint">Bordet velger én meny. Barnemeny fra {ORG['packages']['kids']} kr for gjester under 12.</span><a class="field__hint field__lenke" href="/packages/" target="_blank" rel="noopener" data-track="booking:skjema:packages" data-i18n="book.packagesLink">Mer info om våre ulike selskapsmenyer</a></div>
           </div>
           <div class="form-grid-2">
-            <div class="field">{req(prefix, 'kids', 'f.kids', 'Barnemenyer')}<div class="select-wrap"><select id="{prefix}-lb-kids" name="kids" required><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div></div>
+            <div class="field">{req(prefix, 'kids', 'f.kids', 'Gjester under 18 år')}<div class="select-wrap"><select id="{prefix}-lb-kids" name="kids" required><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div></div>
             <div class="field">{req(prefix, 'occasion', 'f.occasion', 'Hva er anledningen?')}<input id="{prefix}-lb-occasion" name="occasion" type="text" required></div>
           </div>
           <div class="bk-hp" aria-hidden="true"><label>Nettside <input name="nettside" type="text" tabindex="-1" autocomplete="off"></label></div>

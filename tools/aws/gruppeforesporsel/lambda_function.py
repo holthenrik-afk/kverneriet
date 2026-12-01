@@ -27,7 +27,7 @@ STEDER = {'majorstua': 'Majorstua', 'solli': 'Solli', 'tonsberg': 'Tønsberg'}
 FELT = [
     ('name', 'Navn', True, 120), ('phone', 'Telefon', True, 40), ('email', 'E-post', True, 200),
     ('date', 'Dato', True, 10), ('earliest', 'Tidligste start', True, 5), ('latest', 'Seneste start', True, 5),
-    ('guests', 'Antall gjester', True, 10), ('package', 'Matpakke', False, 120), ('kids', 'Barnemenyer', True, 5),
+    ('guests', 'Totalt antall gjester', True, 10), ('package', 'Selskapsmeny', False, 120), ('kids', 'Gjester under 18 år', True, 5),
     ('occasion', 'Anledning', True, 200), ('request', 'Andre ønsker', False, 2000), ('source', 'Hørte om oss', False, 60),
 ]
 EPOST = re.compile(r'^[^@\s<>"]+@[^@\s<>"]+\.[^@\s<>"]{2,}$')

@@ -127,6 +127,35 @@
  ],
  "storyCards": [
   {
+   "key": "julebord",
+   "image": "https://cdn.sanity.io/images/u0hod2sg/production/f889dd40294fe1ff0c5ab686d0aaa9963f819e85-3834x5112.jpg",
+   "alt": {
+    "no": "Julebord",
+    "en": "Julebord"
+   },
+   "title": {
+    "_type": "localizedString",
+    "en": "Christmas parties at Kverneriet",
+    "no": "Julebord hos Kverneriet"
+   },
+   "href": "julebord",
+   "sub": {
+    "_type": "localizedText",
+    "en": "Bring your colleagues or friends together for a Christmas party. Juicy burgers, great cocktails and good times - the kind that soon becomes a new tradition.",
+    "no": "Samle kollegaene eller vennegjengen til julebord. Saftige burgere, gode cocktails og god stemning rundt bordet - som fort blir en ny tradisjon!"
+   },
+   "stikkord": {
+    "_type": "localizedString",
+    "en": "Christmas Party",
+    "no": "Julebord"
+   },
+   "lenketekst": {
+    "_type": "localizedString",
+    "en": "Read more about Christmas parties",
+    "no": "Les mer om julebord"
+   }
+  },
+  {
    "key": "burgere",
    "image": "https://cdn.sanity.io/images/u0hod2sg/production/96a5a1dee40576c794a7a19634c2b2734b3abe1f-1400x2096.jpg",
    "alt": {
@@ -153,35 +182,6 @@
     "_type": "localizedString",
     "en": "Book a table",
     "no": "Book bord"
-   }
-  },
-  {
-   "key": "julebord",
-   "image": "https://cdn.sanity.io/images/u0hod2sg/production/f889dd40294fe1ff0c5ab686d0aaa9963f819e85-3834x5112.jpg",
-   "alt": {
-    "no": "Julebord",
-    "en": "Julebord"
-   },
-   "title": {
-    "_type": "localizedString",
-    "en": "SAME PROCEDURE AS EVERY YEAR? NOT QUITE.",
-    "no": "SAME PROCEDURE AS EVERY YEAR? IKKE HELT."
-   },
-   "href": "julebord",
-   "sub": {
-    "_type": "localizedText",
-    "en": "Bring your colleagues or friends together for a Christmas party. Juicy burgers, great cocktails and good times - the kind that soon becomes a new tradition.",
-    "no": "Samle kollegaene eller vennegjengen til julebord. Saftige burgere, gode cocktails og god stemning rundt bordet - som fort blir en ny tradisjon!"
-   },
-   "stikkord": {
-    "_type": "localizedString",
-    "en": "Christmas Party",
-    "no": "Julebord"
-   },
-   "lenketekst": {
-    "_type": "localizedString",
-    "en": "Read more about Christmas parties",
-    "no": "Les mer om julebord"
    }
   },
   {
