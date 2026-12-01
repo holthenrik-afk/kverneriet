@@ -500,6 +500,7 @@ def build_packages():
     G.add('pk.prices', 'Vi tar forbehold om endringer i prisene.', 'We reserve the right to change prices.')
     G.add('pk.cta', 'Send gruppeforespørsel', 'Send a group request')
     G.add('pk.more', 'Les om selskap og grupper', 'About parties and groups')
+    G.add('pk.alacarte', 'Se à la carte-menyen', 'See the à la carte menu')  # Henrik 01.12.2026
 
     def liste(i, navn, no, en):
         en = en if len(en) == len(no) else no
@@ -548,6 +549,7 @@ def build_packages():
       </div>
       <div style="margin-top:var(--space-6);display:flex;gap:12px;flex-wrap:wrap">
         <a class="btn btn--primary btn--lg" href="/majorstua/#booking" data-book-open data-book-mode="large" data-track="lp:packages:group" data-i18n="pk.cta">Send gruppeforespørsel</a>
+        <a class="btn btn--outline btn--lg" href="{kv.url('meny')}" data-track="lp:packages:meny" data-i18n="pk.alacarte">Se à la carte-menyen</a>
         <a class="btn btn--outline btn--lg" href="{kv.url('selskap')}" data-i18n="pk.more">Les om selskap og grupper</a>
       </div>
     </div>
