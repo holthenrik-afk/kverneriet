@@ -7,8 +7,7 @@
 # Gjør dette i Kverneriets AWS-konto, region eu-north-1 (Stockholm):
 #   1. Verifiserer kverneriet.com i Amazon SES med DKIM og legger de tre DKIM-postene (CNAME) i Route 53.
 #      DMARC for kverneriet.com er streng (p=quarantine, adkim=s), så DKIM må signere for selve kverneriet.com.
-#   2. Er SES-kontoen i sandkassen, verifiseres de tre book.*-adressene. Restaurantene får da en e-post fra AWS
-#      med en lenke de må klikke på én gang. Ute av sandkassen trengs ikke det.
+#   2. Viser om SES-kontoen er i sandkassen. Mottakerne er på kverneriet.com, som er verifisert i steg 1, så det går uansett.
 #   3. Lager en IAM-rolle som bare kan sende e-post fra kverneriet.com, og Lambda-funksjonen med en offentlig
 #      Function URL som bare godtar kall fra kverneriet.no. Maks 5 samtidige kall, så den ikke kan koste noe å misbruke.
 #   4. Skriver adressen til content/skjema.json, som bygget legger på skjemaet (tools/modal.py).
@@ -50,18 +49,10 @@ fi
 echo "  DKIM-status: $(a sesv2 get-email-identity --email-identity "$DOMENE" --query 'DkimAttributes.Status' --output text 2>/dev/null || echo ukjent) (blir SUCCESS når DNS er oppdatert, ofte innen en time)"
 
 echo "== 2. SES-sandkassen"
-PROD=$(a sesv2 get-account --query ProductionAccessEnabled --output text)
-echo "  Ute av sandkassen: $PROD"
-if [ "$PROD" != "True" ]; then
-  for E in book.major@kverneriet.com book.solli@kverneriet.com book.tbg@kverneriet.com; do
-    if ! a sesv2 get-email-identity --email-identity "$E" >/dev/null 2>&1; then
-      gjor a sesv2 create-email-identity --email-identity "$E" >/dev/null
-      echo "  $E: verifiseringslenke sendt (restauranten må klikke på den)"
-    else
-      echo "  $E: $(a sesv2 get-email-identity --email-identity "$E" --query 'VerifiedForSendingStatus' --output text)"
-    fi
-  done
-fi
+# I sandkassen kan SES bare sende til verifiserte identiteter. Domenet kverneriet.com er verifisert i steg 1, og det
+# gjelder alle adresser på domenet, så book.*@kverneriet.com trenger ikke klikke på noen lenke. Bare kvitteringen
+# til gjesten (KVITTERING=1) krever at kontoen er ute av sandkassen.
+echo "  Ute av sandkassen: $(a sesv2 get-account --query ProductionAccessEnabled --output text) (trengs bare for kvittering til gjesten)"
 
 echo "== 3. IAM-rolle og Lambda"
 ROLLE="$NAVN-rolle"
@@ -96,7 +87,8 @@ else
     --description "Gruppeforespørsler fra kverneriet.no til restaurantene (Holt Media)" --environment "$MILJO" >/dev/null
   [ -z "${TORR:-}" ] && a lambda wait function-active --function-name "$NAVN"
 fi
-gjor a lambda put-function-concurrency --function-name "$NAVN" --reserved-concurrent-executions 5 >/dev/null
+gjor a lambda put-function-concurrency --function-name "$NAVN" --reserved-concurrent-executions 5 >/dev/null 2>/dev/null \
+  || echo "  (kontoen har bare 10 samtidige kjøringer totalt og kan ikke reservere 5. Det begrenser funksjonen uansett.)"
 
 CORS="{\"AllowOrigins\":[\"https://kverneriet.no\",\"https://www.kverneriet.no\"],\"AllowMethods\":[\"POST\"],\"AllowHeaders\":[\"content-type\"],\"MaxAge\":86400}"
 if a lambda get-function-url-config --function-name "$NAVN" >/dev/null 2>&1; then
