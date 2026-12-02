@@ -346,95 +346,51 @@
  {
   "slug": "selskap",
   "crumb": "Selskap og grupper",
-  "imgAlt": "Uteserveringen til Kverneriet Tønsberg på Kaldnes brygge i kveldslys",
+  "imgAlt": "Staff at Majorstuen from 2016",
   "eyebrow": "Bursdag · Vennegjeng · Firma",
-  "h1": "Selskap i Oslo og Tønsberg",
-  "sub": "Gruppebooking for bursdag, firmafest og vennegjeng på Majorstua, Solli eller i Tønsberg. Grupper over 8 (7 i Tønsberg) velger matpakke fra 429 kr per person.",
+  "h1": "WE'RE GONNA NEED A BIGGER TABLE.",
+  "sub": "Bursdag, firmafest eller bare en god unnskyldning for å samle hele gjengen? Hos oss er det plass til både store planer og enda større appetitt. Vi sørger for burgere, cocktails og god stemning. Hvem som skal holde tale, får dere krangle om selv.",
   "cta": "group",
   "sec_eyebrow": "Grupper over 8 personer (7 i Tønsberg)",
   "h2": "Samle gjengen rundt et langbord",
   "body": [
    {
-    "_key": "b34",
+    "_key": "ed797806f588",
     "_type": "block",
     "children": [
      {
-      "_key": "s24",
+      "_key": "efd276d925bb",
       "_type": "span",
       "marks": [],
-      "text": "Vi tar imot selskap på alle tre restaurantene: "
-     },
-     {
-      "_key": "s26",
-      "_type": "span",
-      "marks": [
-       "l25"
-      ],
-      "text": "Kverneriet Majorstua"
-     },
-     {
-      "_key": "s27",
-      "_type": "span",
-      "marks": [],
-      "text": " og "
-     },
-     {
-      "_key": "s29",
-      "_type": "span",
-      "marks": [
-       "l28"
-      ],
-      "text": "Kverneriet Solli"
-     },
-     {
-      "_key": "s30",
-      "_type": "span",
-      "marks": [],
-      "text": " i Oslo, og "
-     },
-     {
-      "_key": "s32",
-      "_type": "span",
-      "marks": [
-       "l31"
-      ],
-      "text": "Kverneriet Tønsberg"
-     },
-     {
-      "_key": "s33",
-      "_type": "span",
-      "marks": [],
-      "text": ". Bursdag, avslutning, vennegjeng som ikke har sett hverandre på lenge, eller et team som fortjener noe bedre enn kantina – burgere av kjøtt vi kverner selv passer alle."
+      "text": "Noen anledninger fortjener et litt større bord. Enten det er bursdag, firmafest eller bare en god unnskyldning for å samle hele gjengen, er det få ting som slår god mat og godt selskap."
      }
     ],
-    "markDefs": [
-     {
-      "_key": "l25",
-      "_type": "link",
-      "href": "/majorstua/"
-     },
-     {
-      "_key": "l28",
-      "_type": "link",
-      "href": "/solli/"
-     },
-     {
-      "_key": "l31",
-      "_type": "link",
-      "href": "/tonsberg/"
-     }
-    ],
+    "markDefs": [],
     "style": "normal"
    },
    {
-    "_key": "b36",
+    "_key": "6ee8e2e0230f",
     "_type": "block",
     "children": [
      {
-      "_key": "s35",
+      "_key": "338abf4ba487",
       "_type": "span",
       "marks": [],
-      "text": "Grupper over 8 (7 i Tønsberg) velger én matpakke for hele bordet, så maten kommer samlet og raskt. Fyll ut forespørselen med antall, dato og tidsrom, så finner vi plass. Skal dere ha barn med, har vi egen barnemeny fra 99 kr for gjester under 12."
+      "text": "På Majorstua, Solli og i Tønsberg har vi egne gruppemenyer med burgere, fries og noe godt i glasset. Alle velger sin egen burger, mens resten av maten deles rundt bordet. Akkurat slik en god kveld bør være."
+     }
+    ],
+    "markDefs": [],
+    "style": "normal"
+   },
+   {
+    "_key": "91b18a96e85f",
+    "_type": "block",
+    "children": [
+     {
+      "_key": "2fb39b821c30",
+      "_type": "span",
+      "marks": [],
+      "text": "Vil dere heller samle gjengen hjemme? Ta Kverneriet med dere! Bestill takeaway for henting i restauranten eller levering. Vi tilbyr også catering til større anledninger. Ta kontakt med restauranten dere ønsker å bestille fra, så hjelper vi dere videre. Kontaktinformasjonen finner dere her på siden."
      }
     ],
     "markDefs": [],
@@ -448,28 +404,16 @@
     "Grupper over 8 (7 i Tønsberg) booker som selskap – vi finner plass til større selskap også"
    ],
    [
-    "Burger Package",
-    "429 kr per person"
+    "Drop-in",
+    "Er dere en mindre gruppe? Book bord på nett, eller kom gjerne innom."
    ],
    [
-    "Dinner Package",
-    "579 kr per person"
-   ],
-   [
-    "Full Package",
-    "779 kr per person"
-   ],
-   [
-    "Barn",
-    "Barnemeny fra 99 kr for gjester under 12"
+    "Selskapsmenyer",
+    "For større grupper tilbyr vi tre ulike selskapsmenyer. Klikk på «Se selskapsmenyer» for å finne den som passer best for dere."
    ],
    [
     "Allergier",
-    "Alle retter er merket med allergener i menyen"
-   ],
-   [
-    "Drop-in",
-    "Mindre grupper booker online eller kommer innom"
+    "Alle retter er merket med allergener i menyen. Har noen i selskapet allergier eller spesielle behov, hjelper vi gjerne med å finne gode alternativer."
    ]
   ],
   "facts_note": "Forespørselen går til restauranten, og bordet er bekreftet når du har fått e-post fra oss.",
@@ -497,7 +441,7 @@
   ],
   "seoTitle": "Selskap og gruppebooking – burger i Oslo og Tønsberg",
   "seoDescription": "Bursdag, firmafest eller vennegjeng? Grupper over 8 (7 i Tønsberg) velger matpakke fra 429 kr på Majorstua, Solli eller i Tønsberg. Send forespørsel.",
-  "img": "https://cdn.sanity.io/images/u0hod2sg/production/f0a99c94d4b98962eeb2bdbc78ac1e248027a31e-2000x2994.jpg"
+  "img": "https://cdn.sanity.io/images/u0hod2sg/production/d5303d8c169da9c3a01882caaaebadaaba81a451-1400x935.jpg"
  },
  {
   "slug": "cocktails",

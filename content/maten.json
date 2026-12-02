@@ -1,0 +1,193 @@
+{
+ "cards": [
+  {
+   "_key": "kjottet",
+   "hotspot": null,
+   "lenke": null,
+   "lenketekst": null,
+   "photo": {
+    "alt": "Grillede patties med smeltet blåmuggost på Kverneriet",
+    "h": 935,
+    "url": "https://cdn.sanity.io/images/u0hod2sg/production/5c6c574127528aeb0e4e2ff95d879b4c2a019693-1400x935.jpg",
+    "w": 1400
+   },
+   "stikkord": {
+    "_type": "localizedString",
+    "en": "Burger",
+    "no": "Burger"
+   },
+   "text": {
+    "_type": "localizedText",
+    "en": "We grind all the beef ourselves from top-grade cattle and cook the burgers medium plus. The buns are baked fresh.",
+    "no": "Vi kverner alt kjøttet selv av storfe i toppklasse og steker burgerne medium pluss. Burgerbrødene bakes ferske."
+   },
+   "title": {
+    "_type": "localizedString",
+    "en": "Ground in-house using 100% beef from Norwegian farms.",
+    "no": "Kvernes her av 100% storfe fra norske gårder"
+   }
+  },
+  {
+   "_key": "fries",
+   "hotspot": null,
+   "lenke": "fries",
+   "lenketekst": {
+    "_type": "localizedString",
+    "en": "About the fries",
+    "no": "Les om friesene"
+   },
+   "photo": {
+    "alt": "Trippelkokte fries med trøffel og parmesan",
+    "h": 935,
+    "url": "https://cdn.sanity.io/images/u0hod2sg/production/ff3d7812d55fade2ccb147a5ce63cbc23c8bc745-1400x935.jpg",
+    "w": 1400
+   },
+   "stikkord": {
+    "_type": "localizedString",
+    "en": "Fries",
+    "no": "Fries"
+   },
+   "text": {
+    "_type": "localizedText",
+    "en": "Our handmade, triple-cooked fries take three days. We think you can taste the work, and they are naturally gluten-free.",
+    "no": "De håndlagde, trippelkokte friesene våre tar tre dager å lage. Vi mener du kan smake alt arbeidet, og de er naturlig glutenfrie."
+   },
+   "title": {
+    "_type": "localizedString",
+    "en": "Three-day fries",
+    "no": "Tre dagers håndkuttede fries"
+   }
+  },
+  {
+   "_key": "softis",
+   "hotspot": null,
+   "lenke": "soft-serve",
+   "lenketekst": {
+    "_type": "localizedString",
+    "en": "About the soft serve",
+    "no": "Les om softisen"
+   },
+   "photo": {
+    "alt": "Soft Serve Deluxe med karamell på Kverneriet",
+    "h": 801,
+    "url": "https://cdn.sanity.io/images/u0hod2sg/production/df4f11f77c9540a96c56f76619269c5ab590b824-1200x801.jpg",
+    "w": 1200
+   },
+   "stikkord": {
+    "_type": "localizedString",
+    "en": "Soft serve",
+    "no": "Softis"
+   },
+   "text": {
+    "_type": "localizedText",
+    "en": "Our soft serve is made with 100 % Jersey milk from Jerseymeieriet. Naturally rich, extra creamy and something else entirely.",
+    "no": "Softisen vår lages med 100 % Jersey-melk fra Jerseymeieriet. Naturlig rik, ekstra kremet og noe helt annet enn vanlig softis."
+   },
+   "title": {
+    "_type": "localizedString",
+    "en": "Made in-house with 100% Jersey milk",
+    "no": "Laget på huset av 100% Jersey Melk"
+   }
+  },
+  {
+   "_key": "baren",
+   "hotspot": null,
+   "lenke": "cocktails",
+   "lenketekst": {
+    "_type": "localizedString",
+    "en": "See the bar",
+    "no": "Se baren"
+   },
+   "photo": {
+    "alt": "Rød cocktail på marmorbaren",
+    "h": 1796,
+    "url": "https://cdn.sanity.io/images/u0hod2sg/production/97a3081f8af531f81919d8b0fdfe5d2e436a8cc9-1200x1796.jpg",
+    "w": 1200
+   },
+   "stikkord": {
+    "_type": "localizedString",
+    "en": "Our own bar",
+    "no": "Egen bar"
+   },
+   "text": {
+    "_type": "localizedText",
+    "en": "Every restaurant has a proper bar: cocktails we are proud of, a long wine list and a wide selection of beer. We also have a separate alcohol-free menu of cocktails, beer and wine.",
+    "no": "Alle restaurantene har en ordentlig bar: cocktails vi er stolte av, et stort vinkart og et bredt utvalg øl. Vi har også en egen meny med alkoholfrie cocktails, øl og vin."
+   },
+   "title": {
+    "_type": "localizedString",
+    "en": "The bar",
+    "no": "Baren"
+   }
+  },
+  {
+   "_key": "folkene",
+   "hotspot": null,
+   "lenke": null,
+   "lenketekst": null,
+   "photo": {
+    "alt": "Gjester som skåler med cocktails og burgere på Kverneriet",
+    "h": 2994,
+    "url": "https://cdn.sanity.io/images/u0hod2sg/production/28b41d48b45671881998741503d43c235374103d-2000x2994.jpg",
+    "w": 2000
+   },
+   "stikkord": {
+    "_type": "localizedString",
+    "en": "Since 2013",
+    "no": "Siden 2013"
+   },
+   "text": {
+    "_type": "localizedText",
+    "en": "The food is half the job. The rest is people who genuinely care that you have a good time, from the moment you walk in.",
+    "no": "Maten er halve jobben. Resten er mennesker som oppriktig bryr seg om at du har det bra, fra du kommer inn til du går ut."
+   },
+   "title": {
+    "_type": "localizedString",
+    "en": "The people",
+    "no": "Folkene"
+   }
+  },
+  {
+   "_key": "emballasjen",
+   "hotspot": null,
+   "lenke": null,
+   "lenketekst": null,
+   "photo": {
+    "alt": "Kverneriets take-away-eske i naturmaterialer",
+    "h": 1000,
+    "url": "https://cdn.sanity.io/images/u0hod2sg/production/889f99b6751e8e6501d31f7b0427cd2a865a9f4e-1000x1000.jpg",
+    "w": 1000
+   },
+   "stikkord": {
+    "_type": "localizedString",
+    "en": "Natural materials",
+    "no": "Naturmaterialer"
+   },
+   "text": {
+    "_type": "localizedText",
+    "en": "Instead of generic packaging full of plastic, we designed our own from scratch, in natural materials.",
+    "no": "I stedet for standardemballasje full av plast har vi designet vår egen fra bunnen av, i naturmaterialer."
+   },
+   "title": {
+    "_type": "localizedString",
+    "en": "The packaging",
+    "no": "Emballasjen"
+   }
+  }
+ ],
+ "eyebrow": {
+  "_type": "localizedString",
+  "en": "Craft, not shortcuts",
+  "no": "Håndverk, ingen snarveier"
+ },
+ "lede": {
+  "_type": "localizedText",
+  "en": "We probably make things a little more complicated than they need to be. We grind our own beef, bake our burger buns fresh and spend three days making our fries. Could we make things easier? Absolutely. But then it wouldn't be Kverneriet.\n\nRead on to discover the craft behind our food – and what makes Kverneriet, well, Kverneriet.",
+  "no": "Vi gjør kanskje ting litt mer komplisert enn nødvendig. Vi kverner kjøttet selv, baker burgerbrødene ferske og bruker tre dager på friesene våre. Kunne vi gjort det enklere? Absolutt. Men da hadde det ikke vært Kverneriet.\n\nBli med videre og bli kjent med håndverket bak maten vår – og hva som gjør Kverneriet til Kverneriet."
+ },
+ "title": {
+  "_type": "localizedString",
+  "en": "The food at Kverneriet",
+  "no": "Maten hos Kverneriet"
+ }
+}

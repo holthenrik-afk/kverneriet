@@ -205,16 +205,12 @@ def craft_section():
           'We grind the beef ourselves, spend three days on the fries and make our soft serve from Jersey milk. It takes longer, but you can taste the difference.')
     G.add('home.craftCta', 'Les om maten', 'About the food')
     G.add('home.craftAlt', 'Kokk på Kverneriet ler på kjøkkenet', 'A Kverneriet chef laughing in the kitchen')
+    # De tre første kortene i «Maten (/maten/)», med samme stikkord og tittel som på /maten/ (02.12.2026).
     fakta = ''
-    for it in (sc.get('craftItems') or [])[:3]:
-        navn = it['title']['no'].strip().lower()
-        s = build_info.CRAFT_STIKKORD.get(navn)
-        if not s: continue
-        n = re.sub(r'[^a-zæøå]', '', navn)
-        G.add(f'home.craft.{n}', it['title']['no'], it['title'].get('en') or it['title']['no'])
-        G.add(f'home.craft.{n}.f', s[0], s[1])
-        fakta += (f'<li><span class="matbaand__tall" data-i18n="home.craft.{n}.f">{e(s[0])}</span>'
-                  f'<span data-i18n="home.craft.{n}">{e(it["title"]["no"])}</span></li>')
+    for k in build_info.matkort()[:3]:
+        n = build_info.matkort_tekster(k)
+        pille = f'<span class="matbaand__tall" data-i18n="{n}.pille">{e(k["stikkord"]["no"])}</span>' if k['stikkord'] else ''
+        fakta += f'<li>{pille}<span data-i18n="{n}.title">{e(k["title"]["no"])}</span></li>'
     # Rosa bakgrunn, så båndet skiller seg fra karusellene rundt (Henrik 08.11.2026)
     return f'''  <!-- The craft -->
   <section class="section section--tint">

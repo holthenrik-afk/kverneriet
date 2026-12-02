@@ -393,46 +393,96 @@ def build_personvern():
     print(kv.path('personvern'), 'ok')
 
 
+def _avsnitt(tekst):
+    return [a.strip() for a in re.split(r'\n\s*\n', (tekst or '').strip()) if a.strip()]
+
+
+def matkort():
+    """Kortene på /maten/ og de tre faktaene på forsiden, i samme form uansett kilde.
+
+    Fra 02.12.2026 kommer de fra dokumentet «Maten (/maten/)» (content/maten.json), der stikkord, tittel, tekst, bilde og
+    lenke står på kortet (Viktor fant ikke tekstene og bildene i Innstillinger). Uten dokumentet brukes craftItems fra
+    Innstillinger med stikkordene og lenkene i CRAFT_STIKKORD og CRAFT_LENKE, slik det var før."""
+    m = kv.load_json('maten.json', {}) or {}
+    ut = []
+    for i, k in enumerate(m.get('cards') or []):
+        t, x, f = k.get('title') or {}, k.get('text') or {}, k.get('photo') or {}
+        if not (t.get('no') and (x.get('no') or '').strip() and f.get('url')): continue
+        st, lt = k.get('stikkord') or {}, k.get('lenketekst') or {}
+        lenke = k.get('lenke') if k.get('lenke') in kv.PAGES else None
+        ut.append({'key': re.sub(r'[^a-z0-9]', '', (k.get('_key') or '').lower()) or f'k{i}', 'title': t, 'text': x,
+                   'stikkord': st if st.get('no') else None, 'image': f['url'], 'alt': f.get('alt') or '', 'hotspot': k.get('hotspot') or {},
+                   'lenke': lenke, 'lenketekst': (lt if lt.get('no') else {'no': 'Les mer', 'en': 'Read more'}) if lenke else None})
+    if ut or m.get('cards'): return ut
+    for it in kv.site_copy().get('craftItems') or []:
+        navn = it['title']['no'].strip().lower()
+        s, l = CRAFT_STIKKORD.get(navn), CRAFT_LENKE.get(navn)
+        ut.append({'key': re.sub(r'[^a-z0-9]', '', navn) or 'k', 'title': it['title'], 'text': it['body'],
+                   'stikkord': {'no': s[0], 'en': s[1]} if s else None, 'image': it['image'], 'alt': it.get('alt', ''), 'hotspot': {},
+                   'lenke': l[0] if l else None, 'lenketekst': {'no': l[1], 'en': l[2]} if l else None})
+    return ut
+
+
+def matkort_tekster(k):
+    """Legger kortets stikkord og tittel i ordboken (mat.<nøkkel>.pille og .title) og gir nøkkelen tilbake.
+    Brukes både på /maten/ og i faktaene på forsiden, så de alltid viser det samme."""
+    n = f'mat.{k["key"]}'
+    G.add(f'{n}.title', k['title']['no'], k['title'].get('en') or k['title']['no'])
+    if k['stikkord']: G.add(f'{n}.pille', k['stikkord']['no'], k['stikkord'].get('en') or k['stikkord']['no'])
+    return n
+
+
 def build_maten():
     """Historien om maten. Kortene fra «Slik jobber vi» bodde i en karusell på forsiden. Nå står de
-    her, og forsiden har ett bilde og en lenke (Viktor 05.11.2026). Tekst og bilder redigeres i Sanity."""
-    sc = kv.site_copy()
+    her, og forsiden har ett bilde og en lenke (Viktor 05.11.2026). Alt på siden redigeres i dokumentet
+    «Maten (/maten/)» i Sanity fra 02.12.2026, se matkort()."""
+    import site_images
+    m = kv.load_json('maten.json', {}) or {}
+    # Standardtekstene gjelder bare uten dokumentet. Tømmer Viktor et felt i «Maten (/maten/)», står det ingenting der.
+    lok = lambda f, no, en: (m.get(f) or {}) if m else {'no': no, 'en': en}
     G.add('nav.food', 'Maten', 'The food')
-    G.add('maten.eyebrow', 'Håndverk, ingen snarveier', 'Craft, not shortcuts')
-    G.add('maten.title', 'Maten hos Kverneriet', 'The food at Kverneriet')
-    G.add('maten.lede', 'Vi gjør kanskje ting litt mer komplisert enn nødvendig. Her er det vi ikke vil gi slipp på.',
-          'We probably make things more complicated than necessary. Here is what we refuse to give up.')
+    eb = lok('eyebrow', 'Håndverk, ingen snarveier', 'Craft, not shortcuts')
+    ti = lok('title', 'Maten hos Kverneriet', 'The food at Kverneriet')
+    le = lok('lede', 'Vi gjør kanskje ting litt mer komplisert enn nødvendig. Her er det vi ikke vil gi slipp på.',
+             'We probably make things more complicated than necessary. Here is what we refuse to give up.')
+    if not ti.get('no'): ti = {'no': 'Maten hos Kverneriet', 'en': 'The food at Kverneriet'}  # tittelen er påkrevd i Studio
+    G.add('mat.title', ti['no'], ti.get('en') or ti['no'])
+    linje = ''
+    if eb.get('no'):
+        G.add('mat.eyebrow', eb['no'], eb.get('en') or eb['no'])
+        linje = f'        <span class="kv-eyebrow" data-i18n="mat.eyebrow">{e(eb["no"])}</span>\n'
+    le_no, le_en = _avsnitt(le.get('no')), _avsnitt(le.get('en'))
+    if len(le_en) != len(le_no): le_en = ['\n\n'.join(le_en)] + [''] * (len(le_no) - 1) if le_en else le_no
+    ingress = ''
+    for i, a in enumerate(le_no):
+        G.add(f'mat.lede{i + 1}', a, le_en[i])
+        ingress += f'      <p class="lede" style="margin-top:var(--space-{5 if i == 0 else 3})" data-i18n="mat.lede{i + 1}">{e(a)}</p>\n'
     rader = ''
-    for it in sc.get('craftItems') or []:
-        t, b = it['title'], it['body']
-        navn = t['no'].strip().lower()
-        # Nøklene følger kortets navn, ikke plassen i listen, så en overstyring i «Tekster på nettsiden»
-        # blir på riktig kort om rekkefølgen endres. Tittel og fakta deler nøkkel med forsiden.
-        n = re.sub(r'[^a-zæøå]', '', navn)
-        G.add(f'home.craft.{n}', t['no'], t.get('en') or t['no'])
-        G.add(f'maten.{n}.body', b['no'], b.get('en') or b['no'])
+    for k in matkort():
+        n = matkort_tekster(k)
+        tekst = ''
+        x_no, x_en = _avsnitt(k['text']['no']), _avsnitt(k['text'].get('en'))
+        if len(x_en) != len(x_no): x_en = ['\n\n'.join(x_en)] + [''] * (len(x_no) - 1) if x_en else x_no
+        for j, a in enumerate(x_no):
+            G.add(f'{n}.p{j + 1}', a, x_en[j])
+            tekst += f'<p data-i18n="{n}.p{j + 1}">{e(a)}</p>'
         lenke = ''
-        if navn in CRAFT_LENKE:
-            side_, no, en = CRAFT_LENKE[navn]
-            G.add(f'maten.{n}.cta', no, en)
-            lenke = f'<a class="dognet__lenke" href="{kv.url(side_)}" data-i18n="maten.{n}.cta">{e(no)}</a>'
-        s = CRAFT_STIKKORD.get(navn)
-        pille = ''
-        if s:
-            G.add(f'home.craft.{n}.f', s[0], s[1])
-            pille = f'<span class="kv-eyebrow" data-i18n="home.craft.{n}.f">{e(s[0])}</span>'
+        if k['lenke']:
+            G.add(f'{n}.cta', k['lenketekst']['no'], k['lenketekst'].get('en') or k['lenketekst']['no'])
+            lenke = f'<a class="dognet__lenke" href="{kv.url(k["lenke"])}" data-i18n="{n}.cta">{e(k["lenketekst"]["no"])}</a>'
+        pille = f'<span class="kv-eyebrow" data-i18n="{n}.pille">{e(k["stikkord"]["no"])}</span>' if k['stikkord'] else ''
+        h = k['hotspot']
+        pos = f' style="object-position:{site_images.posisjon(h)}"' if isinstance(h.get('x'), (int, float)) and isinstance(h.get('y'), (int, float)) else ''
         rader += (f'      <article class="matrad">\n'
-                  f'        <figure class="matrad__bilde"><img src="{it["image"]}" alt="{e(it.get("alt", ""))}" loading="lazy" decoding="async"></figure>\n'
-                  f'        <div class="matrad__tekst">{pille}<h2 class="display-3" data-i18n="home.craft.{n}">{e(t["no"])}</h2>'
-                  f'<p data-i18n="maten.{n}.body">{e(b["no"])}</p>{lenke}</div>\n'
+                  f'        <figure class="matrad__bilde"><img src="{e(k["image"])}" alt="{e(k["alt"])}" loading="lazy" decoding="async"{pos}></figure>\n'
+                  f'        <div class="matrad__tekst">{pille}<h2 class="display-3" data-i18n="{n}.title">{e(k["title"]["no"])}</h2>'
+                  f'{tekst}{lenke}</div>\n'
                   f'      </article>\n')
     body = f'''      <header class="sec-head">
         <div class="sec-head__rule"></div>
-        <span class="kv-eyebrow" data-i18n="maten.eyebrow">Håndverk, ingen snarveier</span>
-        <h1 class="display-1" data-i18n="maten.title">Maten hos Kverneriet</h1>
+{linje}        <h1 class="display-1" data-i18n="mat.title">{e(ti['no'])}</h1>
       </header>
-      <p class="lede" style="margin-top:var(--space-5)" data-i18n="maten.lede">{e(G._D['no']['maten.lede'])}</p>
-    </div>
+{ingress}    </div>
   </section>
 
   <section class="section section--flush-top">

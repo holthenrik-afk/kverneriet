@@ -31,9 +31,10 @@ OMRADE = {
 # Tittelen på om-båndet (home.aboutTitle), de to overskriftene i «Slik jobber vi» og titlene på de tre faktaene (home.craft.<navn>) står
 # her siden 24.11.2026, fordi Viktor leter etter forsidetekstene under «Forsiden» og ikke fant dem i Innstillinger.
 # Feltene i Innstillinger er skrivebeskyttet og gir standardteksten. Kortene i karusellene (story.*, occ.*) redigeres på kortet.
-# Tittelen, ingressen og kapitlene på /om/ (om.title, om.lede, omk.*) står i dokumentet «Om oss (/om/)» fra 02.12.2026.
+# Tittelen, ingressen og kapitlene på /om/ (om.title, om.lede, omk.*) står i dokumentet «Om oss (/om/)» fra 02.12.2026,
+# og alt på /maten/ og de tre faktaene på forsiden (mat.*) i «Maten (/maten/)».
 UTELATES = re.compile(r'^(dr?\.|sh\.|maten\.[^.]+\.body$|.*\.barHours$|.*\.lunch$|.*\.since$|kontakt\.\w+\.kitchen$'
-                      r'|home\.(heroSub|lede)$|om\.p\d+$|om\.(title|lede)$|omk\.|craft\.\d+\.(title|sub)$|faq\.x\.|story\.|occ\.|pk\.\d+\.|rom\.(eyebrow|title|intro|majorstua|solli|tonsberg)\b|julrom\.|jul\.rom\.(title|intro)$'
+                      r'|home\.(heroSub|lede)$|om\.p\d+$|om\.(title|lede)$|omk\.|mat\.|craft\.\d+\.(title|sub)$|faq\.x\.|story\.|occ\.|pk\.\d+\.|rom\.(eyebrow|title|intro|majorstua|solli|tonsberg)\b|julrom\.|jul\.rom\.(title|intro)$'
                       r'|(majorstua|solli|tonsberg)\.(heroSub|slogan|about1|about2)$)')
 TIDER = re.compile(r'\d{1,2}[.:]\d{2}|\d+\s*kr\b|\bkr\s*\d+', re.I)
 SIDENAVN = {'index.html': 'Forsiden'}

@@ -106,6 +106,7 @@ def main():
     # Om oss (/om/) og selskapsmenyene (/packages/) har egne dokumenter fra 02.12.2026. Mangler de, brukes Innstillinger.
     omoss = q(f'*[_id == "aboutPage"][0] {{ title, lede, seoDescription, chapters[] {{ _key, title, text, "hotspot": photo.hotspot{{x, y, width, height}}, {img("photo")} }} }}')
     pkdok = q('*[_id == "packagesPage"][0] { packagesNote, packages, kidsPrice }') or {}
+    matside = q(f'*[_id == "matenPage"][0] {{ eyebrow, title, lede, cards[] {{ _key, stikkord, title, text, lenke, lenketekst, "hotspot": photo.hotspot{{x, y, width, height}}, {img("photo")} }} }}')
 
     # --- venues.json (samme form som før, + copy/seo)
     old = kv.venues(); oldv = {v['slug']: v for v in old['venues']}
@@ -201,6 +202,8 @@ def main():
     json.dump(rom or {}, open('content/private-rooms.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     # --- about.json: Om oss-siden, se build_about() i tools/build.py. Uten dokumentet bygges siden av aboutParagraphs.
     json.dump(omoss or {}, open('content/about.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    # --- maten.json: /maten/ og de tre faktaene på forsiden, se matkort() i tools/build_info.py. Uten dokumentet brukes craftItems.
+    json.dump(matside or {}, open('content/maten.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     # --- site-images.json: bare bildene Kverneriet har byttet under «Bilder på nettsiden», se tools/site_images.py
     json.dump(site_images.fra_sanity(bilder), open('content/site-images.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 

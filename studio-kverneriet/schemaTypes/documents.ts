@@ -54,10 +54,11 @@ export const siteSettings = defineType({
     // Brødteksten på /om/ ligger i dokumentet «Om oss (/om/)» fra 02.12.2026. Avsnittene her brukes bare hvis det dokumentet mangler.
     defineField({name: 'aboutParagraphs', title: 'Om Kverneriet – avsnitt (gammel versjon)', type: 'array', of: [{type: 'localizedText'}], group: 'story', hidden: true}),
     defineField({name: 'craftEyebrow', title: 'Liten linje over «Slik jobber vi»', type: 'localizedString', group: 'craft', readOnly: true,
-      description: 'Endres under Tekster på nettsiden → Forsiden.'}),
+      description: 'Endres under Tekster på nettsiden → Forsiden. Kortene på /maten/ og de tre faktaene på forsiden endres under «Maten (/maten/)» i menyen til venstre.'}),
     defineField({name: 'craftTitle', title: 'Tittel på seksjonen', type: 'localizedString', group: 'craft', readOnly: true,
       description: 'Endres under Tekster på nettsiden → Forsiden.'}),
-    defineField({name: 'craftItems', title: 'Kort', type: 'array', of: [{type: 'craftItem'}], group: 'craft',
+    // Kortene ligger i dokumentet «Maten (/maten/)» fra 02.12.2026. Feltet her brukes bare hvis det dokumentet mangler.
+    defineField({name: 'craftItems', title: 'Kort (gammel versjon)', type: 'array', of: [{type: 'craftItem'}], group: 'craft', hidden: true,
       description: 'Kortene på /maten/. De tre første står også på forsiden.'}),
     defineField({name: 'blogTitle', title: 'Tittel på bloggsiden', type: 'localizedString', group: 'blog'}),
     defineField({name: 'blogIntro', title: 'Innledning på bloggsiden', type: 'localizedText', group: 'blog'}),
@@ -570,4 +571,50 @@ export const packagesPage = defineType({
       description: 'F.eks. «Selskap over 8 gjester (Tønsberg: over 7) velger én matpakke for hele bordet.»'}),
   ],
   preview: {select: {p: 'packages'}, prepare: ({p}) => ({title: 'Selskapsmenyer (/packages/)', subtitle: (p || []).map((x: {name?: string}) => x.name).filter(Boolean).join(', ')})},
+})
+
+
+// Maten (/maten/): overskriften, ingressen og kortene med stikkord, tittel, tekst, bilde og lenke (Viktor 02.12.2026: fant
+// ikke tekstene og bildene). Kortene lå i Innstillinger → Slik jobber vi, og titlene og stikkordene under Tekster → Forsiden.
+// De tre første kortene står også på forsiden, med stikkordet og tittelen.
+const MAT_LENKER = [
+  {title: 'Fries (/fries/)', value: 'fries'},
+  {title: 'Soft serve (/soft-serve/)', value: 'soft-serve'},
+  {title: 'Cocktails (/cocktails/)', value: 'cocktails'},
+  {title: 'Late night (/late-night/)', value: 'late-night'},
+  {title: 'Menyen (/meny/)', value: 'meny'},
+  {title: 'Take-away (/takeaway/)', value: 'takeaway'},
+  {title: 'Om oss (/om/)', value: 'om'},
+]
+
+export const matKort = defineType({
+  name: 'matKort',
+  title: 'Kort',
+  type: 'object',
+  fields: [
+    defineField({name: 'stikkord', title: 'Stikkord', type: 'localizedString', validation: (r) => r.required(),
+      description: 'Det lille ordet over tittelen, f.eks. «Burger» eller «Fries». På forsiden står det med store bokstaver over tittelen.'}),
+    defineField({name: 'title', title: 'Tittel', type: 'localizedString', validation: (r) => r.required()}),
+    defineField({name: 'text', title: 'Tekst', type: 'localizedText', validation: (r) => r.required()}),
+    defineField({name: 'photo', title: 'Bilde', type: 'photo', validation: (r) => r.required(),
+      description: 'Klikk på bildet og velg «Edit hotspot» for å velge hva som alltid skal synes.'}),
+    defineField({name: 'lenke', title: 'Lenke under teksten (valgfritt)', type: 'string', options: {list: MAT_LENKER}}),
+    defineField({name: 'lenketekst', title: 'Lenketekst', type: 'localizedString', description: 'F.eks. «Les om friesene». Står bare når du har valgt en lenke.',
+      hidden: ({parent}) => !parent?.lenke}),
+  ],
+  preview: {select: {title: 'title.no', subtitle: 'stikkord.no', media: 'photo'}},
+})
+
+export const matenPage = defineType({
+  name: 'matenPage',
+  title: 'Maten (/maten/)',
+  type: 'document',
+  fields: [
+    defineField({name: 'eyebrow', title: 'Liten linje over tittelen', type: 'localizedString'}),
+    defineField({name: 'title', title: 'Tittel', type: 'localizedString', validation: (r) => r.required()}),
+    defineField({name: 'lede', title: 'Ingress', type: 'localizedText', description: 'Tom linje gir nytt avsnitt.'}),
+    defineField({name: 'cards', title: 'Kortene', type: 'array', of: [{type: 'matKort'}], validation: (r) => r.required().min(3),
+      description: 'Ett kort per rad, og bildet bytter side for hvert kort. Dra for å bytte rekkefølge. De tre første står også på forsiden, med stikkordet og tittelen.'}),
+  ],
+  preview: {select: {n: 'cards'}, prepare: ({n}) => ({title: 'Maten (/maten/)', subtitle: `${(n || []).length} kort`})},
 })
