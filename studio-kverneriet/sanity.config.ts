@@ -17,6 +17,31 @@ const enkelt = (S: StructureBuilder, id: string, type: string, tittel: string) =
 const pdfer = (S: StructureBuilder) => enkelt(S, 'menuPdfs', 'menuPdfs', 'Drikkemeny og barnemeny (PDF)')
 const privateRom = (S: StructureBuilder) => enkelt(S, 'privateRooms', 'privateRooms', 'Private rom (Chambre Séparée)')
 
+// Om oss og /packages/ har egne dokumenter fra 02.12.2026, fordi Viktor ikke fant dem i Innstillinger. De står på toppnivå,
+// under Landingssider og under «Tekster på nettsiden», og punktene heter det samme som sidene.
+const omOss = (S: StructureBuilder) => enkelt(S, 'aboutPage', 'aboutPage', 'Om oss (/om/)')
+const tekstliste = (S: StructureBuilder, tittel: string, filter: string) =>
+  S.documentTypeList('siteText').title(tittel).filter(filter).defaultOrdering([{field: 'rekkefolge', direction: 'asc'}]).initialValueTemplates([])
+const selskapsmenyer = (S: StructureBuilder) =>
+  S.listItem().title('Selskapsmenyer (/packages/)').id('selskapsmenyer').child(
+    S.list()
+      .title('Selskapsmenyer (/packages/)')
+      .items([
+        enkelt(S, 'packagesPage', 'packagesPage', 'Menyene, prisene og barnemenyen'),
+        S.listItem().title('Overskrifter og tekster på siden').child(tekstliste(S, 'Tekster på /packages/', '_type == "siteText" && key match "pk.*"')),
+      ]),
+  )
+const omOgKontakt = (S: StructureBuilder) =>
+  S.listItem().title('Om og kontakt').id('om-og-kontakt').child(
+    S.list()
+      .title('Om og kontakt')
+      .items([
+        omOss(S),
+        S.divider(),
+        S.listItem().title('Andre tekster på Om oss og Kontakt').child(tekstliste(S, 'Om og kontakt', '_type == "siteText" && omrade == "Om og kontakt"')),
+      ]),
+  )
+
 const menyer = (S: StructureBuilder) =>
   S.listItem().title('Menyer').id('menyer').child(
     S.list()
@@ -38,6 +63,8 @@ const landingssider = (S: StructureBuilder) =>
       .items([
         ...LANDING_PAGES.map((p) => enkelt(S, `landing-${p.value}`, 'landingPage', p.title)),
         privateRom(S),
+        selskapsmenyer(S),
+        omOss(S),
         S.divider(),
         S.listItem().title('Lenker og knapper på landingssidene og /packages/').child(
           S.documentTypeList('siteText')
@@ -76,6 +103,7 @@ const bilder = (S: StructureBuilder) =>
         ),
         S.divider(),
         karuseller(S),
+        omOss(S),
         privateRom(S),
         S.listItem().title('Restaurantene: toppbilde, om-bilde, galleri og menybilde').child(S.documentTypeList('venue').title('Restauranter')),
         S.listItem().title('Presseomtaler').child(S.documentTypeList('pressItem').title('Presseomtaler').defaultOrdering([{field: 'order', direction: 'asc'}])),
@@ -112,7 +140,7 @@ export default defineConfig({
                   ),
                   S.divider(),
                   ...SITE_TEXT_AREAS.map((omrade) =>
-                    omrade === 'Landingssider' ? landingssider(S) : S.listItem().title(omrade).child(
+                    omrade === 'Landingssider' ? landingssider(S) : omrade === 'Om og kontakt' ? omOgKontakt(S) : S.listItem().title(omrade).child(
                       S.documentTypeList('siteText')
                         .title(omrade)
                         .filter('_type == "siteText" && omrade == $omrade')
@@ -125,6 +153,8 @@ export default defineConfig({
             ),
             bilder(S),
             karuseller(S),
+            omOss(S),
+            selskapsmenyer(S),
             privateRom(S),
             S.divider(),
             S.listItem().title('Restauranter').child(S.documentTypeList('venue').title('Restauranter')),
@@ -143,9 +173,9 @@ export default defineConfig({
   ],
   schema: {
     types: schemaTypes,
-    templates: (prev) => prev.filter((t) => !['siteSettings', 'siteText', 'siteImage', 'frontCarousels', 'menuPdfs', 'privateRooms', 'landingPage'].includes(t.schemaType)),
+    templates: (prev) => prev.filter((t) => !['siteSettings', 'siteText', 'siteImage', 'frontCarousels', 'menuPdfs', 'privateRooms', 'landingPage', 'aboutPage', 'packagesPage'].includes(t.schemaType)),
   },
   document: {
-    actions: (prev, {schemaType}) => (['siteSettings', 'siteText', 'siteImage', 'frontCarousels', 'menuPdfs', 'privateRooms', 'landingPage'].includes(schemaType) ? prev.filter((a) => !['unpublish', 'delete', 'duplicate'].includes(a.action || '')) : prev),
+    actions: (prev, {schemaType}) => (['siteSettings', 'siteText', 'siteImage', 'frontCarousels', 'menuPdfs', 'privateRooms', 'landingPage', 'aboutPage', 'packagesPage'].includes(schemaType) ? prev.filter((a) => !['unpublish', 'delete', 'duplicate'].includes(a.action || '')) : prev),
   },
 })

@@ -28,11 +28,12 @@ OMRADE = {
     'menu': 'Menysiden', 'ta': 'Take-away', 'lp': 'Landingssider', 'pk': 'Landingssider', 'aapen': 'Restaurantsidene', 'om': 'Om og kontakt', 'kontakt': 'Om og kontakt', 'blog': 'Blogg', 'faq': 'Spørsmål og svar', 'pv': 'Personvern',
 }
 # Bygges fra åpningstidene eller er ukedager, eller redigeres allerede i Innstillinger, Restauranter og Landingssider.
-# Tittelen på om-båndet og på /om/ (om.title), de to overskriftene i «Slik jobber vi» og titlene på de tre faktaene (home.craft.<navn>) står
+# Tittelen på om-båndet (home.aboutTitle), de to overskriftene i «Slik jobber vi» og titlene på de tre faktaene (home.craft.<navn>) står
 # her siden 24.11.2026, fordi Viktor leter etter forsidetekstene under «Forsiden» og ikke fant dem i Innstillinger.
 # Feltene i Innstillinger er skrivebeskyttet og gir standardteksten. Kortene i karusellene (story.*, occ.*) redigeres på kortet.
+# Tittelen, ingressen og kapitlene på /om/ (om.title, om.lede, omk.*) står i dokumentet «Om oss (/om/)» fra 02.12.2026.
 UTELATES = re.compile(r'^(dr?\.|sh\.|maten\.[^.]+\.body$|.*\.barHours$|.*\.lunch$|.*\.since$|kontakt\.\w+\.kitchen$'
-                      r'|home\.(heroSub|lede)$|om\.p\d+$|craft\.\d+\.(title|sub)$|faq\.x\.|story\.|occ\.|pk\.\d+\.|rom\.(eyebrow|title|intro|majorstua|solli|tonsberg)\b|julrom\.|jul\.rom\.(title|intro)$'
+                      r'|home\.(heroSub|lede)$|om\.p\d+$|om\.(title|lede)$|omk\.|craft\.\d+\.(title|sub)$|faq\.x\.|story\.|occ\.|pk\.\d+\.|rom\.(eyebrow|title|intro|majorstua|solli|tonsberg)\b|julrom\.|jul\.rom\.(title|intro)$'
                       r'|(majorstua|solli|tonsberg)\.(heroSub|slogan|about1|about2)$)')
 TIDER = re.compile(r'\d{1,2}[.:]\d{2}|\d+\s*kr\b|\bkr\s*\d+', re.I)
 SIDENAVN = {'index.html': 'Forsiden'}

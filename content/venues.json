@@ -1,5 +1,5 @@
 {
-  "_comment": "Generert av tools/fetch_sanity.py 2026-12-01 – rediger i Sanity, ikke her.",
+  "_comment": "Generert av tools/fetch_sanity.py 2026-12-02 – rediger i Sanity, ikke her.",
   "org": {
     "name": "Kverneriet",
     "legalName": "Kverneriet AS",
@@ -252,7 +252,7 @@
       },
       "menuPdf": {
         "drinks": "https://cdn.sanity.io/files/u0hod2sg/production/98ed319f87cc02d7f454ddfc480f11d7c3bfa493.pdf",
-        "kids": "https://cdn.sanity.io/files/u0hod2sg/production/c8b5ef18512ef5115ebd02d46ff4fabc45ed4423.pdf"
+        "kids": "https://cdn.sanity.io/files/u0hod2sg/production/e6c7c8741a00235d79f0bb6291d7c84b4292ecca.pdf"
       },
       "copy": {
         "heroSub": {
@@ -455,7 +455,7 @@
       },
       "menuPdf": {
         "drinks": "https://cdn.sanity.io/files/u0hod2sg/production/459b7ee8182ff6ce68a1fb74ea7657c5795dde84.pdf",
-        "kids": "https://cdn.sanity.io/files/u0hod2sg/production/c8b5ef18512ef5115ebd02d46ff4fabc45ed4423.pdf"
+        "kids": "https://cdn.sanity.io/files/u0hod2sg/production/e6c7c8741a00235d79f0bb6291d7c84b4292ecca.pdf"
       },
       "copy": {
         "heroSub": {
@@ -672,7 +672,7 @@
       },
       "menuPdf": {
         "drinks": "https://cdn.sanity.io/files/u0hod2sg/production/bbdf9ee8526afd4d85b562f735c24c594983b796.pdf",
-        "kids": "https://cdn.sanity.io/files/u0hod2sg/production/c8b5ef18512ef5115ebd02d46ff4fabc45ed4423.pdf"
+        "kids": "https://cdn.sanity.io/files/u0hod2sg/production/e6c7c8741a00235d79f0bb6291d7c84b4292ecca.pdf"
       },
       "copy": {
         "heroSub": {

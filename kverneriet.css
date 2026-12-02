@@ -1072,3 +1072,10 @@ html{scroll-behavior:smooth}
 }
 /* Lange enkeltord i stor overskrift («Selskapsmenyer») skal ikke gå ut av skjermen på telefon. */
 @media (max-width:719px){.display-1--lang{font-size:clamp(34px,10.5vw,56px)}}
+/* Om oss (/om/): kapitlene med bilde ved siden av teksten (Viktor 02.12.2026). Bildet blir stående mens man leser. */
+.om-kap__tekst{max-width:62ch}
+.om-kap__tekst p{white-space:pre-line}
+.om-kap__tekst p+p,.om-kap__tekst h2+p{margin-top:var(--space-4)}
+.om-kap__bilde{aspect-ratio:4/5;position:sticky;top:calc(var(--stick-top,72px) + 24px)}
+@media (max-width:900px){.om-kap__bilde{position:relative;top:auto;aspect-ratio:4/3}}
+.om-topp .lede{max-width:62ch}

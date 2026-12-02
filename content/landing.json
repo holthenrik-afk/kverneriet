@@ -183,92 +183,106 @@
   "imgAlt": "Spisesalen på Kverneriet Solli med korallrosa stoler og dekkede bord",
   "eyebrow": "November og desember",
   "h1": "Julebord i Oslo og Tønsberg",
-  "sub": "Julebord med burger i stedet for ribbe – for grupper over 8 (7 i Tønsberg) på Majorstua, Solli og i Tønsberg. Matpakker fra 429 kr per person, bar som holder åpent etter maten.",
+  "sub": "Hver måned henter vi inspirasjon fra hele verden til vår Burger of the Month. I desember får den selvfølgelig en smak av jul! Samle gjengen rundt bordet til saftige burgere, gode cocktails og en julefeiring litt utenom det vanlige. Starten på en ny juletradisjon.",
   "cta": "group",
-  "sec_eyebrow": "Grupper over 8 (7 i Tønsberg) · fra 429 kr",
+  "sec_eyebrow": "JULEBORD · MAJORSTUA · SOLLI · TØNSBERG",
   "h2": "Et julebord folk faktisk gleder seg til",
   "body": [
    {
-    "_key": "b21",
+    "_key": "d37e4eb66254",
     "_type": "block",
     "children": [
      {
-      "_key": "s11",
+      "_key": "f85a245e89ce",
       "_type": "span",
       "marks": [],
-      "text": "Ikke alle vil ha pinnekjøtt fire ganger i desember. Hos oss får gjengen din burgere av kjøtt vi kverner selv, fries som tar tre dager og milkshakes – på "
+      "text": "Ikke alle vil ha pinnekjøtt fire ganger i desember. Hos oss får dere burgere av kjøtt vi kverner selv, fries som tar tre dager å lage og en bar som holder åpent utover kvelden. Samle gjengen til et litt annerledes julebord på "
      },
      {
-      "_key": "s13",
+      "_key": "7e0d123e211b",
       "_type": "span",
       "marks": [
-       "l12"
+       "36c5fa9dee56"
       ],
       "text": "Majorstua"
      },
      {
-      "_key": "s14",
+      "_key": "b1b470685bc2",
       "_type": "span",
       "marks": [],
       "text": ", "
      },
      {
-      "_key": "s16",
+      "_key": "6c9bbf727b34",
       "_type": "span",
       "marks": [
-       "l15"
+       "2bdb1b826378"
       ],
-      "text": "Solli"
+      "text": "Solli "
      },
      {
-      "_key": "s17",
+      "_key": "45e493555d11",
       "_type": "span",
       "marks": [],
-      "text": " eller i "
+      "text": "eller i "
      },
      {
-      "_key": "s19",
+      "_key": "3f71860ebb72",
       "_type": "span",
       "marks": [
-       "l18"
+       "ac0d18fa2f6f"
       ],
       "text": "Tønsberg"
      },
      {
-      "_key": "s20",
+      "_key": "cb1299e89da3",
       "_type": "span",
       "marks": [],
-      "text": ", i et lokale med bar som holder åpent utover kvelden."
+      "text": "."
      }
     ],
     "markDefs": [
      {
-      "_key": "l12",
+      "_key": "ac0d18fa2f6f",
       "_type": "link",
-      "href": "/majorstua/"
+      "href": "https://kverneriet.no/tonsberg/"
      },
      {
-      "_key": "l15",
+      "_key": "36c5fa9dee56",
       "_type": "link",
-      "href": "/solli/"
+      "href": "https://kverneriet.no/majorstua/"
      },
      {
-      "_key": "l18",
+      "_key": "2bdb1b826378",
       "_type": "link",
-      "href": "/tonsberg/"
+      "href": "https://kverneriet.no/solli/"
      }
     ],
     "style": "normal"
    },
    {
-    "_key": "b23",
+    "_key": "8f3ad18fcb8e",
     "_type": "block",
     "children": [
      {
-      "_key": "s22",
+      "_key": "26cdc961e73a",
       "_type": "span",
       "marks": [],
-      "text": "Bordet velger én matpakke for hele gjengen: Burger Package (429 kr), Dinner Package (579 kr), Full Package (779 kr). Send oss en forespørsel med antall, dato og ønsket tidspunkt, så kommer vi tilbake med et forslag til bord og meny. Julebordene fyller opp tidlig, så jo før du booker, jo bedre."
+      "text": "Velg mellom våre tre gruppemenyer: Burger Package, Dinner Package eller Full Package. Hele bordet velger samme meny."
+     }
+    ],
+    "markDefs": [],
+    "style": "normal"
+   },
+   {
+    "_key": "1bd4c1040f76",
+    "_type": "block",
+    "children": [
+     {
+      "_key": "3d2e05a397f5",
+      "_type": "span",
+      "marks": [],
+      "text": "Send oss en forespørsel med antall personer, dato og ønsket tidspunkt, så hjelper vi dere med bord og meny. Julebordene fylles raskt opp, så det lønner seg å være tidlig ute."
      }
     ],
     "markDefs": [],
@@ -278,31 +292,31 @@
   "facts_title": "Slik fungerer det",
   "facts": [
    [
-    "Antall",
-    "Grupper over 8 personer (7 i Tønsberg) booker som selskap"
+    "MÅNEDENS JULEBURGER",
+    "Hver desember lager vi en juleinspirert Burger of the Month. En liten Kverneriet-tradisjon!"
    ],
    [
-    "Burger Package",
-    "429 kr per person – Valgfri 150 g-burger til alle, bordet deler tynne og tykke fries (original, trøffel/persille, parmesan/persille) og et utvalg dipper."
+    "Burger Package (1 RETT)",
+    "Alle velger sin egen 150 g-burger, servert med våre håndkuttede fries i tre varianter og et utvalg dipper til deling."
    ],
    [
-    "Dinner Package",
-    "579 kr per person – Trøffel-tater tots og hot wings til deling, deretter valgfri 150 g-burger med fries og dipper."
+    "Dinner Package (2 Retter)",
+    "Start med Truffle Tater Tots og Hot Wings til deling. Til hovedrett velger alle sin egen 150 g-burger, med fries og dipper til deling."
    ],
    [
-    "Full Package",
-    "779 kr per person – Chili cheese-baller, trøffel-tater tots, hot wings og romanosalat til deling, valgfri 150 g-burger med fries og dipper, og kjøkkenets dessert."
-   ],
-   [
-    "Barn",
-    "Barnemeny fra 99 kr for gjester under 12"
+    "Full Package (3 Retter)",
+    "Start med Chili Cheese Balls, Truffle Tater Tots, Hot Wings og romanosalat til deling. Deretter velger alle sin egen 150 g-burger, med fries og dipper til deling. Måltidet avsluttes med kjøkkenets dessert."
    ],
    [
     "Baren",
-    "Åpen etter at kjøkkenet stenger. Se åpningstidene per restaurant."
+    "Kom gjerne innom for noe godt i glasset før middagen, eller bli sittende etter maten. Baren holder åpent utover kvelden."
+   ],
+   [
+    "ALLERGIER & SPESIALBEHOV",
+    "Har noen i selskapet allergier eller spesielle behov? Gi oss beskjed på forhånd, så hjelper vi dere med å finne gode alternativer."
    ]
   ],
-  "facts_note": "Pakkene gjelder hele bordet. Allergier og spesialbehov løser vi når vi får beskjed på forhånd.",
+  "facts_note": "Hele bordet velger samme gruppemeny, men hver gjest velger sin egen burger. Våre håndkuttede fries serveres i tre varianter – Original, Truffle & Parsley og Parmesan & Parsley – med et utvalg dipper til deling.",
   "media": [
    "db_2023",
    "fa_2026",

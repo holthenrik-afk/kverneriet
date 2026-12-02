@@ -12,9 +12,8 @@ export const siteSettings = defineType({
   type: 'document',
   groups: [
     {name: 'contact', title: 'Kontakt', default: true},
-    {name: 'packages', title: 'Selskap og pakker'},
     {name: 'hero', title: 'Forsiden'},
-    {name: 'story', title: 'Om Kverneriet'},
+    {name: 'story', title: 'Kort om Kverneriet'},
     {name: 'craft', title: 'Slik jobber vi'},
     {name: 'allergens', title: 'Allergener'},
     {name: 'blog', title: 'Blogg'},
@@ -36,22 +35,24 @@ export const siteSettings = defineType({
     }),
     defineField({name: 'priceRange', title: 'Prisnivå (tekst)', type: 'string', description: 'F.eks. «kr 84–369»', group: 'contact'}),
     defineField({name: 'deliveryMarkup', title: 'Påslag hjemlevering (tekst)', type: 'string', description: 'F.eks. «15–20 %»', group: 'contact'}),
-    defineField({name: 'packagesNote', title: 'Regel for selskap', type: 'string', group: 'packages'}),
-    defineField({name: 'packages', title: 'Matpakker', type: 'array', of: [{type: 'packageItem'}], group: 'packages',
+    defineField({name: 'packagesNote', title: 'Regel for selskap', type: 'string', hidden: true}),
+    defineField({name: 'packages', title: 'Matpakker', type: 'array', of: [{type: 'packageItem'}], hidden: true,
       description: 'Står på /packages/, i bookingskjemaet og på selskapssidene. Dra for å endre rekkefølgen.'}),
-    defineField({name: 'kidsPrice', title: 'Barnemeny fra (kr)', type: 'number', group: 'packages',
+    defineField({name: 'kidsPrice', title: 'Barnemeny fra (kr)', type: 'number', hidden: true,
       description: 'Prisen på den billigste barnemenyen. Står som «Barnemeny fra 99 kr» på /packages/, i bookingskjemaet og i spørsmål og svar.',
       validation: (r) => r.required().min(1)}),
     // Brukes ikke på nettsiden lenger (27.11.2026). Skjult, men verdien står i datasettet.
-    defineField({name: 'kidsNote', title: 'Merknad barnemeny', type: 'string', group: 'packages', hidden: true}),
+    defineField({name: 'kidsNote', title: 'Merknad barnemeny', type: 'string', hidden: true}),
     defineField({name: 'heroSub', title: 'Den lille linjen over overskriften på forsiden', description: 'Står over «Handcrafted burgers». Brukes også av Google, så «burgerrestaurant» og stedene bør være med.', type: 'localizedString', group: 'hero'}),
     defineField({name: 'heroLede', title: 'Ingress i toppen av forsiden', type: 'localizedText', group: 'hero'}),
-    defineField({name: 'brandStory', title: 'Kort om Kverneriet (brukes i søk og AI-svar)', type: 'localizedText', group: 'story'}),
+    defineField({name: 'brandStory', title: 'Kort om Kverneriet (brukes i søk og AI-svar)', type: 'localizedText', group: 'story',
+      description: 'Teksten og bildene på /om/ endres under «Om oss (/om/)» i menyen til venstre.'}),
     // Tittelen og de to overskriftene i «Slik jobber vi» endres nå under Tekster på nettsiden → Forsiden, der resten av
     // forsiden ligger (Viktor 23.11.2026). Feltene her er standardteksten og står igjen så den ikke forsvinner.
     defineField({name: 'aboutTitle', title: 'Tittel på om-seksjonen (forsiden)', type: 'localizedString', group: 'story', readOnly: true,
       description: 'Endres under Tekster på nettsiden → Forsiden.'}),
-    defineField({name: 'aboutParagraphs', title: 'Om Kverneriet – avsnitt', type: 'array', of: [{type: 'localizedText'}], group: 'story'}),
+    // Brødteksten på /om/ ligger i dokumentet «Om oss (/om/)» fra 02.12.2026. Avsnittene her brukes bare hvis det dokumentet mangler.
+    defineField({name: 'aboutParagraphs', title: 'Om Kverneriet – avsnitt (gammel versjon)', type: 'array', of: [{type: 'localizedText'}], group: 'story', hidden: true}),
     defineField({name: 'craftEyebrow', title: 'Liten linje over «Slik jobber vi»', type: 'localizedString', group: 'craft', readOnly: true,
       description: 'Endres under Tekster på nettsiden → Forsiden.'}),
     defineField({name: 'craftTitle', title: 'Tittel på seksjonen', type: 'localizedString', group: 'craft', readOnly: true,
@@ -514,3 +515,59 @@ export const privateRooms = defineType({
   preview: {select: {vis: 'vis'}, prepare: ({vis}) => ({title: 'Private rom (Chambre Séparée)', subtitle: vis ? 'Vises på /private-rom/' : 'Skjult på nettsiden'})},
 })
 
+
+
+// Om oss (/om/): historien i kapitler, hvert med eget bilde (Viktor 02.12.2026: fant ikke brødteksten, og ville ha
+// historien med flere bilder). Ett dokument med alt som står på siden, så det er ett sted å lete.
+export const aboutChapter = defineType({
+  name: 'aboutChapter',
+  title: 'Kapittel',
+  type: 'object',
+  fields: [
+    defineField({name: 'title', title: 'Overskrift', type: 'localizedString',
+      description: 'Kan stå tom på første kapittel, for da er sidetittelen overskriften.'}),
+    defineField({name: 'text', title: 'Tekst', type: 'localizedText', validation: (r) => r.required(),
+      description: 'Tom linje gir nytt avsnitt. *Stjerner rundt* en setning gjør den fet.'}),
+    defineField({name: 'photo', title: 'Bilde', type: 'photo',
+      description: 'Står ved siden av teksten og bytter side for hvert kapittel. Klikk på bildet og velg «Edit hotspot» for å velge hva som alltid skal synes.'}),
+  ],
+  preview: {
+    select: {title: 'title.no', tekst: 'text.no', media: 'photo'},
+    prepare: ({title, tekst, media}) => ({title: title || (tekst || '').split('\n')[0].slice(0, 70), subtitle: media ? '' : 'uten bilde', media}),
+  },
+})
+
+export const aboutPage = defineType({
+  name: 'aboutPage',
+  title: 'Om oss (/om/)',
+  type: 'document',
+  fields: [
+    defineField({name: 'title', title: 'Tittel', type: 'localizedString', validation: (r) => r.required(),
+      description: 'Den store overskriften øverst, f.eks. «PICTURE THIS. GÖTEBORG, 2011.».'}),
+    defineField({name: 'lede', title: 'Ingress', type: 'localizedText', description: 'Den første, litt større setningen under tittelen.'}),
+    defineField({name: 'chapters', title: 'Kapitlene', type: 'array', of: [{type: 'aboutChapter'}],
+      description: 'Historien, ett kapittel om gangen med eget bilde. Dra for å bytte rekkefølge. Under kapitlene kommer knappene til restaurantene.',
+      validation: (r) => r.min(1).max(10)}),
+    defineField({name: 'seoDescription', title: 'Beskrivelse i Google (maks 155 tegn)', type: 'text', rows: 3, validation: (r) => r.max(155),
+      description: 'Teksten under lenken i søkeresultatene. Tom gir standardteksten.'}),
+  ],
+  preview: {select: {n: 'chapters'}, prepare: ({n}) => ({title: 'Om oss (/om/)', subtitle: `${(n || []).length} kapitler`})},
+})
+
+// Selskapsmenyene (/packages/) hadde egen fane i Innstillinger, der Viktor ikke fant dem (02.12.2026). Nå et eget
+// dokument med punkt i menyen. Feltene i Innstillinger er skjult.
+export const packagesPage = defineType({
+  name: 'packagesPage',
+  title: 'Selskapsmenyer (/packages/)',
+  type: 'document',
+  fields: [
+    defineField({name: 'packages', title: 'Selskapsmenyene', type: 'array', of: [{type: 'packageItem'}], validation: (r) => r.required().min(1),
+      description: 'Står på kverneriet.no/packages/, i bookingskjemaet for større grupper og på selskapssidene. Dra for å endre rekkefølgen.'}),
+    defineField({name: 'kidsPrice', title: 'Barnemeny fra (kr)', type: 'number',
+      description: 'Prisen på den billigste barnemenyen. Står som «Barnemeny fra 99 kr» på /packages/, i bookingskjemaet og i spørsmål og svar.',
+      validation: (r) => r.required().min(1).integer()}),
+    defineField({name: 'packagesNote', title: 'Regel for selskap', type: 'string',
+      description: 'F.eks. «Selskap over 8 gjester (Tønsberg: over 7) velger én matpakke for hele bordet.»'}),
+  ],
+  preview: {select: {p: 'packages'}, prepare: ({p}) => ({title: 'Selskapsmenyer (/packages/)', subtitle: (p || []).map((x: {name?: string}) => x.name).filter(Boolean).join(', ')})},
+})

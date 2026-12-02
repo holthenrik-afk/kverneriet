@@ -1,0 +1,161 @@
+{
+ "chapters": [
+  {
+   "_key": "goteborg",
+   "hotspot": {
+    "height": 0.3,
+    "width": 0.45,
+    "x": 0.5,
+    "y": 0.3
+   },
+   "photo": {
+    "alt": "En mann og en kvinne ser på det første lokalet i Tønsberg, med stablede stoler og gammel mønstret tapet.",
+    "h": 1412,
+    "url": "https://cdn.sanity.io/images/u0hod2sg/production/bcd15d57952b839500ed9f97154d8d787ae93954-1426x1412.jpg",
+    "w": 1426
+   },
+   "text": {
+    "_type": "localizedText",
+    "en": "It began in Göteborg in 2011. David, Viktor and Cathrine had an idea for a restaurant where burgers would get a little more attention than they were used to. They spent their time baking burger buns, experimenting with ingredients and testing flavour combinations that maybe didn't sound quite right on paper, but tasted fantastic.\n\nThe plan was to open on Grönsakstorget, right in the middle of Göteborg. They had even found the premises.\n\nBut then life came along with a different plan.\n\nCathrine was expecting and wanted to move home to Tønsberg. The restaurant dream was put on hold, and the Göteborg plans were shelved.\n\nUntil a friend of David's tipped them off about an empty space on “the wrong side of the bridge” in Tønsberg. Several restaurants had tried their luck there before, without much success. Perhaps not the most obvious place to bet everything on.\n\nBut they went to have a look anyway.\n\nAnd suddenly the dream was back on. Viktor was talked into moving to a small Norwegian town he had barely heard of, and together they decided to create something they had missed themselves.\n\nA place where the food was made with proper craft, where there was room to be creative, and where guests and staff alike would have a good time.",
+    "no": "Den begynte i Göteborg i 2011. David, Viktor og Cathrine hadde en idé om å åpne en restaurant der burgere skulle få litt mer oppmerksomhet enn de var vant til. De brukte tiden på å bake burgerbrød, eksperimentere med råvarer og teste smakskombinasjoner som kanskje ikke hørtes helt riktige ut på papiret, men som smakte fantastisk.\n\nPlanen var å åpne på Grönsakstorget midt i Göteborg. De hadde til og med funnet lokalet.\n\nMen så kom livet med en annen plan.\n\nCathrine ble gravid og ønsket å flytte hjem til Tønsberg. Restaurantdrømmen ble satt på pause, og Göteborg-planene lagt bort.\n\nHelt til en venn av David tipset om et ledig lokale på «feil side av brua» i Tønsberg. Flere restauranter hadde prøvd seg der før, uten særlig hell. Kanskje ikke det mest opplagte stedet å satse alt på.\n\nMen de dro for å se på det likevel.\n\nOg plutselig var drømmen i gang igjen. Viktor ble overtalt til å flytte til en liten norsk by han knapt hadde hørt om, og sammen bestemte de seg for å skape noe de selv hadde savnet.\n\nEt sted hvor maten var laget med ordentlig håndverk, hvor det var rom for å være kreativ, og hvor både gjester og ansatte skulle ha det gøy."
+   },
+   "title": null
+  },
+  {
+   "_key": "grundere",
+   "hotspot": {
+    "height": 0.3,
+    "width": 0.8,
+    "x": 0.46,
+    "y": 0.45
+   },
+   "photo": {
+    "alt": "Tre personer ler bak den første bardisken, med kaffekvern, hengende glass og fulle flaskehyller.",
+    "h": 1430,
+    "url": "https://cdn.sanity.io/images/u0hod2sg/production/add829eab57941925a42dd5b17920638233bb26c-1444x1430.jpg",
+    "w": 1444
+   },
+   "text": {
+    "_type": "localizedText",
+    "en": "In January 2013 they got the keys to the place in Tønsberg. Two months later, Kverneriet was set to open its doors.\n\nThere was a lot to sort out. The budget was tight, and much of the interior came from IKEA, second-hand finds on Finn.no or things they got hold of through friends and friends of friends. It was all about making the most of what they had, and doing the rest themselves.\n\nIn March 2013, Kverneriet opened its doors for the first time.\n\nThose early days weren't exactly normal working days. David, Viktor and Cathrine did more or less everything themselves. They baked the buns, cut the fries by hand, welcomed guests, cleaned the toilets and got ready to start all over again the next morning. Not necessarily in that order.\n\nTwo to three hours' sleep was nothing unusual.\n\nThey were long days, with plenty of trial and error and not much time to wonder whether they had actually made a good decision. But they had gone all in on making this work, so there was nothing for it but to roll up their sleeves.\n\nThe goal was never to make as many burgers as possible in as little time as possible. They wanted to make burgers people actually remembered. With seriously good ingredients, unexpected flavours and details that made all the difference.\n\nAnd gradually, people began talking about the little burger restaurant on the wrong side of the bridge.",
+    "no": "I januar 2013 fikk de nøklene til lokalet i Tønsberg. To måneder senere skulle Kverneriet åpne dørene.\n\nDet var mye som måtte på plass. Budsjettet var begrenset, og store deler av innredningen kom fra IKEA, Finn.no eller ting de hadde fått tak i gjennom venner og bekjente. Det handlet om å få mest mulig ut av det de hadde, og gjøre resten selv.\n\nI mars 2013 åpnet Kverneriet dørene for første gang.\n\nDen første tiden var det ikke akkurat snakk om vanlige arbeidsdager. David, Viktor og Cathrine gjorde stort sett alt selv. De bakte burgerbrød, kuttet fries for hånd, tok imot gjester, vasket toaletter og gjorde seg klare til å begynne på nytt neste morgen. Ikke nødvendigvis i den rekkefølgen.\n\nTo–tre timers søvn var ikke uvanlig.\n\nDet var lange dager, mye prøving og feiling og ganske lite tid til å lure på om de egentlig hadde tatt en god beslutning. Men de hadde satset alt på å få dette til, og da var det bare å brette opp ermene.\n\nMålet var aldri å lage flest mulig burgere på kortest mulig tid. De ville lage burgere folk faktisk husket. Med skikkelig gode råvarer, uventede smaker og detaljer som gjorde hele forskjellen.\n\nOg etter hvert begynte folk å snakke om den lille burgerrestauranten på feil side av brua."
+   },
+   "title": {
+    "_type": "localizedString",
+    "en": "THREE FOUNDERS. LITTLE SLEEP. LOTS OF BURGERS.",
+    "no": "TRE GRÜNDERE. LITE SØVN. MANGE BURGERE."
+   }
+  },
+  {
+   "_key": "kverneri",
+   "hotspot": {
+    "height": 0.3,
+    "width": 0.4,
+    "x": 0.52,
+    "y": 0.28
+   },
+   "photo": {
+    "alt": "De første menyene på klippebrett i en gammel trekasse, med logoen formet som hullskiven i en kjøttkvern.",
+    "h": 1420,
+    "url": "https://cdn.sanity.io/images/u0hod2sg/production/af34951ed9df85fb27a660a44f2e2e8c949c896a-1434x1420.jpg",
+    "w": 1434
+   },
+   "text": {
+    "_type": "localizedText",
+    "en": "The name Kverneriet came from something quite simple. A kverneri is a place where things get ground.\n\nWe were going to grind our own beef for the burgers and our own beans for the coffee. In fact, the original idea was for burgers and coffee to share the spotlight more or less equally.\n\nThat's not quite how it turned out.\n\nAlong the way we discovered that beer and cocktails were at least as exciting to work with. Maybe even a bit more fun. The coffee stayed, but the bar kept taking up more and more room.\n\nIt probably wasn't quite how we had pictured Kverneriet back when we were testing burger buns in Göteborg. But the beauty of starting something of your own is that you get to let the ideas grow as you go.",
+    "no": "Navnet Kverneriet kom fra noe ganske enkelt. Et sted hvor noe blir kvernet.\n\nVi skulle kverne vårt eget kjøtt til burgerne og våre egne kaffebønner til kaffen. Faktisk var tanken i starten at burgere og kaffe skulle spille omtrent like store roller hos oss.\n\nSlik gikk det ikke helt.\n\nVi oppdaget etter hvert at øl og cocktails var minst like spennende å jobbe med. Kanskje enda litt morsommere. Kaffen ble værende, men baren fikk stadig større plass.\n\nDet var nok ikke helt slik vi hadde sett for oss Kverneriet da vi sto og testet burgerbrød i Göteborg. Men det fine med å starte noe eget er jo nettopp at man får lov til å utvikle ideene underveis."
+   },
+   "title": {
+    "_type": "localizedString",
+    "en": "WHAT EXACTLY IS A KVERNERI?",
+    "no": "HVA ER EGENTLIG ET KVERNERI?"
+   }
+  },
+  {
+   "_key": "oslo",
+   "hotspot": {
+    "height": 0.5,
+    "width": 0.9,
+    "x": 0.5,
+    "y": 0.48
+   },
+   "photo": {
+    "alt": "Over tjue ansatte i kokkejakker og dongeriskjorter smiler og gjør tegn i en utendørs trapp.",
+    "h": 1400,
+    "url": "https://cdn.sanity.io/images/u0hod2sg/production/2db0691aaae549f31a823bd22b8b3fd56911414d-1438x1400.jpg",
+    "w": 1438
+   },
+   "text": {
+    "_type": "localizedText",
+    "en": "In 2015 we took the next step and opened at Majorstua in Oslo. The following year, on 7 January 2016, the newspaper VG wrote that Kverneriet had the best burger in Oslo.\n\nFor us, that was quite a big deal. From starting out with second-hand furniture, little sleep and long days on “the wrong side of the bridge” in Tønsberg, to getting that kind of write-up in the capital in less than three years.\n\nIt was proof that all the work we had put in had actually been worth it.\n\nIn 2017 we opened our third restaurant, this time at Solli plass.\n\nThree restaurants. More people, more ideas and quite a few burgers later.",
+    "no": "I 2015 tok vi steget videre og åpnet på Majorstua i Oslo. Året etter, den 7. januar 2016, skrev VG at Kverneriet hadde Oslos beste burger.\n\nFor oss var det en ganske stor anerkjennelse. Fra å starte med brukte møbler, lite søvn og lange dager på «feil side av brua» i Tønsberg, til å få den typen omtale i hovedstaden på under tre år.\n\nDet var en bekreftelse på at alt arbeidet vi hadde lagt ned faktisk hadde vært verdt det.\n\nI 2017 åpnet vi vår tredje restaurant, denne gangen på Solli plass.\n\nTre restauranter. Flere mennesker, flere ideer og ganske mange burgere senere."
+   },
+   "title": {
+    "_type": "localizedString",
+    "en": "FROM TØNSBERG TO OSLO.",
+    "no": "FRA TØNSBERG TIL OSLO."
+   }
+  },
+  {
+   "_key": "komplisert",
+   "hotspot": {
+    "height": 0.3,
+    "width": 0.6,
+    "x": 0.5,
+    "y": 0.5
+   },
+   "photo": {
+    "alt": "To hender river en frityrstekt Chili Cheese Ball fra hverandre, så den smeltede osten strekker seg.",
+    "h": 2000,
+    "url": "https://cdn.sanity.io/images/u0hod2sg/production/f78498e48f9edba62a525d9206ed554eeb082443-1333x2000.jpg",
+    "w": 1333
+   },
+   "text": {
+    "_type": "localizedText",
+    "en": "A lot has changed since those first days in Tønsberg.\n\nThe menu has evolved, the bars have taken on a bigger role, and we have kept experimenting with new flavours, cocktails and desserts.\n\nBut one thing hasn't changed: we still like doing things properly.\n\nWe grind the beef ourselves, bake the buns fresh and spend three days on our hand-cut, triple-cooked fries. We roll our own Chili Cheese Balls by hand and make our soft serve with Jersey milk from Jerseymeieriet.\n\nFlavour always comes first. And sometimes that means taking a little extra time, testing a recipe one more time or doing something in a way that might seem needlessly complicated.\n\nNow and then, we think so too.\n\nBut then we taste the result and remember why we started.",
+    "no": "Mye har forandret seg siden de første dagene i Tønsberg.\n\nMenyen har utviklet seg, barene har fått større plass, og vi har fortsatt å eksperimentere med nye smaker, cocktails og desserter.\n\nMen én ting har ikke forandret seg: Vi liker fortsatt å gjøre ting ordentlig.\n\nVi kverner kjøttet selv, baker burgerbrødene ferske og bruker tre dager på våre håndkuttede, trippelkokte fries. Vi håndruller våre egne Chili Cheese Balls og lager softisen vår med Jersey-melk fra Jerseymeieriet.\n\nSmaken kommer alltid først. Og noen ganger betyr det at vi må bruke litt ekstra tid, teste en oppskrift enda en gang eller gjøre noe på en måte som kanskje virker unødvendig komplisert.\n\nDet hender vi tenker det selv også.\n\nMen så smaker vi på resultatet og blir minnet på hvorfor vi begynte."
+   },
+   "title": {
+    "_type": "localizedString",
+    "en": "STILL JUST AS COMPLICATED.",
+    "no": "FORTSATT LIKE KOMPLISERT."
+   }
+  },
+  {
+   "_key": "ferdige",
+   "hotspot": {
+    "height": 0.5,
+    "width": 0.9,
+    "x": 0.5,
+    "y": 0.62
+   },
+   "photo": {
+    "alt": "En stor gruppe jubler og vinker opp mot kameraet foran en høy bar full av flasker.",
+    "h": 1378,
+    "url": "https://cdn.sanity.io/images/u0hod2sg/production/17ad9f3ca54a81bf91cc7e77b4bf8319e37601ca-1426x1378.jpg",
+    "w": 1426
+   },
+   "text": {
+    "_type": "localizedText",
+    "en": "A lot has happened since 2013. We've made mistakes, learnt loads, met fantastic people and had quite a few good nights along the way.\n\nAnd even though we've grown, the idea behind Kverneriet is still the same as when we were experimenting with burgers in Göteborg.\n\nWe want to make food we're proud of, surprise you with flavours you might not have expected, and create a place where people feel at home.\n\nBecause, after all, it's about more than what's on the plate.\n\n*And we're still not done dreaming up new things.*",
+    "no": "Det har skjedd mye siden 2013. Vi har gjort feil, lært masse, møtt fantastiske mennesker og hatt ganske mange gode kvelder underveis.\n\nOg selv om vi har vokst, er tanken bak Kverneriet fortsatt den samme som da vi sto og eksperimenterte med burgere i Göteborg.\n\nVi vil lage mat vi er stolte av, overraske med smaker du kanskje ikke forventet, og skape et sted hvor folk trives.\n\nFor det handler tross alt om mer enn det som ligger på tallerkenen.\n\n*Og vi er fortsatt ikke ferdige med å finne på nye ting.*"
+   },
+   "title": {
+    "_type": "localizedString",
+    "en": "STILL NOT QUITE FINISHED.",
+    "no": "FORTSATT IKKE HELT FERDIGE."
+   }
+  }
+ ],
+ "lede": {
+  "_type": "localizedText",
+  "en": "The story of Kverneriet didn't begin in Tønsberg.",
+  "no": "Historien om Kverneriet begynte ikke i Tønsberg."
+ },
+ "seoDescription": "Historien om Kverneriet: fra en idé i Göteborg i 2011 til burgerrestauranter i Tønsberg, på Majorstua og Solli plass.",
+ "title": {
+  "_type": "localizedString",
+  "en": "PICTURE THIS. GÖTEBORG, 2011.",
+  "no": "PICTURE THIS. GÖTEBORG, 2011."
+ }
+}

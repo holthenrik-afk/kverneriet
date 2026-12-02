@@ -1,9 +1,9 @@
 import {allergenCode, barHours, specialHours, carouselCard, craftItem, fact, kitchenHours, localizedString, localizedText, menuAddon, menuItem, menuSection, packageItem, photo, richText} from './objects'
-import {faqItem, frontCarousels, landingPage, menu, menuPdfs, post, pressItem, privateRoom, privateRooms, siteImage, siteSettings, siteText, venue} from './documents'
+import {aboutChapter, aboutPage, faqItem, frontCarousels, landingPage, menu, menuPdfs, packagesPage, post, pressItem, privateRoom, privateRooms, siteImage, siteSettings, siteText, venue} from './documents'
 
 export const schemaTypes = [
   // objekter
-  kitchenHours, barHours, specialHours, localizedText, localizedString, photo, menuItem, menuAddon, menuSection, packageItem, allergenCode, craftItem, carouselCard, fact, richText, privateRoom,
+  kitchenHours, barHours, specialHours, localizedText, localizedString, photo, menuItem, menuAddon, menuSection, packageItem, allergenCode, craftItem, carouselCard, fact, richText, privateRoom, aboutChapter,
   // dokumenter
-  siteSettings, frontCarousels, venue, menu, pressItem, faqItem, post, landingPage, siteText, siteImage, menuPdfs, privateRooms,
+  siteSettings, frontCarousels, venue, menu, pressItem, faqItem, post, landingPage, siteText, siteImage, menuPdfs, privateRooms, aboutPage, packagesPage,
 ]

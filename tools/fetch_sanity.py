@@ -103,17 +103,22 @@ def main():
     pdfer = q('*[_id == "menuPdfs"][0] { "kids": kidsPdf.asset->url, "majorstua": drinksMajorstua.asset->url, "solli": drinksSolli.asset->url, "tonsberg": drinksTonsberg.asset->url }')
     rom = q(f'*[_id == "privateRooms"][0] {{ vis, eyebrow, title, intro, seoTitle, seoDescription, rooms[] {{ _key, restaurant, title, text, plasser, "hotspot": photo.hotspot{{x, y}}, {img("photo")} }} }}')
     bilder = q('*[_type == "siteImage"] { key, standardRef, standardAlt, "ref": photo.asset._ref, "url": photo.asset->url, "alt": photo.alt, "hotspot": photo.hotspot{x, y, width, height} }')
+    # Om oss (/om/) og selskapsmenyene (/packages/) har egne dokumenter fra 02.12.2026. Mangler de, brukes Innstillinger.
+    omoss = q(f'*[_id == "aboutPage"][0] {{ title, lede, seoDescription, chapters[] {{ _key, title, text, "hotspot": photo.hotspot{{x, y, width, height}}, {img("photo")} }} }}')
+    pkdok = q('*[_id == "packagesPage"][0] { packagesNote, packages, kidsPrice }') or {}
 
     # --- venues.json (samme form som før, + copy/seo)
     old = kv.venues(); oldv = {v['slug']: v for v in old['venues']}
-    pk = settings.get('packages') or []
+    # Finnes «Selskapsmenyer (/packages/)», gjelder bare det. Feltene i Innstillinger er skjult og brukes bare uten dokumentet.
+    pkkilde = pkdok if pkdok else settings
+    pk = pkkilde.get('packages') or []
     org = {**old['org'], 'name': settings.get('name') or old['org']['name'], 'legalName': settings.get('legalName') or old['org'].get('legalName'),
            'telephone': settings.get('telephone') or old['org']['telephone'], 'telephoneDisplay': settings.get('telephoneDisplay') or old['org']['telephoneDisplay'],
            'email': settings.get('email') or old['org']['email'], 'founded': settings.get('founded') or old['org']['founded'], 'giftcard': settings.get('giftcard') or old['org']['giftcard'],
            'sameAs': settings.get('sameAs') or old['org']['sameAs'], 'priceRange': settings.get('priceRange') or old['org']['priceRange'],
            'deliveryMarkup': settings.get('deliveryMarkup') or old['org'].get('deliveryMarkup', '15–20 %'),
-           'packages': {'note': settings.get('packagesNote') or old['org']['packages']['note'], 'items': pakker(pk, old['org']['packages']['items']),
-                        'kids': settings.get('kidsPrice') or old['org']['packages']['kids'], 'kidsNote': settings.get('kidsNote') or old['org']['packages'].get('kidsNote', '')}}
+           'packages': {'note': pkkilde.get('packagesNote') or old['org']['packages']['note'], 'items': pakker(pk, old['org']['packages']['items']),
+                        'kids': pkkilde.get('kidsPrice') or old['org']['packages']['kids'], 'kidsNote': settings.get('kidsNote') or old['org']['packages'].get('kidsNote', '')}}
     out_v = []
     for v in venues:
         o = oldv.get(v['slug'], {})
@@ -194,6 +199,8 @@ def main():
     json.dump(posts, open('content/blog.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     # --- private-rooms.json: siden /private-rom/ (Chambre Séparée), se build_private_rooms() i tools/build_info.py
     json.dump(rom or {}, open('content/private-rooms.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    # --- about.json: Om oss-siden, se build_about() i tools/build.py. Uten dokumentet bygges siden av aboutParagraphs.
+    json.dump(omoss or {}, open('content/about.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     # --- site-images.json: bare bildene Kverneriet har byttet under «Bilder på nettsiden», se tools/site_images.py
     json.dump(site_images.fra_sanity(bilder), open('content/site-images.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 

@@ -30,7 +30,8 @@ FASTE = [
 
 # Kortene i karusellene redigeres på kortet («Karusellene på forsiden»), se tools/carousel.py.
 # Gamle overstyringer på disse nøklene ble flyttet inn i kortene 24.11.2026 og skal ikke legge seg oppå.
-KORT = re.compile(r'^(story|occ|julrom)\.|^rom\.(eyebrow|title|intro|majorstua|solli|tonsberg)\b|^jul\.rom\.(title|intro)$')
+# Om oss-siden (om.title, om.lede, omk.*) redigeres i dokumentet «Om oss (/om/)» fra 02.12.2026.
+KORT = re.compile(r'^(story|occ|julrom|omk)\.|^rom\.(eyebrow|title|intro|majorstua|solli|tonsberg)\b|^jul\.rom\.(title|intro)$|^om\.(title|lede)$')
 
 _LEDD = re.compile(r"""'([\w.-]+)':\s*('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*")""")
 TILLATTE = {'a', 'b', 'strong', 'em', 'i', 'br'}

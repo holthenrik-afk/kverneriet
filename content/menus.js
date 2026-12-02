@@ -33,7 +33,7 @@ window.KV_CONTENT={
         "photo": "https://cdn.sanity.io/images/u0hod2sg/production/96a5a1dee40576c794a7a19634c2b2734b3abe1f-1400x2096.jpg",
         "photoLabel": "Crispy chicken-burger på tallerken, Kverneriet Majorstua",
         "drinksPdf": "https://cdn.sanity.io/files/u0hod2sg/production/98ed319f87cc02d7f454ddfc480f11d7c3bfa493.pdf",
-        "kidsPdf": "https://cdn.sanity.io/files/u0hod2sg/production/c8b5ef18512ef5115ebd02d46ff4fabc45ed4423.pdf",
+        "kidsPdf": "https://cdn.sanity.io/files/u0hod2sg/production/e6c7c8741a00235d79f0bb6291d7c84b4292ecca.pdf",
         "sections": [
           {
             "id": "starters",
@@ -671,7 +671,7 @@ window.KV_CONTENT={
         "photo": "https://cdn.sanity.io/images/u0hod2sg/production/44e341209fe40b5e675433a067e82ff4a083a496-1400x935.jpg",
         "photoLabel": "Burger på marmorbord, Kverneriet Solli",
         "drinksPdf": "https://cdn.sanity.io/files/u0hod2sg/production/459b7ee8182ff6ce68a1fb74ea7657c5795dde84.pdf",
-        "kidsPdf": "https://cdn.sanity.io/files/u0hod2sg/production/c8b5ef18512ef5115ebd02d46ff4fabc45ed4423.pdf",
+        "kidsPdf": "https://cdn.sanity.io/files/u0hod2sg/production/e6c7c8741a00235d79f0bb6291d7c84b4292ecca.pdf",
         "sections": [
           {
             "id": "starters",
@@ -1196,7 +1196,7 @@ window.KV_CONTENT={
         "photo": "https://cdn.sanity.io/images/u0hod2sg/production/a0da856890dd482848bd2a9bef1a2a74ee1bb17e-1400x2096.jpg",
         "photoLabel": "Burger med crispy kylling, Kverneriet Tønsberg",
         "drinksPdf": "https://cdn.sanity.io/files/u0hod2sg/production/bbdf9ee8526afd4d85b562f735c24c594983b796.pdf",
-        "kidsPdf": "https://cdn.sanity.io/files/u0hod2sg/production/c8b5ef18512ef5115ebd02d46ff4fabc45ed4423.pdf",
+        "kidsPdf": "https://cdn.sanity.io/files/u0hod2sg/production/e6c7c8741a00235d79f0bb6291d7c84b4292ecca.pdf",
         "sections": [
           {
             "id": "starters",

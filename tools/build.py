@@ -10,7 +10,7 @@ Kjør: python3 tools/build.py"""
 import os, re, sys, hashlib, subprocess, datetime, functools
 print = functools.partial(print, flush=True)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import kv, chrome, modal, faq, carousel, i18n_gen as G, pages
+import kv, chrome, modal, faq, carousel, i18n_gen as G, pages, site_images
 import build_venue, build_menu, build_landing, build_blog, build_faq, build_info, images, seo_head, dognet, site_texts
 import media as MD
 os.chdir(kv.ROOT)
@@ -400,32 +400,102 @@ def build_404():
 '''
     open('404.html', 'w', encoding='utf-8').write(html); print('404.html ok')
 
-def build_about():
-    """/om/ – historien bak «Les mer om Kverneriet» i CTA-båndet.
+def _om_avsnitt(tekst):
+    """Avsnittene i en tekst fra Studio: tom linje gir nytt avsnitt, og *stjerner rundt* gjør teksten fet (som i Viktors e-post)."""
+    return [a.strip() for a in re.split(r'\n\s*\n', (tekst or '').strip()) if a.strip()]
 
-    Teksten er de samme avsnittene som ligger i Sanity (aboutParagraphs), så
-    Kverneriet redigerer den selv. Siden fantes ikke før knappen ble lagt til.
+
+def _om_html(avsnitt):
+    # *fet* eller **fet**, men ikke en løs stjerne midt i et ord eller to stjerner langt fra hverandre i en fotnote.
+    return re.sub(r'(?<![\w*])\*{1,2}(?=\S)([^*\n]+?)(?<=\S)\*{1,2}(?![\w*])', r'<strong>\1</strong>', e(avsnitt))
+
+
+def _om_kapitler(om):
+    """Kapitlene på /om/ fra dokumentet «Om oss (/om/)» (content/about.json, Viktor 02.12.2026). Hvert kapittel får
+    bildet ved siden av teksten, og bildet bytter side for hvert kapittel. På mobil står bildet over teksten."""
+    ut, nr_med_bilde = '', 0
+    for i, k in enumerate(om.get('chapters') or []):
+        no_avsnitt = _om_avsnitt((k.get('text') or {}).get('no'))
+        if not no_avsnitt: continue
+        en_avsnitt = _om_avsnitt((k.get('text') or {}).get('en'))
+        if en_avsnitt and len(en_avsnitt) != len(no_avsnitt):
+            print(f'  /om/: kapittel {i + 1} har {len(no_avsnitt)} avsnitt på norsk og {len(en_avsnitt)} på engelsk, den engelske teksten står samlet')
+            en_avsnitt = ['\n\n'.join(en_avsnitt)] + [''] * (len(no_avsnitt) - 1)
+        nokkel = f"omk.{re.sub(r'[^a-z0-9]', '', (k.get('_key') or str(i)).lower()) or i}"
+        tekst = ''
+        for n, a in enumerate(no_avsnitt):
+            en_a = en_avsnitt[n] if en_avsnitt else a
+            G.add(f'{nokkel}.p{n + 1}', _om_html(a), _om_html(en_a) if en_a else '')
+            tekst += f'          <p data-i18n-html="{nokkel}.p{n + 1}">{_om_html(a)}</p>\n'
+        tittel = k.get('title') or {}
+        overskrift = ''
+        if tittel.get('no'):
+            G.add(f'{nokkel}.title', tittel['no'], tittel.get('en') or tittel['no'])
+            overskrift = f'          <h2 class="display-3" data-i18n="{nokkel}.title">{e(tittel["no"])}</h2>\n'
+        f = k.get('photo') or {}
+        if f.get('url'):
+            h = k.get('hotspot') or {}
+            pos = f' style="object-position:{site_images.posisjon(h)}"' if isinstance(h.get('x'), (int, float)) and isinstance(h.get('y'), (int, float)) else ''
+            snu = ' grid-2--flip' if nr_med_bilde % 2 else ''
+            nr_med_bilde += 1
+            ut += f"""
+  <section class="section section--flush-top om-kap">
+    <div class="wrap grid-2 grid-2--start{snu}">
+      <figure class="photo om-kap__bilde"><img src="{e(f['url'])}" alt="{e(f.get('alt') or '')}" loading="{'eager' if not ut else 'lazy'}" decoding="async"{pos}></figure>
+      <div class="om-kap__tekst">
+{overskrift}{tekst}      </div>
+    </div>
+  </section>
+"""
+        else:
+            ut += f"""
+  <section class="section section--flush-top om-kap">
+    <div class="wrap wrap--narrow om-kap__tekst">
+{overskrift}{tekst}    </div>
+  </section>
+"""
+    return ut
+
+
+def build_about():
+    """/om/ – historien om Kverneriet («Les mer om Kverneriet» i CTA-båndet).
+
+    Fra 02.12.2026 står alt i dokumentet «Om oss (/om/)» i Sanity: tittel, ingress og kapitlene med hvert sitt bilde
+    (content/about.json). Finnes ikke dokumentet, bygges siden som før av avsnittene i Innstillinger (aboutParagraphs).
     """
     sc = kv.site_copy()
     meta = pages.PAGES['om']
-    t = sc.get('aboutTitle') or {'no': 'Det startet i Tønsberg', 'en': 'It started in Tønsberg'}
-    paras = sc.get('aboutParagraphs') or []
+    om = kv.load_json('about.json', {}) or {}
+    har_kapitler = any(_om_avsnitt((k.get('text') or {}).get('no')) for k in om.get('chapters') or [])
+    t = (om.get('title') if (om.get('title') or {}).get('no') else None) or sc.get('aboutTitle') or {'no': 'Det startet i Tønsberg', 'en': 'It started in Tønsberg'}
     G.add('om.eyebrow', 'Om Kverneriet', 'About Kverneriet')
     G.add('om.visitTitle', 'Besøk oss', 'Visit us')
     G.add('om.title', t['no'], t.get('en') or t['no'])
+    # Beskrivelsen må stå i pages.PAGES, for seo_head.py bygger <head>, og:description, JSON-LD og llms.txt derfra.
+    if (om.get('seoDescription') or '').strip(): meta['desc'] = om['seoDescription'].strip()[:155]
 
-    # Alle avsnittene fra Sanity vises. Tidligere holdt bygget tilbake avsnittet om baren, men Viktor
-    # bestemte 05.11.2026 at cocktail-fokuset på nettsiden skal beholdes, og han redigerer teksten selv.
-    if not paras:
-        raise SystemExit('build: /om/ har ingen avsnitt å vise – sjekk aboutParagraphs')
+    if har_kapitler:
+        lede = om.get('lede') or {}
+        body = ''
+        if (lede.get('no') or '').strip():
+            G.add('om.lede', lede['no'].strip(), (lede.get('en') or '').strip() or lede['no'].strip())
+            body = f'          <p class="lede" data-i18n="om.lede">{e(lede["no"].strip())}</p>\n'
+        kapitler = _om_kapitler(om)
+    else:
+        # Alle avsnittene fra Sanity vises. Tidligere holdt bygget tilbake avsnittet om baren, men Viktor
+        # bestemte 05.11.2026 at cocktail-fokuset på nettsiden skal beholdes, og han redigerer teksten selv.
+        paras = sc.get('aboutParagraphs') or []
+        if not paras:
+            raise SystemExit('build: /om/ har ingen tekst å vise – sjekk «Om oss (/om/)» i Sanity')
+        body, kapitler = '', ''
+        for i, para in enumerate(paras):
+            G.add(f'om.p{i + 1}', para['no'], para.get('en') or para['no'])
+            cls = ' class="lede"' if i == 0 else ''
+            style = '' if i == 0 else ' style="margin-top:var(--space-5);color:var(--text-muted)"'
+            body += f'          <p{cls}{style} data-i18n="om.p{i + 1}">{e(para["no"])}</p>\n'
 
-    body = ''
-    for i, para in enumerate(paras):
-        G.add(f'om.p{i + 1}', para['no'], para.get('en') or para['no'])
-        cls = ' class="lede"' if i == 0 else ''
-        style = '' if i == 0 else ' style="margin-top:var(--space-5);color:var(--text-muted)"'
-        body += f'          <p{cls}{style} data-i18n="om.p{i + 1}">{e(para["no"])}</p>\n'
-
+    # Med kapitler står toppen like bred som kapitlene, så venstrekantene flukter.
+    topp_wrap = 'wrap om-topp' if har_kapitler else 'wrap wrap--narrow'
     venues = ''.join(
         f'<a class="btn btn--outline btn--md" href="{kv.url(v["slug"])}">{e(v["fullName"])}</a>'
         for v in V['venues'])
@@ -451,7 +521,7 @@ def build_about():
 
 <main id="main">
   <section class="section">
-    <div class="wrap wrap--narrow">
+    <div class="{topp_wrap}">
       <nav class="crumbs" aria-label="Brødsmuler"><ol><li><a href="/">Kverneriet</a></li><li><span aria-current="page">Om Kverneriet</span></li></ol></nav>
       <header class="sec-head">
         <div class="sec-head__rule"></div>
@@ -462,7 +532,7 @@ def build_about():
 {body}      </div>
     </div>
   </section>
-
+{kapitler}
   <section class="section section--flush-top">
     <div class="wrap">
       <figure class="photo" style="aspect-ratio:16/9"><img data-bilde="om.bilde" src="/assets/img/hero-julebord.jpg" alt="Spisesalen på Kverneriet Tønsberg" loading="lazy" decoding="async"></figure>
