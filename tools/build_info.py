@@ -51,7 +51,7 @@ CRAFT_LENKE = {
 
 
 def orgnr(n):
-    return f'{n[:3]} {n[3:6]} {n[6:]}'
+    return f'{n[:3]}\u00a0{n[3:6]}\u00a0{n[6:]}'
 
 
 def side(slug, crumb_key, crumb, body):
@@ -106,8 +106,8 @@ def build_kontakt():
                 f'<a href="mailto:{v["email"]}">{e(v["email"])}</a></p>\n') if v.get('email') else ''
         kort += (f'        <article class="card bar-kort">\n'
                  f'          <h2 class="display-4"><a href="{kv.url(s)}">{e(v["fullName"])}</a></h2>\n'
-                 f'          <p style="margin-top:var(--space-3)">{e(a["street"])}, {a["postalCode"]} {e(a["city"])}'
-                 f' · <a href="{v["maps"]["google"]}" target="_blank" rel="noopener" data-i18n="kontakt.directions">Veibeskrivelse</a></p>\n'
+                 f'          <p style="margin-top:var(--space-3)">{e(a["street"])}, {a["postalCode"]}&nbsp;{e(a["city"])}'
+                 f' <span style="white-space:nowrap">· <a href="{v["maps"]["google"]}" target="_blank" rel="noopener" data-i18n="kontakt.directions">Veibeskrivelse</a></span></p>\n'
                  f'          <p style="margin-top:var(--space-2)"><span data-i18n="kontakt.phone">Telefon</span>: '
                  f'<a href="tel:{ORG["telephone"]}">{ORG["telephoneDisplay"]}</a></p>\n'
                  f'{mail}'
@@ -132,11 +132,11 @@ def build_kontakt():
     selskap = ''
     for v in V['venues']:
         c = ORG['companies'][v['slug']]
-        no = f'{v["fullName"]}: {c["name"]}, org.nr. {orgnr(c["orgNumber"])}'
+        no = f'{v["fullName"]}: {c["name"]}, org.nr.\u00a0{orgnr(c["orgNumber"])}'
         G.add(f'kontakt.company.{v["slug"]}', no, no.replace('org.nr.', 'org. no.'))
         selskap += f'<li data-i18n="kontakt.company.{v["slug"]}">{e(no)}</li>'
     oa = ORG['address']
-    orgline = f'{ORG["legalName"]}, org.nr. {orgnr(ORG["orgNumber"])}, {oa["street"]}, {oa["postalCode"]} {oa["city"]}'
+    orgline = f'{ORG["legalName"]}, org.nr.\u00a0{orgnr(ORG["orgNumber"])}, {oa["street"]}, {oa["postalCode"]} {oa["city"]}'
     G.add('kontakt.orgline', f'Nettsiden drives av {orgline}.', f'The website is run by {orgline.replace("org.nr.", "org. no.")}.')
 
     body = f'''      <header class="sec-head">
@@ -162,13 +162,13 @@ def build_kontakt():
         <h2 class="display-3" data-i18n="kontakt.groupsTitle">Selskap og julebord</h2>
       </header>
       <p style="margin-top:var(--space-4)" data-i18n="kontakt.groups">{e(G._D['no']['kontakt.groups'])}</p>
-      <div style="margin-top:var(--space-5);display:flex;gap:10px;flex-wrap:wrap">
+      <div class="cta-row" style="margin-top:var(--space-5)">
         <a class="btn btn--outline btn--md" href="{kv.url('selskap')}" data-track="lp:kontakt:selskap" data-i18n="kontakt.groupsCta">Send forespørsel</a>
         <a class="btn btn--ghost btn--md" href="{kv.url('julebord')}" data-i18n="lp.xmas">Julebord</a>
       </div>
 
       <div class="divider" style="margin-top:var(--space-8)"><span data-i18n="kontakt.moreTitle">Annet</span></div>
-      <div style="margin-top:var(--space-5);display:flex;gap:10px;flex-wrap:wrap">
+      <div class="cta-row" style="margin-top:var(--space-5)">
         <a class="btn btn--ghost btn--md" href="{kv.url('sporsmal')}" data-i18n="nav.faq">Spørsmål og svar</a>
         <a class="btn btn--ghost btn--md" href="{kv.url('takeaway')}" data-i18n="act.takeaway">Take-away</a>
         <a class="btn btn--ghost btn--md" href="{ORG['giftcard']}" data-i18n="act.giftcards">Gavekort</a>
@@ -240,7 +240,7 @@ def build_personvern():
              'The legal basis is our legitimate interest in running a website that works and is secure, and in knowing how many people visit it (GDPR Article 6(1)(f)). '
              f'You can object to this at any time by e-mailing {pv_a}.'),
         ]),
-        ('kapsler', 'Informasjonskapsler fra Google og Meta', 'Cookies from Google and Meta', [
+        ('kapsler', 'Informasjons\u00adkapsler fra Google og Meta', 'Cookies from Google and Meta', [
             ('p', 'p1',
              'Informasjonskapslene fra Google og Meta settes bare hvis du trykker på «Godta» i banneret. Trykker du på «Bare nødvendige» eller ikke svarer, settes de ikke. '
              'Du kan endre valget når som helst med knappen lenger ned, eller med «Informasjonskapsler» nederst på hver side.',
@@ -350,7 +350,7 @@ def build_personvern():
     ]
 
     G.add('pv.eyebrow', 'Personvern', 'Privacy')
-    G.add('pv.title', 'Personvern og informasjonskapsler', 'Privacy and cookies')
+    G.add('pv.title', 'Personvern og informasjons\u00adkapsler', 'Privacy and cookies')
     G.add('pv.lede',
           'Her forklarer vi hvilke opplysninger vi samler inn når du bruker kverneriet.no, booker bord eller får nyhetsbrevet vårt, hva vi bruker dem til og hvilke rettigheter du har.',
           'This page explains what information we collect when you use kverneriet.no, book a table or receive our newsletter, what we use it for and what rights you have.')
@@ -381,7 +381,7 @@ def build_personvern():
     body = f'''      <header class="sec-head">
         <div class="sec-head__rule"></div>
         <span class="kv-eyebrow" data-i18n="pv.eyebrow">Personvern</span>
-        <h1 class="display-1" data-i18n="pv.title">Personvern og informasjonskapsler</h1>
+        <h1 class="display-1 display-1--lang" data-i18n="pv.title">Personvern og informasjons&shy;kapsler</h1>
       </header>
       <p class="lede" style="margin-top:var(--space-5)" data-i18n="pv.lede">{e(G._D['no']['pv.lede'])}</p>
       <p class="caption" style="margin-top:var(--space-3)" data-i18n="pv.updated">Sist oppdatert {OPPDATERT[0]}.</p>
@@ -487,7 +487,7 @@ def build_maten():
 
   <section class="section section--flush-top">
     <div class="wrap">
-{rader}      <div style="margin-top:var(--space-7)"><button class="btn btn--primary btn--lg" type="button" data-book-open data-track="lp:maten:book" data-i18n="act.book">Book bord</button></div>
+{rader}      <div class="cta-row" style="margin-top:var(--space-7)"><button class="btn btn--primary btn--lg" type="button" data-book-open data-track="lp:maten:book" data-i18n="act.book">Book bord</button></div>
     </div>
   </section>
 '''
@@ -512,7 +512,7 @@ def build_apningstider():
         kort += (f'        <article class="card bar-kort" id="{s}">\n'
                  f'          <h2 class="display-4"><a href="{kv.url(s)}">{e(v["fullName"])}</a></h2>\n'
                  f'          <p style="margin-top:var(--space-2)">{e(a["street"])}, {e(a["city"])}'
-                 f' · <a href="{v["maps"]["google"]}" target="_blank" rel="noopener" data-i18n="kontakt.directions">Veibeskrivelse</a></p>\n'
+                 f' <span style="white-space:nowrap">· <a href="{v["maps"]["google"]}" target="_blank" rel="noopener" data-i18n="kontakt.directions">Veibeskrivelse</a></span></p>\n'
                  f'          <div style="margin-top:var(--space-4)">{chrome.hours_table(v)}</div>\n'
                  f'          <p class="caption" style="margin-top:var(--space-3)" data-i18n="aapen.{s}.lunch">Lunsj {e(v["lunch"])}.</p>\n'
                  f'          <div style="margin-top:var(--space-5);display:flex;gap:10px;flex-wrap:wrap">'
@@ -604,7 +604,7 @@ def build_packages():
         <p class="caption" style="margin-top:var(--space-2)" data-i18n="pk.allergy">{e(G._D['no']['pk.allergy'])}</p>
         <p class="caption" style="margin-top:var(--space-2)" data-i18n="pk.prices">{e(G._D['no']['pk.prices'])}</p>
       </div>
-      <div style="margin-top:var(--space-6);display:flex;gap:12px;flex-wrap:wrap">
+      <div class="cta-row" style="margin-top:var(--space-6)">
         <a class="btn btn--primary btn--lg" href="/majorstua/#booking" data-book-open data-book-mode="large" data-track="lp:packages:group" data-i18n="pk.cta">Send gruppeforespørsel</a>
         <a class="btn btn--outline btn--lg" href="{kv.url('meny')}" data-track="lp:packages:meny" data-i18n="pk.alacarte">Se à la carte-menyen</a>
         <a class="btn btn--outline btn--lg" href="{kv.url('selskap')}" data-i18n="pk.more">Les om selskap og grupper</a>

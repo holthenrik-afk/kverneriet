@@ -22,6 +22,9 @@ G.add('book.largeIntro', 'Grupper over 8 (7 i Tønsberg) sender en forespørsel 
 G.add('f.package', 'Matpakke', 'Food package')
 G.add('f.pickTime', 'Velg tid', 'Choose a time')
 G.add('f.under18TooMany', 'Kan ikke være flere enn totalt antall gjester.', 'Cannot be more than the total number of guests.')
+# Antall gjester skrives inn som tall, bare sifre (Henrik 04.12.2026): totalt 1–999, under 18 år 0–999.
+G.add('f.guestsRange', 'Skriv et tall fra 1 til 999.', 'Enter a number from 1 to 999.')
+G.add('f.kidsRange', 'Skriv et tall fra 0 til 999.', 'Enter a number from 0 to 999.')
 G.add('f.latestBeforeEarliest', 'Seneste start kan ikke være før tidligste start.', 'The latest start cannot be before the earliest start.')
 # Lenken til selskapsmenyene under menyvalget, med Viktors egne ord (27.11.2026). Den åpner i ny fane,
 # så det gjesten har fylt ut i skjemaet, blir stående.
@@ -124,11 +127,11 @@ def booking_form(prefix, with_venue_picker, venue=None):
             <div class="field">{req(prefix, 'latest', 'f.latest', 'Seneste start')}{_tidsvalg(prefix, 'latest')}</div>
           </div>
           <div class="form-grid-2">
-            <div class="field">{req(prefix, 'guests', 'f.guests', 'Totalt antall gjester')}<div class="select-wrap"><select id="{prefix}-lb-guests" name="guests" required><option>8</option><option>9</option><option>10</option><option>12</option><option>15</option><option>20+</option></select></div></div>
+            <div class="field">{req(prefix, 'guests', 'f.guests', 'Totalt antall gjester')}<input id="{prefix}-lb-guests" name="guests" type="text" inputmode="numeric" pattern="[1-9][0-9]{{0,2}}" required autocomplete="off"></div>
             <div class="field"><label class="field__label" for="{prefix}-lb-package" data-i18n="f.package">Matpakke</label><div class="select-wrap"><select id="{prefix}-lb-package" name="package"><option value="" data-i18n="f.packagePick">Velg matpakke</option>{''.join(f'<option>{p["name"]} ({p["price"]} kr)</option>' for p in ORG['packages']['items'])}</select></div><span class="field__hint" data-i18n="f.packageHint">Bordet velger én meny. Barnemeny fra {ORG['packages']['kids']} kr for gjester under 12.</span><a class="field__hint field__lenke" href="/packages/" target="_blank" rel="noopener" data-track="booking:skjema:packages" data-i18n="book.packagesLink">Mer info om våre ulike selskapsmenyer</a></div>
           </div>
           <div class="form-grid-2">
-            <div class="field">{req(prefix, 'kids', 'f.kids', 'Gjester under 18 år')}<div class="select-wrap"><select id="{prefix}-lb-kids" name="kids" required>{''.join(f'<option>{n}</option>' for n in [*range(11), 12, 15, '20+'])}</select></div></div>
+            <div class="field">{req(prefix, 'kids', 'f.kids', 'Gjester under 18 år')}<input id="{prefix}-lb-kids" name="kids" type="text" inputmode="numeric" pattern="0|[1-9][0-9]{{0,2}}" value="0" required autocomplete="off"></div>
             <div class="field">{req(prefix, 'occasion', 'f.occasion', 'Hva er anledningen?')}<input id="{prefix}-lb-occasion" name="occasion" type="text" required></div>
           </div>
           <div class="bk-hp" aria-hidden="true"><label>Nettside <input name="nettside" type="text" tabindex="-1" autocomplete="off"></label></div>
@@ -157,8 +160,8 @@ def delivery_note(slug):
 def order_group(slug):
     v = kv.venue(slug); c = v['channels']
     links = [btn('btn--primary', c['pickup'], 'act.pickup', 'Hent selv', f'order:{slug}:pickup')]
-    if c.get('wolt'): links.append(btn('btn--outline', c['wolt'], 'act.wolt', 'Wolt hjemlevering (+15-20%)', f'order:{slug}:wolt'))
-    if c.get('foodora'): links.append(btn('btn--outline', c['foodora'], 'act.foodora', 'Foodora hjemlevering (+15-20%)', f'order:{slug}:foodora'))
+    if c.get('wolt'): links.append(btn('btn--outline', c['wolt'], 'act.wolt', 'Wolt hjemlevering (+15\u2060-\u206020%)', f'order:{slug}:wolt'))
+    if c.get('foodora'): links.append(btn('btn--outline', c['foodora'], 'act.foodora', 'Foodora hjemlevering (+15\u2060-\u206020%)', f'order:{slug}:foodora'))
     label = f'{v["name"]}, {v["city"]}' if v['city'] != v['name'] else v['name']
     return f'<div class="order-group" data-venue="{slug}"><div class="kv-eyebrow">{label}</div><div class="order-group__channels">{"".join(links)}</div></div>'
 

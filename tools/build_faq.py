@@ -50,8 +50,8 @@ def build():
           'sit where they belong.')
     G.add('faq.contact', 'Kontakt oss', 'Contact us')
     G.add('faq.sokLabel', 'Søk i spørsmålene', 'Search the questions')
-    G.add('faq.sokHint', 'Prøv «hund», «uteservering», «glutenfri» eller «gavekort»',
-          'Try “dog”, “outdoor”, “gluten free” or “gift card”')
+    G.add('faq.sokHint', 'Prøv «hund» eller «gavekort»',
+          'Try “dog” or “gift card”')
     G.add('faq.sokClear', 'Tøm søket', 'Clear search')
     G.add('faq.sokTreff', 'Viser {n} av {m} spørsmål', 'Showing {n} of {m} questions')
     G.add('faq.sokTom', 'Vi fant ingenting på det. Spør oss direkte, så svarer vi.',
@@ -139,7 +139,7 @@ def build():
       <p style="margin-top:var(--space-4);color:var(--text-muted)" data-i18n="faq.moreLede">Åpningstider, booking og veibeskrivelse står på hver restaurantside. Resten av spørsmålene ligger der de hører hjemme.</p>
       <div style="margin-top:var(--space-5);display:flex;gap:10px;flex-wrap:wrap">{andre}</div>
       <div class="divider" style="margin-top:var(--space-8)"><span data-i18n="faq.contactEyebrow">Spør oss direkte</span></div>
-      <div style="margin-top:var(--space-5);display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <div class="cta-row" style="margin-top:var(--space-5)">
         <button class="btn btn--primary btn--md" type="button" data-book-open data-track="lp:sporsmal:book" data-i18n="act.book">Book bord</button>
         {kontakt}
       </div>

@@ -44,6 +44,8 @@ def sizes_for(tag, before):
     if 'hero-dark__img' in tag or 'fries-band' in before[-600:]: return '100vw'
     if 'wrap--wide' in before[-300:]: return '(max-width:1440px) calc(100vw - 48px), 1392px'
     if 'media-card' in before[-400:]: return '(max-width:760px) 88vw, 340px'
+    # Fotostripen på landingssidene: første bilde går i full bredde på mobil når antallet er oddetall
+    if 'gallery-grid--lp' in before[-1500:]: return '(max-width:640px) 100vw, 33vw'
     if 'gallery-grid' in before[-1500:]: return '(max-width:760px) 50vw, 25vw'
     if 'grid-3' in before[-2500:] or 'venue-card' in before[-600:]: return '(max-width:760px) 100vw, 33vw'
     if 'menu-aside' in before[-800:]: return '(max-width:1024px) 100vw, 30vw'

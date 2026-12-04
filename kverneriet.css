@@ -214,9 +214,7 @@ html{scroll-behavior:smooth}
 /* flush-top betyr «seksjonen over har samme farge og har allerede luft under».
    Har den over en egen bakgrunn, holder ikke det: da legger streken i
    seksjonshodet seg inntil fargekanten. Listen må dekke alle seksjonsklasser
-   med egen bakgrunn – i dag --tint, --accent og cta-band.
-   (På smal skjerm skjulte feilen seg, fordi .section{padding-block} i
-   media-spørringen lenger ned overstyrer flushen.) */
+   med egen bakgrunn – i dag --tint, --accent og cta-band. */
 .section--tint + .section--flush-top,
 .section--accent + .section--flush-top,
 .hero-trust + .section--flush-top,
@@ -266,6 +264,8 @@ html{scroll-behavior:smooth}
 .btn--md{font-size:14px;padding:12px 20px}
 .btn--lg{font-size:16px;padding:16px 28px}
 .btn--block{width:100%}
+/* Lange knappetekster («Foodora hjemlevering (+15-20%)») brytes heller enn å presse kortet ut av skjermen */
+@media (max-width:420px){.btn.btn--block{white-space:normal;text-align:center}}
 .btn__glyph{font-family:var(--font-body);font-weight:400;opacity:.9}
 
 .btn--primary{background:var(--coral-600);color:var(--text-on-accent)}
@@ -495,11 +495,12 @@ html{scroll-behavior:smooth}
 .seen-in .press-logo--text{color:var(--ink-500)}
 
 /* «Kverneriet i media» – horisontalt kortgalleri (Auk-mønsteret) */
-.media-scroller{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(300px,340px);gap:var(--space-5);overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px var(--space-4);margin:var(--space-6) calc(-1*var(--gutter)) 0;padding-inline:var(--gutter);scrollbar-width:thin}
+.media-scroller{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(300px,340px);gap:var(--space-5);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);padding:4px 4px var(--space-4);margin:var(--space-6) calc(-1*var(--gutter)) 0;padding-inline:var(--gutter);scrollbar-width:thin}
 .media-card{scroll-snap-align:start;background:var(--surface-card);border:1px solid var(--line-hairline);border-radius:var(--radius-1);display:grid;grid-template-rows:auto 1fr;overflow:hidden;transition:border-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out)}
+.media-card--nophoto{grid-template-rows:1fr}
 @media (hover:hover) and (pointer:fine){.media-card:hover{border-color:var(--line-strong);box-shadow:var(--shadow-2)}}
 .media-card .photo{aspect-ratio:4/3}
-.media-card__body{padding:var(--space-5);display:grid;gap:var(--space-3);align-content:start}
+.media-card__body{padding:var(--space-5);display:flex;flex-direction:column;gap:var(--space-3);min-width:0}
 .media-card__head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);min-height:44px}
 .media-card .press-logo{height:30px;width:120px}
 .media-card .press-logo--vg{width:82px}
@@ -511,10 +512,12 @@ html{scroll-behavior:smooth}
 .media-card__title{font-family:var(--font-cond);font-weight:700;font-size:21px;line-height:1.2;text-transform:uppercase;letter-spacing:.02em;color:var(--text-strong)}
 .media-card p{color:var(--text-body);font-size:var(--type-body-sm);line-height:1.5}
 .media-card__meta{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);margin-top:auto;padding-top:var(--space-2)}
-.media-card__meta .caption{color:var(--text-muted)}
+.media-card__meta .caption{color:var(--text-muted);flex:1 1 auto;min-width:0}
+.media-card__meta .btn{flex:none}
 .media-card .terning .terning__die{height:40px}
 .media-card .terning__label{font-size:22px}
-@media (max-width:640px){.media-scroller{grid-auto-columns:minmax(260px,84vw)}}
+/* På telefon ser man ett kort om gangen, så hvert kort får sin egen høyde */
+@media (max-width:640px){.media-scroller{grid-auto-columns:min(80vw,340px);align-items:start}.media-card .press-logo--dn{width:140px}}
 
 /* ---------- Pull quote (DS PullQuote) ---------- */
 .pullquote{margin:0;border-left:3px solid var(--line-accent);padding-left:var(--space-5)}
@@ -550,7 +553,8 @@ html{scroll-behavior:smooth}
 .modal__close{position:absolute;top:14px;right:14px}
 .seg button{min-width:0}
 .bk-venue button{padding:9px 6px}
-@media (max-width:420px){.modal{padding:var(--space-5)}#modal-venue,.bk-venue,.bk-mode{flex-direction:column}.seg button{padding:10px 8px}}
+@media (max-width:420px){.modal{padding:var(--space-5)}#modal-venue,.bk-venue,.bk-mode{flex-direction:column}.seg button{padding:10px 8px}
+  .card .bk-mode{flex-direction:row}.card .bk-mode button{white-space:normal;line-height:1.2}}
 .modal h2{font-size:var(--type-display-3)}
 .order-group .kv-eyebrow{margin-bottom:var(--space-3)}
 .order-group__channels{display:grid;gap:8px}
@@ -614,6 +618,7 @@ html{scroll-behavior:smooth}
 .venue-panel:hover h3{color:var(--teal-900)}
 .venue-panel:hover .venue-panel__cta{color:var(--teal-700);border-color:var(--teal-700)}
 @media (hover:hover) and (pointer:fine){.venue-panel:hover .photo{box-shadow:var(--inset-hairline),var(--shadow-2)}}
+.venue-panel .photo{aspect-ratio:3/4}
 
 /* ---------- Occasion cards on the landing page ---------- */
 .occ-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-4)}
@@ -693,7 +698,7 @@ html{scroll-behavior:smooth}
 .rom-rad--tekst{grid-template-columns:1fr;max-width:62ch}
 @media (max-width:900px){
   .grid-2--flip>.photo{order:0}
-  .grid-2{grid-template-columns:1fr;gap:var(--space-6)}
+  .grid-2{grid-template-columns:minmax(0,1fr);gap:var(--space-6)}
   .menu-layout{grid-template-columns:1fr}
   .gallery-grid{grid-template-columns:repeat(2,1fr)}
   .booking-grid{grid-template-columns:1fr}
@@ -701,6 +706,7 @@ html{scroll-behavior:smooth}
   .menu-aside{position:static}
   .site-nav{display:none}
   .venue-trio{grid-template-columns:1fr;gap:var(--space-6)}
+  .venue-panel .photo{aspect-ratio:4/3}
   .form-grid-3{grid-template-columns:1fr}
   .hours dt,.hours dd{font-size:18px}
   .timer{font-size:15px}
@@ -710,14 +716,34 @@ html{scroll-behavior:smooth}
   .form-grid-2{grid-template-columns:1fr}
   .site-header__inner{gap:var(--space-4);padding:12px var(--gutter)}
   .site-header__logo img{height:22px}
-  /* Setter både variabelen og paddingen. Variabelen, så regelen som gir
-     flush-top luften tilbake under et farget felt havner på 64 og ikke 96.
-     Paddingen, fordi den har stått her og nøytralisert flush-top på smal
-     skjerm – der har seksjonene alltid hatt luft, og det skal de fortsatt ha. */
-  .section{--section-y:var(--space-8);padding-block:var(--section-y)}
-  .hero-dark__content{min-height:440px}
-  .menu-item__row h3{font-size:22px}
-  .menu-item__price{font-size:var(--type-price)}
+  /* Bare variabelen. Paddingen kommer fra grunnregelen, så flush-top står på 0 her også, som på iPad og
+     desktop: én seksjonsluft (64) mellom to like seksjoner, ikke 128 (mobilgjennomgangen 04.12.2026).
+     Under et farget felt gir regelen øverst luften tilbake. */
+  .section{--section-y:var(--space-8)}
+  .hero-dark__content{min-height:440px;padding-top:var(--space-7)}
+  .menu-item__row h3{font-size:22px;line-height:1.1}
+  .menu-item__price{font-size:var(--type-price);line-height:1}
+  /* Mobilgjennomgangen 04.12.2026: knappene i toppen fyller raden, brødteksten er litt mindre enn på desktop */
+  .hero-home__cta,.hero-ctas{width:100%}
+  .hero-home__cta>.btn,.hero-ctas>.btn{flex:1 1 auto;padding-inline:var(--space-4)}
+  :root{--type-body-lg:17px}
+  .hero-dark .hero-sub{font-size:var(--type-body);line-height:1.5}
+  .card--pad-lg{padding:var(--space-5)}
+  .upgrade-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px var(--space-3);align-items:baseline}
+  .upgrade-row__glyph{grid-column:1;grid-row:1}
+  .upgrade-row__body{grid-column:2;grid-row:1}
+  .upgrade-row__delta{grid-column:3;grid-row:1}
+  .upgrade-row__tags{grid-column:2/-1;grid-row:2;flex-wrap:wrap}
+  .nav-stack .section-nav a{padding:11px 0}
+  /* Kontaktkortet på restaurantsidene: lenkene i flukt med overskriften */
+  .card .stack-2>.btn--ghost.btn--block{justify-content:flex-start;padding-inline:0}
+  .post,#main>.wrap{--section-y:var(--space-8)}
+}
+/* Fotostripen på landingssidene: antall kolonner fra generatoren, to på mobil (ett stort bilde øverst når antallet er oddetall) */
+.gallery-grid--lp{grid-template-columns:repeat(var(--kol,3),1fr)}
+@media (max-width:640px){
+  .gallery-grid--lp{grid-template-columns:1fr 1fr}
+  .gallery-grid--lp>:first-child:nth-last-child(odd){grid-column:1/-1;aspect-ratio:3/2 !important}
 }
 
 /* ---------- SEO/AEO-tillegg 16.09.2026: hopp-lenke, brødsmuler, FAQ, footer-NAP, hero-undertekst, booking-ramme ---------- */
@@ -756,7 +782,10 @@ html{scroll-behavior:smooth}
 .bk-online__intro{color:var(--text-muted)}
 #venue-switch a{border:0;text-align:center;text-decoration:none}
 .modal__title{margin:0;font-family:var(--font-display);font-weight:400;line-height:var(--leading-display);letter-spacing:var(--tracking-display);text-transform:uppercase;color:var(--text-strong)}
-@media (max-width:760px){.site-footer__venues{grid-template-columns:1fr;gap:var(--space-5)}.bk-frame iframe{height:560px}}
+@media (max-width:760px){.site-footer__venues{grid-template-columns:1fr;gap:var(--space-5)}.bk-frame iframe{height:560px}
+  .site-footer__row a,.site-footer__row .link-btn{padding-block:6px}}
+/* Skillestrekene i bunnlinjen havner først på linjen når raden brytes, så de tas bort når den ikke får plass på én linje */
+@media (max-width:1100px){.site-footer__row .pipe{display:none}.site-footer__row{gap:var(--space-3) var(--space-5)}}
 .hero-dark .hero-sub{text-shadow:0 1px 12px rgba(0,0,0,.45)}
 .hero-dark .btn--ghost{color:var(--paper-50);border-color:rgba(255,255,255,.45)}
 .hero-dark .btn--ghost:hover{background:rgba(255,255,255,.12);color:var(--paper-50)}
@@ -791,6 +820,7 @@ html{scroll-behavior:smooth}
 .post__body h2{margin-top:var(--space-7)}.post__body h3{margin-top:var(--space-6)}
 .post__body ul,.post__body ol{margin:var(--space-4) 0 0 1.2em;font-size:var(--type-body-lg)}
 .post__body li+li{margin-top:6px}
+@media (max-width:640px){.post__body ul,.post__body ol{margin-left:0;padding-left:1.2em}}
 .post__body a{color:var(--text-strong)}
 .post__body .pullquote{margin:var(--space-6) 0;padding-left:var(--space-5);border-left:3px solid var(--text-accent);font-size:var(--type-display-4);font-family:var(--font-display);text-transform:uppercase;line-height:var(--leading-display)}
 .photo--inline{margin-top:var(--space-6);aspect-ratio:3/2}
@@ -866,7 +896,7 @@ html{scroll-behavior:smooth}
   transition:border-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out)}
 @media (hover:hover) and (pointer:fine){
   .kort:hover{border-color:var(--line-strong);box-shadow:var(--shadow-2);transform:translateY(-2px)}
-  .kort:hover .kort__lenke::after{transform:translateX(3px)}
+  .kort:hover .kort__lenke::after{left:3px}
 }
 .kort__bilde{margin:0;aspect-ratio:4/3;overflow:hidden;background:var(--surface-inset);position:relative}
 .kort__bilde img{width:100%;height:100%;object-fit:cover;display:block}
@@ -888,7 +918,7 @@ html{scroll-behavior:smooth}
 .kort__sub{font-size:var(--type-body-sm);color:var(--text-muted);line-height:1.5;flex:1}
 .kort__lenke{font-family:var(--font-cond);font-weight:700;text-transform:uppercase;
   letter-spacing:var(--tracking-label);font-size:12px;color:var(--text-accent);margin-top:auto}
-.kort__lenke::after{content:" \2192";display:inline-block;transition:transform var(--dur-fast) var(--ease-out)}
+.kort__lenke::after{content:"\2192";margin-left:.2em;letter-spacing:0;position:relative;left:0;transition:left var(--dur-fast) var(--ease-out)}
 
 .kar__styring{display:flex;align-items:center;justify-content:center;gap:var(--space-4);margin-top:var(--space-5)}
 /* Pilene står på hver side, midt på bildene (Viktor 23.11.2026). site.js setter --kar-pil-y til halve
@@ -922,7 +952,7 @@ html{scroll-behavior:smooth}
 .kar__prikk[aria-current="true"]::after{background:var(--line-accent);transform:scale(1.4)}
 
 @media (max-width:719px){
-  .kar__spor{grid-auto-columns:minmax(240px,78%);gap:var(--space-4)}
+  .kar__spor{grid-auto-columns:minmax(240px,78%);gap:var(--space-4);margin-inline:calc(-1*var(--gutter));padding-inline:var(--gutter);scroll-padding-inline:var(--gutter)}
   .kar__pil{width:42px;height:42px}
   .kar__pil--forrige{left:-10px}
   .kar__pil--neste{right:-10px}
@@ -957,6 +987,17 @@ html{scroll-behavior:smooth}
 .cta-band__inner .sec-head{margin-bottom:var(--space-5)}
 /* Knapperad under et bånd eller en seksjon. Brytes til egen linje på mobil. */
 .band-cta{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-6)}
+/* Knapperad i teksten. På mobil får hver knapp sin egen linje, og tekstlenkene står i flukt med teksten. */
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+@media (max-width:719px){
+  .cta-row{gap:var(--space-3) var(--space-5)}
+  .cta-row>.btn:not(.btn--ghost),.meny-pdf__knapper>.btn{flex:1 1 100%}
+  /* Tekstlenkene kommer etter knappene og ser ut som lenker */
+  .cta-row>.btn--ghost{padding-inline:0;order:1;color:var(--text-strong);text-decoration:underline;text-decoration-color:var(--line-accent);text-underline-offset:6px}
+  /* <button> har line-height «normal», <a> arver --leading-body. Samme høyde som i .band-cta. */
+  .cta-row>.btn{line-height:1.2}
+  .lp-film__knapper>.btn{flex:1 1 100%}
+}
 /* Bilde og tekst side om side – gavekortseksjonen. */
 .sidestilt{gap:var(--space-8);align-items:center}
 .sidestilt__bilde{margin:0}
@@ -1044,7 +1085,7 @@ html{scroll-behavior:smooth}
   .dognet__knapp{column-gap:var(--space-2);padding-bottom:var(--space-3)}
   .dognet__nr{font-size:28px}
   .dognet__navn{font-size:15px;white-space:nowrap}
-  .dognet__tid{font-size:11px;letter-spacing:.06em}
+  .dognet__tid{font-size:12px;letter-spacing:.08em}
 }
 
 /* Lenkene under overskriften i toppen */
@@ -1063,6 +1104,7 @@ html{scroll-behavior:smooth}
 .matbaand__tall{font-family:var(--font-display);font-size:clamp(18px,1.8vw,24px);line-height:1.1;text-transform:uppercase;color:var(--text-strong)}
 .matrad{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-7);align-items:center;margin-top:var(--space-8)}
 .matrad:nth-child(even) .matrad__bilde{order:2}
+.matrad:first-child{margin-top:0}
 .matrad__bilde{margin:0;aspect-ratio:4/3;overflow:hidden}
 .matrad__bilde img{display:block;width:100%;height:100%;object-fit:cover}
 .matrad__tekst p{margin:var(--space-3) 0 var(--space-3)}
@@ -1070,8 +1112,17 @@ html{scroll-behavior:smooth}
   .matbaand,.matrad{grid-template-columns:1fr;gap:var(--space-5)}
   .matrad:nth-child(even) .matrad__bilde{order:0}
 }
-/* Lange enkeltord i stor overskrift («Selskapsmenyer») skal ikke gå ut av skjermen på telefon. */
-@media (max-width:719px){.display-1--lang{font-size:clamp(34px,10.5vw,56px)}}
+/* Store overskrifter på telefon (mobilgjennomgangen 04.12.2026). Tokenet, ikke klassen, fordi menysidene, bloggen og
+   take-away setter font-size inline fra tokenet. Lange enkeltord («Selskapsmenyer») får egen, mindre størrelse. */
+/* «HANDCRAFTED» i toppen gikk utenfor margen på 360 px */
+@media (max-width:400px){:root{--type-hero:clamp(40px,13.4vw,52px)}}
+@media (max-width:719px){
+  :root{--type-display-1:clamp(40px,13vw,64px);--type-display-2:clamp(32px,10vw,46px)}
+  h1,h2{overflow-wrap:break-word}
+  /* Jevne linjer i overskrifter og FAQ-spørsmål («KVERNERIET / I MEDIA», ikke «KVERNERIET I / MEDIA») */
+  h1,h2,.faq__q{text-wrap:balance}
+  .display-1--lang{font-size:clamp(34px,10.5vw,56px)}
+}
 /* Om oss (/om/): kapitlene med bilde ved siden av teksten (Viktor 02.12.2026). Bildet blir stående mens man leser. */
 .om-kap__tekst{max-width:62ch}
 .om-kap__tekst p{white-space:pre-line}
@@ -1079,3 +1130,5 @@ html{scroll-behavior:smooth}
 .om-kap__bilde{aspect-ratio:4/5;position:sticky;top:calc(var(--stick-top,72px) + 24px)}
 @media (max-width:900px){.om-kap__bilde{position:relative;top:auto;aspect-ratio:4/3}}
 .om-topp .lede{max-width:62ch}
+.ta-cta{margin-top:var(--space-9)}
+@media (max-width:640px){.ta-cta{margin-top:var(--space-8)}}

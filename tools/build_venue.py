@@ -118,7 +118,7 @@ def bar_section(v):
         </header>
         <p class="lede" style="margin-top:var(--space-5)" data-i18n="{s}.bar1">{e(b['p1'][0])}</p>
         <p style="margin-top:var(--space-4)" data-i18n="{s}.bar2">{e(G._D['no'][f'{s}.bar2'])}</p>
-        <div style="margin-top:var(--space-6);display:flex;gap:10px;flex-wrap:wrap">
+        <div class="cta-row" style="margin-top:var(--space-6)">
           {pdf_lenke(v['menuPdf'].get('drinks'), 'btn btn--outline btn--md', 'practical.drinks', 'Drikkemeny (PDF)', f'pdf:drikke:bar:{s}')}
           <a class="btn btn--ghost btn--md" href="/cocktails/" data-i18n="v.barCta">Mer om baren</a>
           <a class="btn btn--ghost btn--md" href="/late-night/" data-i18n="lp.late">Late night</a>
@@ -176,7 +176,7 @@ def page(v):
       <h1 class="hero-title" style="margin-top:var(--space-3);max-width:14ch">{e(v['fullName'])}</h1>
       <p class="hero-sub" data-i18n="{s}.heroSub">{e(c['heroSub'][0])}</p>
       <p class="kv-eyebrow hero-slogan" data-i18n="{s}.slogan">{e(c['slogan'][0])}</p>
-      <div style="display:flex;gap:12px;margin-top:var(--space-6);flex-wrap:wrap">
+      <div class="hero-ctas" style="display:flex;gap:12px;margin-top:var(--space-6);flex-wrap:wrap">
         <a class="btn btn--primary btn--lg" href="#booking" data-book-open data-book-venue="{s}" data-track="cta:book:{s}" data-i18n="act.book">Book bord</a>
         <a class="btn btn--paper btn--lg" href="{kv.url(s + '-menu')}" data-i18n="act.seeMenu">Se menyen</a>
         <button class="btn btn--ghost btn--lg" type="button" data-order-open data-track="cta:takeaway:{s}" data-i18n="act.order">Bestill take-away</button>
@@ -196,7 +196,7 @@ def page(v):
         </header>
         <p class="lede" style="margin-top:var(--space-5)" data-i18n="{s}.about1">{e(c['about'][0][0])}</p>
         <p style="margin-top:var(--space-4)" data-i18n="{s}.about2">{e(c['about'][1][0])}</p>
-        <div style="margin-top:var(--space-6);display:flex;gap:10px;flex-wrap:wrap">
+        <div class="cta-row" style="margin-top:var(--space-6)">
           <a class="btn btn--outline btn--md" href="{kv.url(s + '-menu')}" data-i18n="v.menuCta">Se hele menyen</a>
           {pdf_lenke(v['menuPdf'].get('drinks'), 'btn btn--outline btn--md', 'practical.drinks', 'Drikkemeny (PDF)', f'pdf:drikke:{s}')}
           <a class="btn btn--ghost btn--md" href="/lunsj/" data-i18n="lp.lunch">Lunsj</a>

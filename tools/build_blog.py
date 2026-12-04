@@ -87,9 +87,9 @@ def index_page():
       <div>
         <header class="sec-head"><div class="sec-head__rule"></div><h2 class="display-3" data-i18n="blog.ctaTitle">Sulten etter å ha lest?</h2></header>
         <p class="lede" style="margin-top:var(--space-4)" data-i18n="blog.ctaBody">Book bord på Majorstua, Solli plass eller i Tønsberg, eller bestill take-away og hent selv.</p>
-        <div style="margin-top:var(--space-5);display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn--primary btn--md" href="/majorstua/#booking" data-book-open data-i18n="act.book">Book bord</a><a class="btn btn--outline btn--md" href="/takeaway/" data-order-open data-i18n="act.order">Bestill take-away</a></div>
+        <div class="cta-row" style="margin-top:var(--space-5)"><a class="btn btn--primary btn--md" href="/majorstua/#booking" data-book-open data-i18n="act.book">Book bord</a><a class="btn btn--outline btn--md" href="/takeaway/" data-order-open data-i18n="act.order">Bestill take-away</a></div>
       </div>
-      <div><div class="kv-eyebrow" style="margin-bottom:var(--space-3)" data-i18n="home.restTitle">Restaurantene</div><div style="display:flex;gap:10px;flex-wrap:wrap">{venues}<a class="btn btn--ghost btn--md" href="/meny/" data-i18n="act.seeMenu">Se menyen</a></div></div>
+      <div><div class="kv-eyebrow" style="margin-bottom:var(--space-3)" data-i18n="home.restTitle">Restaurantene</div><div class="cta-row">{venues}<a class="btn btn--ghost btn--md" href="/meny/" data-i18n="act.seeMenu">Se menyen</a></div></div>
     </div>
   </section>
 </main>

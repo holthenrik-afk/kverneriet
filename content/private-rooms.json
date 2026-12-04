@@ -14,7 +14,10 @@
    "_key": "majorstua",
    "hotspot": null,
    "photo": null,
-   "plasser": null,
+   "plasser": {
+    "_type": "localizedString",
+    "no": "Intill 18 gjester"
+   },
    "restaurant": "majorstua",
    "text": null,
    "title": {
@@ -32,7 +35,10 @@
     "url": "https://cdn.sanity.io/images/u0hod2sg/production/bcdd83ed69f46f95009acca48bb2d67652352497-7008x4672.jpg",
     "w": 7008
    },
-   "plasser": null,
+   "plasser": {
+    "_type": "localizedString",
+    "no": "Intill 16 gjester"
+   },
    "restaurant": "solli",
    "text": null,
    "title": {
@@ -50,7 +56,10 @@
     "url": "https://cdn.sanity.io/images/u0hod2sg/production/58f059709d07c9df54cfd07d36bac203774b1686-2400x1600.jpg",
     "w": 2400
    },
-   "plasser": null,
+   "plasser": {
+    "_type": "localizedString",
+    "no": "Inntil 20 gjester"
+   },
    "restaurant": "tonsberg",
    "text": null,
    "title": {

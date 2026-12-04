@@ -134,7 +134,7 @@ def page(p):
         cells = ''.join(f'<figure class="photo" style="aspect-ratio:{g[2] if len(g) > 2 else "1/1"}"><img data-bilde="side.{p["slug"]}.galleri.{i}" src="{g[0]}" alt="{e(g[1])}" loading="lazy"></figure>' for i, g in enumerate(p['gallery'], 1))
         gallery = f'''
   <section class="section section--flush-top">
-    <div class="wrap"><div class="gallery-grid" style="grid-template-columns:repeat({len(p['gallery'])},1fr)">{cells}</div></div>
+    <div class="wrap"><div class="gallery-grid gallery-grid--lp" style="--kol:{len(p['gallery'])}">{cells}</div></div>
   </section>'''
     # Åpningstidene kommer foran bildene. Galleri-blokken over setter gallery på nytt, så linjen må stå etter den.
     if p.get('hours'): gallery = hours_section() + gallery
@@ -197,7 +197,7 @@ def page(p):
       <span class="kv-eyebrow">{e(p['eyebrow'])}</span>
       <h1 class="hero-title" style="margin-top:var(--space-3);max-width:16ch">{e(p['h1'])}</h1>
       <p class="hero-sub">{e(p['sub'])}</p>
-      <div style="display:flex;gap:12px;margin-top:var(--space-6);flex-wrap:wrap">
+      <div class="hero-ctas" style="display:flex;gap:12px;margin-top:var(--space-6);flex-wrap:wrap">
         {cta_primary}
         <a class="btn btn--paper btn--lg" href="{'/packages/' if slug == 'julebord' else '/meny/'}"{' data-track="lp:julebord:packages"' if slug == 'julebord' else ''} data-i18n="act.seeMenu">Se menyen</a>
       </div>
@@ -215,7 +215,7 @@ def page(p):
           <h2 class="display-2">{e(p['h2'])}</h2>
         </header>
         {''.join(f'<p class="lede" style="margin-top:var(--space-5)">{t}</p>' for t in p['body'])}
-        <div style="margin-top:var(--space-6);display:flex;gap:12px;flex-wrap:wrap">
+        <div class="cta-row" style="margin-top:var(--space-6)">
           {cta_primary.replace('btn--lg', 'btn--md')}
           {cta_secondary}
         </div>

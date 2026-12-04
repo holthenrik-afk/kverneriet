@@ -366,14 +366,20 @@
     root._kv=api;
     if(venueSeg)venueSeg.addEventListener('click',function(e){var b=e.target.closest('[data-bvenue]');if(b)api.setVenue(b.getAttribute('data-bvenue'));});
     if(modeSeg)modeSeg.addEventListener('click',function(e){var b=e.target.closest('[data-mode]');if(b)api.setMode(b.getAttribute('data-mode'));});
+    // Antall gjester skrives som tall (Henrik 04.12.2026): totalt 1–999, under 18 år 0–999 og ikke flere enn totalt.
+    // Meldingen settes mens man skriver, ellers viser nettleseren sin egen generelle melding for pattern først.
+    function antall(form){
+      var gj=form.querySelector('[name="guests"]'),u18=form.querySelector('[name="kids"]');
+      if(gj)gj.setCustomValidity(gj.value&&!/^[1-9]\d{0,2}$/.test(gj.value)?(t('f.guestsRange')||'Skriv et tall fra 1 til 999.'):'');
+      if(u18)u18.setCustomValidity(u18.value&&!/^(0|[1-9]\d{0,2})$/.test(u18.value)?(t('f.kidsRange')||'Skriv et tall fra 0 til 999.'):(gj&&gj.value&&parseInt(u18.value,10)>parseInt(gj.value,10)?(t('f.under18TooMany')||'Kan ikke være flere enn totalt antall gjester.'):''));
+    }
     function wire(form){
       if(!form)return;
       form.addEventListener('submit',function(e){
         e.preventDefault();
         var tidl=form.querySelector('[name="earliest"]'),sen=form.querySelector('[name="latest"]');
         if(tidl&&sen){sen.setCustomValidity(tidl.value&&sen.value&&sen.value<tidl.value?(t('f.latestBeforeEarliest')||'Seneste start kan ikke være før tidligste start.'):'');}
-        var gj=form.querySelector('[name="guests"]'),u18=form.querySelector('[name="kids"]');
-        if(gj&&u18){u18.setCustomValidity(parseInt(u18.value,10)>parseInt(gj.value,10)?(t('f.under18TooMany')||'Kan ikke være flere enn totalt antall gjester.'):'');}
+        antall(form);
         if(!form.reportValidity())return;
         var btn=form.querySelector('button[type="submit"]');
         if(btn){btn.disabled=true;btn.textContent=t('f.sending')||'…';}
@@ -418,7 +424,9 @@
       });
     }
     wire(large);
-    if(large)large.addEventListener('change',function(e){if(e.target.name==='earliest'||e.target.name==='latest'){var s=large.querySelector('[name="latest"]');if(s)s.setCustomValidity('');}if(e.target.name==='guests'||e.target.name==='kids'){var k=large.querySelector('[name="kids"]');if(k)k.setCustomValidity('');}});
+    // Bare sifre, høyst tre og uten nuller foran, også når noe limes inn
+    if(large)large.addEventListener('input',function(e){var n=e.target.name;if(n!=='guests'&&n!=='kids')return;var el=e.target,ren=el.value.replace(/\D/g,'').replace(/^0+(?=\d)/,'').slice(0,3);if(ren!==el.value)el.value=ren;antall(large);});
+    if(large)large.addEventListener('change',function(e){if(e.target.name==='earliest'||e.target.name==='latest'){var s=large.querySelector('[name="latest"]');if(s)s.setCustomValidity('');}});
     var today=new Date();var iso=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
     Array.prototype.forEach.call(root.querySelectorAll('input[type="date"]'),function(i){i.setAttribute('min',iso);if(!i.value)i.value=iso;});
     var again=root.querySelector('.bk-again');

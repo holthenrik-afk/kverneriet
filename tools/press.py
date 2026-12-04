@@ -11,8 +11,11 @@ def e(s): return H.escape(s, quote=True)
 
 def dice(n=6, source='Dagbladet', size=''):
     """Dagbladets ikoniske røde terning (assets/press/dagbladet-terning.svg) med tallet ved siden."""
-    return (f'<span class="terning{(" "+size) if size else ""}">'
-            f'<img class="terning__die" src="/assets/press/dagbladet-terning.png" alt="Terningkast {n} fra {source}" width="256" height="192">'
+    # Dagbladet har sin egen røde terning. Andre (f.eks. Finansavisen) får den nøytrale, som i media.py.
+    dagbladet = source == 'Dagbladet'
+    src = '/assets/press/dagbladet-terning.png' if dagbladet else f'/assets/press/terning-{n}.svg'
+    return (f'<span class="terning{"" if dagbladet else " terning--generic"}{(" "+size) if size else ""}">'
+            f'<img class="terning__die" src="{src}" alt="Terningkast {n} fra {source}"{' width="256" height="192"' if dagbladet else ' width="120" height="124"'}>'
             f'<span class="terning__label" aria-hidden="true">{n}<span class="terning__of">/6</span></span></span>')
 
 def logo(name):

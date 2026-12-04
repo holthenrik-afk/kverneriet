@@ -74,8 +74,8 @@ def venue_menu_page(v):
     slug = v['slug']; vv = kv.venue(slug); p = pages.PAGES[slug + '-menu']; m = v['menu']
     G.add('menu.eyebrow', 'Én meny per restaurant', 'One menu per restaurant')
     G.add(f'menu.h1.{slug}', f'Menyen – Kverneriet {v["name"]}', f'The menu – Kverneriet {v["name"]}')
-    G.add(f'menu.intro.{slug}', f'Hele menyen på Kverneriet {v["name"]} med priser i kroner og allergener per rett. Burgerne har 150 g patty av kjøtt vi kverner selv og serveres medium pluss; friesene er trippelkokte og naturlig glutenfrie. Rettene står på engelsk, som på menyen i restauranten.',
-          f'The full menu at Kverneriet {v["name"]} with prices in NOK and allergens per dish. Burgers come with a 150 g patty of beef we grind ourselves, cooked medium plus; the fries are triple-cooked and naturally gluten-free.')
+    G.add(f'menu.intro.{slug}', f'Hele menyen på Kverneriet {v["name"]} med priser i kroner og allergener per rett. Burgerne har 150\u00a0g patty av kjøtt vi kverner selv og serveres medium pluss; friesene er trippelkokte og naturlig glutenfrie. Rettene står på engelsk, som på menyen i restauranten.',
+          f'The full menu at Kverneriet {v["name"]} with prices in NOK and allergens per dish. Burgers come with a 150\u00a0g patty of beef we grind ourselves, cooked medium plus; the fries are triple-cooked and naturally gluten-free.')
     G.add('menu.drinksPdf', 'Drikkemeny (PDF)', 'Drinks menu (PDF)'); G.add('menu.back', 'Tilbake til', 'Back to')
     nav = ''.join(f'<li><a href="#{e(s["id"])}">{e(s["label"])}</a></li>' for s in m['sections'])
     content = ''.join(section_html(s, m.get('kidsPdf')) for s in m['sections'])
@@ -165,8 +165,8 @@ def pdf_section():
 def hub_page():
     p = pages.PAGES['meny']
     G.add('menu.hub.h1', 'Menyene våre', 'Our menus')
-    G.add('menu.hub.intro', 'Hver restaurant har sin egen meny, men grunnlaget er det samme: burgere med 150 g patty av kjøtt vi kverner selv, ferske brød, trippelkokte fries som tar tre dager, hot wings, salater, soft serve på Jersey-melk og milkshakes. Velg restaurant for hele menyen med priser og allergener.',
-          'Each restaurant has its own menu, built on the same foundation: burgers with a 150 g patty of beef we grind ourselves, fresh buns, triple-cooked fries that take three days, hot wings, salads, Jersey-milk soft serve and milkshakes. Pick a restaurant for the full menu with prices and allergens.')
+    G.add('menu.hub.intro', 'Hver restaurant har sin egen meny, men grunnlaget er det samme: burgere med 150\u00a0g patty av kjøtt vi kverner selv, ferske brød, trippelkokte fries som tar tre dager, hot wings, salater, soft serve på Jersey-melk og milkshakes. Velg restaurant for hele menyen med priser og allergener.',
+          'Each restaurant has its own menu, built on the same foundation: burgers with a 150\u00a0g patty of beef we grind ourselves, fresh buns, triple-cooked fries that take three days, hot wings, salads, Jersey-milk soft serve and milkshakes. Pick a restaurant for the full menu with prices and allergens.')
     G.add('menu.hub.cta', 'Se menyen', 'See the menu'); G.add('menu.hub.dishes', 'retter', 'dishes')
     cards = ''
     for v in C['venues']:

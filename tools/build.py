@@ -172,19 +172,19 @@ def locations_section():
 
 TRIO_HTML = """      <div class="venue-trio" style="margin-top:var(--space-7)">
         <a class="venue-panel" href="/majorstua/">
-          <figure class="photo" style="aspect-ratio:3/4"><img data-bilde="forside.sted.majorstua" alt="Blå bar og grønne fløyelsbenker på Kverneriet Majorstua" loading="lazy" src="/assets/img/trio-majorstua.jpg"></figure>
+          <figure class="photo"><img data-bilde="forside.sted.majorstua" alt="Blå bar og grønne fløyelsbenker på Kverneriet Majorstua" loading="lazy" src="/assets/img/trio-majorstua.jpg"></figure>
           <h3 class="display-3">Majorstua</h3>
           <span class="kv-eyebrow"><span class="glyph" aria-hidden="true">⋮</span> <span data-i18n="home.card.majorstua">Kirkeveien 64B, Oslo · Burger, bar og nabolagsstemning</span></span>
           <span class="venue-panel__cta" data-i18n="act.explore">Utforsk</span>
         </a>
         <a class="venue-panel" href="/solli/">
-          <figure class="photo" style="aspect-ratio:3/4"><img data-bilde="forside.sted.solli" alt="Spisesalen på Kverneriet Solli" loading="lazy" src="/assets/img/trio-solli.jpg"></figure>
+          <figure class="photo"><img data-bilde="forside.sted.solli" alt="Spisesalen på Kverneriet Solli" loading="lazy" src="/assets/img/trio-solli.jpg"></figure>
           <h3 class="display-3">Solli</h3>
           <span class="kv-eyebrow"><span class="glyph" aria-hidden="true">⋮</span> <span data-i18n="home.card.solli">Henrik Ibsens gate 100, Oslo · Fra lunsj til cocktails</span></span>
           <span class="venue-panel__cta" data-i18n="act.explore">Utforsk</span>
         </a>
         <a class="venue-panel" href="/tonsberg/">
-          <figure class="photo" style="aspect-ratio:3/4"><img data-bilde="forside.sted.tonsberg" alt="Bryggeterrassen til Kverneriet Tønsberg med kanalen bak" loading="lazy" src="/assets/img/trio-tonsberg.jpg"></figure>
+          <figure class="photo"><img data-bilde="forside.sted.tonsberg" alt="Bryggeterrassen til Kverneriet Tønsberg med kanalen bak" loading="lazy" src="/assets/img/trio-tonsberg.jpg"></figure>
           <h3 class="display-3">T&oslash;nsberg</h3>
           <span class="kv-eyebrow"><span class="glyph" aria-hidden="true">⋮</span> <span data-i18n="home.card.tonsberg">Rambergveien 15, Tønsberg · Der det hele startet</span></span>
           <span class="venue-panel__cta" data-i18n="act.explore">Utforsk</span>

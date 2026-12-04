@@ -95,7 +95,7 @@ def special_hours_block(v):
         if h.get('closed'):
             tid = '<td data-i18n="hours.closed">Stengt</td>'
         else:
-            bar = (f', <span data-i18n="hours.barUntil">baren til</span> {kv.hhmm(h["barCloses"])}' if h.get('barCloses') else '')
+            bar = (f', <span data-i18n="hours.barUntil">baren til</span>&nbsp;{kv.hhmm(h["barCloses"])}' if h.get('barCloses') else '')
             tid = f'<td><span data-i18n="hours.kitchen">Kjøkkenet</span> {kv.hhmm(h["opens"])}–{kv.hhmm(h["closes"])}{bar}</td>'
         rows += f'<tr><th scope="row" data-i18n="{key}">{kv.esc(no)}</th>{tid}</tr>'
     return (f'<div class="timer-avvik"><p class="timer-avvik__tittel" id="avvik-{v["slug"]}" data-i18n="{tk}">{kv.esc(G._D["no"][tk])}</p>'
