@@ -63,15 +63,17 @@
   var VENUE_RE=/^(majorstua|solli|tonsberg)$/;
   function ga(name,params){if(typeof window.gtag==='function')window.gtag('event',name,params);meta(name,params);}
   /* De samme hendelsene går til Meta-pikselen. fbq finnes bare når gjesten har sagt ja til
-     informasjonskapsler. Schedule, Lead og Contact er Metas standardhendelser, resten er egne.
-     BookingStarted sendes én gang per side. */
+     informasjonskapsler. Schedule, Lead, Contact og InitiateCheckout er Metas standardhendelser, resten er egne.
+     BookingStarted og InitiateCheckout sendes én gang per side. InitiateCheckout er at gjesten har kommet til
+     skjemaet med navn og telefon i Zenchef, og kan brukes som optimaliseringsmål i Meta. */
   var META={booking_created:'Schedule',group_request:'Lead',click_call:'Contact',open_booking:'OpenBooking',
     open_group_booking:'OpenGroupBooking',zc_choose_pax:'BookingStarted',zc_choose_date:'BookingStarted',
-    zc_choose_slot:'BookingSlotChosen',click_takeaway:'TakeawayClick',click_giftcard:'GiftcardClick'};
-  var META_STD={Schedule:1,Lead:1,Contact:1},metaOnce={};
+    zc_choose_slot:'BookingSlotChosen',zc_click_order:'BookingOrderClick',zc_choose_offer:'BookingOfferChosen',
+    zc_begin_checkout:'InitiateCheckout',click_takeaway:'TakeawayClick',click_giftcard:'GiftcardClick'};
+  var META_STD={Schedule:1,Lead:1,Contact:1,InitiateCheckout:1},META_ONCE={BookingStarted:1,InitiateCheckout:1},metaOnce={};
   function meta(name,params){
     var ev=META[name];if(!ev||typeof window.fbq!=='function')return;
-    if(ev==='BookingStarted'){if(metaOnce[ev])return;metaOnce[ev]=1;}
+    if(META_ONCE[ev]){if(metaOnce[ev])return;metaOnce[ev]=1;}
     var d={content_name:(params&&params.kv_venue)||pageVenue()};
     if(params&&params.guests!=null)d.num_guests=params.guests;
     window.fbq(META_STD[ev]?'track':'trackCustom',ev,d);
@@ -106,11 +108,14 @@
   },true);
 
   /* Zenchef-rammen i bookingen sender hendelser til siden med postMessage (zcf-bookings-*). De
-     sendes videre til GA4 med rene navn. booking_created er hovedmålet og arver kilden (UTM, gclid)
+     sendes videre til GA4 med rene navn. view_item_list er klikk på «Bestille», add_to_cart er valgt
+     opplevelse (for eksempel Quick Gourmet) og begin_checkout er skjemaet med kontaktinfo (testet 05.12.2026). booking_created er hovedmålet og arver kilden (UTM, gclid)
      fra besøket. Bare antall gjester, dato og tid følger med, aldri noe om gjesten. */
   var ZC_EVENTS={'zcf-bookings-booking_created':'booking_created','zcf-bookings-choose_pax':'zc_choose_pax',
     'zcf-bookings-choose_date':'zc_choose_date','zcf-bookings-choose_slot':'zc_choose_slot',
-    'zcf-bookings-choose_room':'zc_choose_room','zcf-bookings-open_calendar':'zc_open_calendar'};
+    'zcf-bookings-choose_room':'zc_choose_room','zcf-bookings-open_calendar':'zc_open_calendar',
+    'zcf-bookings-view_item_list':'zc_click_order','zcf-bookings-add_to_cart':'zc_choose_offer',
+    'zcf-bookings-begin_checkout':'zc_begin_checkout'};
   var ZC_FIELDS={pax:'guests',nb_guests:'guests',date:'zc_date',day:'zc_date',time:'zc_time',slot:'zc_time'};
   window.addEventListener('message',function(e){
     if(e.origin!=='https://bookings.zenchef.com'||!e.data||typeof e.data!=='object')return;
