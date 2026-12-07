@@ -321,6 +321,30 @@
     var sent=root.querySelector('.bk-sent');
     var frame=root.querySelector('.bk-frame');
     var zcLink=root.querySelector('.bk-zenchef-link');
+    // Feltene for navn, telefon og e-post settes først inn når gjesten åpner «Større grupper». Ellers
+    // tilbyr nettleseren inne i Instagram og Facebook å fylle dem ut så fort siden lastes, med teksten
+    // «Hjelp oss med å ta kontakt ved å dele informasjonen din» (Henrik 07.12.2026).
+    var kontakt=[];
+    if(large){
+      var nf=large.querySelector('[name="name"]'),ef=large.querySelector('[name="email"]');
+      [nf&&nf.closest('.form-grid-2'),ef&&ef.closest('.field')].forEach(function(blokk){
+        if(!blokk||!blokk.parentNode)return;
+        var plass=document.createComment('kontaktfelt');
+        blokk.parentNode.replaceChild(plass,blokk);
+        kontakt.push({plass:plass,blokk:blokk});
+      });
+    }
+    function visKontakt(){
+      kontakt.forEach(function(k){
+        if(!k.plass.parentNode)return;
+        k.plass.parentNode.replaceChild(k.blokk,k.plass);
+        Array.prototype.forEach.call(k.blokk.querySelectorAll('[data-i18n],[data-i18n-title]'),function(x){
+          var s=x.getAttribute('data-i18n')&&t(x.getAttribute('data-i18n'));if(s)x.textContent=s;
+          var st=x.getAttribute('data-i18n-title')&&t(x.getAttribute('data-i18n-title'));if(st)x.setAttribute('title',st);
+        });
+      });
+      kontakt=[];
+    }
     function zenchefUrl(slug){return root.getAttribute('data-zenchef-'+slug)||'';}
     function loadFrame(){
       if(!frame||online.hidden||root.offsetParent===null)return;
@@ -357,6 +381,7 @@
         if(modeSeg)Array.prototype.forEach.call(modeSeg.querySelectorAll('button'),function(b){var on=b.getAttribute('data-mode')===mode;b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',on?'true':'false');});
         if(online)online.hidden=mode!=='online';
         if(large)large.hidden=mode!=='large';
+        if(mode==='large')visKontakt();
         if(large&&mode==='large'&&!large.getAttribute('data-t0'))large.setAttribute('data-t0',String(Date.now()));
         if(sent)sent.hidden=true;
         loadFrame();
