@@ -11,22 +11,6 @@
  },
  "rooms": [
   {
-   "_key": "majorstua",
-   "hotspot": null,
-   "photo": null,
-   "plasser": {
-    "_type": "localizedString",
-    "no": "Intill 18 gjester"
-   },
-   "restaurant": "majorstua",
-   "text": null,
-   "title": {
-    "_type": "localizedString",
-    "en": "Chambre Séparée Majorstua",
-    "no": "Chambre Séparée Majorstua"
-   }
-  },
-  {
    "_key": "solli",
    "hotspot": null,
    "photo": {
@@ -40,7 +24,11 @@
     "no": "Intill 16 gjester"
    },
    "restaurant": "solli",
-   "text": null,
+   "text": {
+    "_type": "localizedText",
+    "en": "Right in the heart of our Solli restaurant, you'll find our private dining room. Close the doors and draw the curtains for an intimate dinner or meeting, or leave them open and soak up the atmosphere and music from the restaurant.\n\nThe room seats 16 guests, or 18 if you're particularly fond of each other.",
+    "no": "Midt i restauranten på Solli finner dere vårt chambre séparée. Lukk dørene og trekk for gardinene for en intim middag eller et møte, eller la dørene stå åpne og nyt stemningen og musikken fra restauranten.\n\nRommet har plass til 16 gjester, eller 18 hvis dere er ekstra glade i hverandre."
+   },
    "title": {
     "_type": "localizedString",
     "en": "Chambre Séparée Solli",
@@ -61,11 +49,40 @@
     "no": "Inntil 20 gjester"
    },
    "restaurant": "tonsberg",
-   "text": null,
+   "text": {
+    "_type": "localizedText",
+    "en": "At the back of our Tønsberg restaurant, you'll find our spacious private dining room, seating up to 20 guests – or 24 if you're particularly fond of each other.\n\nClose the doors for an intimate dinner or meeting, or leave them open and soak up the atmosphere and music from the restaurant.",
+    "no": "Innerst i restauranten finner dere vårt store chambre séparée, med plass til 20 gjester – eller 24 hvis dere er ekstra glade i hverandre.\n\nLukk dørene for en intim middag eller et møte, eller la dem stå åpne og nyt stemningen og musikken fra restauranten."
+   },
    "title": {
     "_type": "localizedString",
     "en": "Chambre Séparée Tønsberg",
     "no": "Chambre Séparée Tønsberg"
+   }
+  },
+  {
+   "_key": "majorstua",
+   "hotspot": null,
+   "photo": {
+    "alt": "Hemsen Majorstuen",
+    "h": 4000,
+    "url": "https://cdn.sanity.io/images/u0hod2sg/production/72213dad1100b200bd2bf5811241007ca4b28536-6000x4000.jpg",
+    "w": 6000
+   },
+   "plasser": {
+    "_type": "localizedString",
+    "no": "Intill 18 gjester"
+   },
+   "restaurant": "majorstua",
+   "text": {
+    "_type": "localizedText",
+    "en": "At Majorstua, you can gather up to 18 guests around one long table on our dedicated floor. There's normally no extra charge for this, but other guests may be seated at the remaining tables.\n\nIf you'd like the entire floor exclusively to yourselves, we can accommodate up to 24 guests across two tables. An additional fee applies, depending on the date and time. Send us an enquiry, and we'll get back to you with a quote.",
+    "no": "På Majorstua kan dere samle opptil 18 gjester rundt ett langbord i vår egen etasje. Dette koster normalt ikke noe ekstra, men andre gjester kan benytte de øvrige bordene.\n\nØnsker dere hele etasjen eksklusivt, har vi plass til opptil 24 gjester fordelt på to bord. Da kommer det et tillegg i prisen som varierer avhengig av dato og tidspunkt. Send oss en forespørsel, så kommer vi tilbake med et tilbud."
+   },
+   "title": {
+    "_type": "localizedString",
+    "en": "Chambre Séparée Majorstua",
+    "no": "Chambre Séparée Majorstua"
    }
   }
  ],
@@ -76,5 +93,5 @@
   "en": "Chambre Séparée",
   "no": "Chambre Séparée"
  },
- "vis": false
+ "vis": true
 }

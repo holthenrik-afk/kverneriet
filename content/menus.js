@@ -42,7 +42,7 @@ window.KV_CONTENT={
             "items": [
               {
                 "name": "Triple Chili Cheese",
-                "price": "135.-",
+                "price": "139.-",
                 "description": "3 hand rolled triple chili and cheese balls.",
                 "emphasis": "Add a piece +45.",
                 "allergens": [
@@ -53,7 +53,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "Truffled Tater Tots",
-                "price": "149.-",
+                "price": "155.-",
                 "description": "3 fried potato cakes, truffle pecorino and truffle mayo.",
                 "emphasis": "Add a piece +49.",
                 "allergens": [
@@ -66,7 +66,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "Hot Wings",
-                "price": "179.-",
+                "price": "189.-",
                 "description": "6 Sweet & spicy glazed chicken wings served with celery, blue cheese dip and topped with spring onion.",
                 "allergens": [
                   "SY",
@@ -92,7 +92,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "Original Ribs",
-                "price": "179.-",
+                "price": "199.-",
                 "description": "Sweet and savoury glazed spare ribs sprinkled with crispy fried shallots. (250g)",
                 "allergens": [
                   "H",
@@ -109,7 +109,7 @@ window.KV_CONTENT={
             "items": [
               {
                 "name": "Hot Wings",
-                "price": "289.-",
+                "price": "299.-",
                 "description": "12 Sweet & spicy glazed chicken wings served with celery, blue cheese dip and topped with spring onion.",
                 "allergens": [
                   "SY",
@@ -123,7 +123,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "Original Ribs",
-                "price": "369.-",
+                "price": "399.-",
                 "description": "Sweet and savoury glazed spare ribs sprinkled with crispy fried shallots, served with a seasonal slaw. (500g)",
                 "allergens": [
                   "H",
@@ -138,7 +138,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "Ceasar Salad",
-                "price": "295.-",
+                "price": "299.-",
                 "description": "A classic Caesar salad with bacon, semi dried tomatoes, red onion and croutons, served with fried chicken.",
                 "allergens": [
                   "E",
@@ -150,7 +150,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "Golden Cauli & Feta",
-                "price": "249.-",
+                "price": "259.-",
                 "description": "Turmeric-pickled cauliflower with fennel & mustard, giant couscous tossed in olive oil with dried tomatoes, red onion & fresh herbs, crisp romaine lettuce with creamy avocado-lime dressing, sourdough & pumpkin seed crumble, finished with crumbled feta.",
                 "emphasis": "Add chicken +69.",
                 "allergens": [
@@ -185,7 +185,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "The Boss",
-                "price": "255.-",
+                "price": "265.-",
                 "description": "Honey-pepper glazed bacon, chipotle mayo, Jarlsberg cheese, fried mushrooms and onions.",
                 "emphasis": "Perfect extras: Salad.",
                 "allergens": [
@@ -198,7 +198,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "True Blue",
-                "price": "269.-",
+                "price": "279.-",
                 "description": "Blue cheese, yuzu infused tomato chutney, toasted pistachios, fried kale and truffle mayo.",
                 "emphasis": "Perfect extras: Bacon.",
                 "allergens": [
@@ -212,7 +212,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "Burgler",
-                "price": "245.-",
+                "price": "249.-",
                 "description": "Kverneriet's special sauce, double slices of cheddar, tomato, onion, lettuce, and ketchup.",
                 "emphasis": "Perfect extras: Bacon.",
                 "allergens": [
@@ -225,7 +225,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "Umami",
-                "price": "249.-",
+                "price": "259.-",
                 "description": "Parmesan crisp, chili mayo, onion chutney, soy-infused shiitake mushrooms, slow-baked tomatoes, and ketchup.",
                 "allergens": [
                   "E",
@@ -237,7 +237,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "Thai Crispy Chicken",
-                "price": "239.-",
+                "price": "249.-",
                 "description": "A cornflake-encrusted chicken patty, cheddar, Tom Yum mayo, mushrooms, coriander, and spring onion.",
                 "emphasis": "Perfect extras: Thai-Chili.",
                 "allergens": [
@@ -250,7 +250,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "Fondue Cheeseburger Deluxe",
-                "price": "289.-",
+                "price": "299.-",
                 "description": "Two seared beef patties, house-made onion-gherkin-jalapeño relish, submerged in cheddar-gruyère-philly fondue. Rich, bold, unapologetically messy.",
                 "emphasis": "Perfect extras: Bacon.",
                 "allergens": [
@@ -314,16 +314,16 @@ window.KV_CONTENT={
             "intro": "Our handmade, triple cooked fries take 3 days to prepare - and we believe that you can taste all of that hard work. They are naturally gluten free.",
             "items": [
               {
-                "name": "American Fries",
-                "price": "84.-",
-                "description": "Thin-cut and crispy — our classic American style fries."
+                "name": "Kverneriet Fries",
+                "price": "89.-",
+                "description": "Our hand-cut, triple-cooked fries take three days to prepare. Cut fresh from seasonal potatoes, their thickness naturally varies with each batch."
               }
             ],
             "upgradesTitle": "Give me an upgrade",
             "upgrades": [
               {
                 "name": "Parmesan & Parsley",
-                "delta": "+39.-",
+                "delta": "+45.-",
                 "allergens": [
                   "E",
                   "M"
@@ -331,7 +331,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "Truffle & Parsley",
-                "delta": "+29.-"
+                "delta": "+35.-"
               },
               {
                 "name": "Fully Loaded",
@@ -442,20 +442,8 @@ window.KV_CONTENT={
             "title": "Sides",
             "items": [
               {
-                "name": "Coleslaw",
-                "price": "79.-",
-                "description": "A creamy-style coleslaw made with cabbage, carrot and onion.",
-                "allergens": [
-                  "E",
-                  "SN",
-                  "SY",
-                  "SL",
-                  "H"
-                ]
-              },
-              {
                 "name": "Green Side Salad",
-                "price": "65.-",
+                "price": "69.-",
                 "description": "A simple green salad with vinaigrette, parmesan and pickled red onion.",
                 "allergens": [
                   "M"
@@ -483,7 +471,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "Chocolate Fondant",
-                "price": "149.-",
+                "price": "169.-",
                 "description": "Chocolate cake with liquid chocolate center served with salty caramel sauce, white chocolate crumble, raspberry coulis and ice cream.",
                 "allergens": [
                   "E",
@@ -534,7 +522,7 @@ window.KV_CONTENT={
             "items": [
               {
                 "name": "Oreo",
-                "price": "139.-",
+                "price": "149.-",
                 "allergens": [
                   "M",
                   "H",
@@ -543,14 +531,14 @@ window.KV_CONTENT={
               },
               {
                 "name": "Chocolate",
-                "price": "139.-",
+                "price": "149.-",
                 "allergens": [
                   "M"
                 ]
               },
               {
                 "name": "Strawberry",
-                "price": "139.-",
+                "price": "149.-",
                 "allergens": [
                   "M",
                   "H"
@@ -601,56 +589,6 @@ window.KV_CONTENT={
                 "name": "Fries",
                 "price": "89.-"
               }
-            ],
-            "upgradesTitle": "Build your own",
-            "upgrades": [
-              {
-                "name": "Cheese",
-                "delta": "",
-                "allergens": [
-                  "M"
-                ]
-              },
-              {
-                "name": "Tomato",
-                "delta": ""
-              },
-              {
-                "name": "Salad",
-                "delta": ""
-              },
-              {
-                "name": "Cucumber",
-                "delta": ""
-              },
-              {
-                "name": "Bacon",
-                "delta": "+19.-"
-              },
-              {
-                "name": "Mayo",
-                "delta": ""
-              },
-              {
-                "name": "Aioli",
-                "delta": ""
-              },
-              {
-                "name": "Pickles",
-                "delta": ""
-              },
-              {
-                "name": "Gluten-free bun",
-                "delta": "+15.-"
-              },
-              {
-                "name": "Apple juice / Orange juice",
-                "delta": "65.-"
-              },
-              {
-                "name": "Cola / Cola Zero / Fanta / Sprite",
-                "delta": "65.-"
-              }
             ]
           }
         ]
@@ -680,7 +618,7 @@ window.KV_CONTENT={
             "items": [
               {
                 "name": "Triple Chili Cheese",
-                "price": "135.-",
+                "price": "139.-",
                 "description": "3 hand rolled triple chili and cheese balls.",
                 "emphasis": "Add a piece +45.",
                 "allergens": [
@@ -691,7 +629,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "Truffled Tater Tots",
-                "price": "149.-",
+                "price": "155.-",
                 "description": "3 fried potato cakes, truffle pecorino and truffle mayo.",
                 "emphasis": "Add a piece +49.",
                 "allergens": [
@@ -704,7 +642,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "Hot Wings",
-                "price": "179.-",
+                "price": "189.-",
                 "description": "6 Sweet & spicy glazed chicken wings served with celery, blue cheese dip and topped with spring onion.",
                 "allergens": [
                   "SY",
@@ -718,7 +656,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "Original Ribs",
-                "price": "179.-",
+                "price": "199.-",
                 "description": "Sweet and savoury glazed spare ribs sprinkled with crispy fried shallots. (250g)",
                 "allergens": [
                   "H",
@@ -728,7 +666,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "Corn Ribs",
-                "price": "99.-",
+                "price": "105.-",
                 "description": "Fried ribs of corn with Mexican dry-rub and butter – served with feta cheese and aioli.",
                 "allergens": [
                   "M",
@@ -744,7 +682,7 @@ window.KV_CONTENT={
             "items": [
               {
                 "name": "Hot Wings",
-                "price": "289.-",
+                "price": "299.-",
                 "description": "12 Sweet & spicy glazed chicken wings served with celery, blue cheese dip and topped with spring onion.",
                 "allergens": [
                   "SY",
@@ -758,7 +696,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "Original Ribs",
-                "price": "369.-",
+                "price": "399.-",
                 "description": "Sweet and savoury glazed spare ribs sprinkled with crispy fried shallots, served with a seasonal slaw. (500g)",
                 "allergens": [
                   "H",
@@ -773,7 +711,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "Ceasar Salad",
-                "price": "295.-",
+                "price": "299.-",
                 "description": "A classic Caesar salad with bacon, semi dried tomatoes, red onion and croutons, served with fried chicken.",
                 "allergens": [
                   "E",
@@ -807,7 +745,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "The Boss",
-                "price": "255.-",
+                "price": "265.-",
                 "description": "Honey-pepper glazed bacon, chipotle mayo, Jarlsberg cheese, fried mushrooms and onions.",
                 "emphasis": "Perfect extras: Salad.",
                 "allergens": [
@@ -820,7 +758,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "True Blue",
-                "price": "269.-",
+                "price": "279.-",
                 "description": "Blue cheese, yuzu infused tomato chutney, toasted pistachios, fried kale and truffle mayo.",
                 "emphasis": "Perfect extras: Bacon.",
                 "allergens": [
@@ -834,7 +772,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "Burgler",
-                "price": "245.-",
+                "price": "249.-",
                 "description": "Kverneriet's special sauce, double slices of cheddar, tomato, onion, lettuce, and ketchup.",
                 "emphasis": "Perfect extras: Bacon.",
                 "allergens": [
@@ -847,7 +785,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "Umami",
-                "price": "249.-",
+                "price": "259.-",
                 "description": "Parmesan crisp, chili mayo, onion chutney, soy-infused shiitake mushrooms, slow-baked tomatoes, and ketchup.",
                 "allergens": [
                   "E",
@@ -859,7 +797,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "Thai Crispy Chicken",
-                "price": "239.-",
+                "price": "249.-",
                 "description": "A cornflake-encrusted chicken patty, cheddar, Tom Yum mayo, mushrooms, coriander, and spring onion.",
                 "emphasis": "Perfect extras: Thai-Chili.",
                 "allergens": [
@@ -872,7 +810,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "Fondue Cheeseburger Deluxe",
-                "price": "289.-",
+                "price": "299.-",
                 "description": "Two seared beef patties, house-made onion-gherkin-jalapeño relish, submerged in cheddar-gruyère-philly fondue. Rich, bold, unapologetically messy.",
                 "emphasis": "Perfect extras: Bacon.",
                 "allergens": [
@@ -936,16 +874,16 @@ window.KV_CONTENT={
             "intro": "Our handmade, triple cooked fries take 3 days to prepare - and we believe that you can taste all of that hard work. They are naturally gluten free.",
             "items": [
               {
-                "name": "American Fries",
-                "price": "84.-",
-                "description": "Thin-cut and crispy — our classic American style fries."
+                "name": "Kverneriet Fries",
+                "price": "89.-",
+                "description": "Our hand-cut, triple-cooked fries take three days to prepare. Cut fresh from seasonal potatoes, their thickness naturally varies with each batch."
               }
             ],
             "upgradesTitle": "Give me an upgrade",
             "upgrades": [
               {
                 "name": "Parmesan & Parsley",
-                "delta": "+39.-",
+                "delta": "+45.-",
                 "allergens": [
                   "E",
                   "M"
@@ -953,7 +891,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "Truffle & Parsley",
-                "delta": "+29.-"
+                "delta": "+35.-"
               }
             ],
             "dipsTitle": "Dips",
@@ -1048,20 +986,8 @@ window.KV_CONTENT={
             "title": "Sides",
             "items": [
               {
-                "name": "Coleslaw",
-                "price": "79.-",
-                "description": "A creamy-style coleslaw made with cabbage, carrot and onion.",
-                "allergens": [
-                  "E",
-                  "SN",
-                  "SY",
-                  "SL",
-                  "H"
-                ]
-              },
-              {
                 "name": "Green Side Salad",
-                "price": "65.-",
+                "price": "69.-",
                 "description": "A simple green salad with vinaigrette, parmesan and pickled red onion.",
                 "allergens": [
                   "M"
@@ -1089,7 +1015,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "Chocolate Fondant",
-                "price": "149.-",
+                "price": "169.-",
                 "description": "Chocolate cake with liquid chocolate center served with salty caramel sauce, white chocolate crumble, raspberry coulis and ice cream.",
                 "allergens": [
                   "E",
@@ -1143,7 +1069,7 @@ window.KV_CONTENT={
             "items": [
               {
                 "name": "Oreo",
-                "price": "139.-",
+                "price": "149.-",
                 "allergens": [
                   "M",
                   "H",
@@ -1152,14 +1078,14 @@ window.KV_CONTENT={
               },
               {
                 "name": "Chocolate",
-                "price": "139.-",
+                "price": "149.-",
                 "allergens": [
                   "M"
                 ]
               },
               {
                 "name": "Strawberry",
-                "price": "139.-",
+                "price": "149.-",
                 "allergens": [
                   "M",
                   "H"
@@ -1176,7 +1102,41 @@ window.KV_CONTENT={
             "id": "Kids Menu",
             "label": "Kids Menu",
             "title": "Kids Menu",
-            "items": []
+            "items": [
+              {
+                "name": "Hamburger & Fries",
+                "price": "179.-",
+                "description": "100 g beef patty, ketchup and fries on the side.",
+                "allergens": [
+                  "H",
+                  "M",
+                  "E"
+                ]
+              },
+              {
+                "name": "Chicken Tenders & Fries",
+                "price": "135.-",
+                "description": "Crispy cornflake-coated chicken strips with fries on the side, served with creamy aioli and ketchup. Add more tenders +39.",
+                "allergens": [
+                  "E",
+                  "H"
+                ]
+              },
+              {
+                "name": "Ham & Cheese Toast",
+                "price": "99.-",
+                "description": "A soft toasted bun filled with ham and melted cheese.",
+                "allergens": [
+                  "E",
+                  "M",
+                  "H"
+                ]
+              },
+              {
+                "name": "Kverneriet Fries",
+                "price": "89.-"
+              }
+            ]
           }
         ]
       }
@@ -1205,7 +1165,7 @@ window.KV_CONTENT={
             "items": [
               {
                 "name": "Triple Chili Cheese",
-                "price": "135.-",
+                "price": "139.-",
                 "description": "3 hand rolled triple chili and cheese balls.",
                 "emphasis": "Add a piece +45.",
                 "allergens": [
@@ -1216,7 +1176,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "Truffled Tater Tots",
-                "price": "149.-",
+                "price": "155.-",
                 "description": "3 fried potato cakes, truffle pecorino and truffle mayo.",
                 "emphasis": "Add a piece +49.",
                 "allergens": [
@@ -1229,7 +1189,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "Hot Wings",
-                "price": "179.-",
+                "price": "189.-",
                 "description": "6 Sweet & spicy glazed chicken wings served with celery, blue cheese dip and topped with spring onion.",
                 "allergens": [
                   "SY",
@@ -1243,7 +1203,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "Original Ribs",
-                "price": "179.-",
+                "price": "199.-",
                 "description": "Sweet and savoury glazed spare ribs sprinkled with crispy fried shallots. (250g)",
                 "allergens": [
                   "H",
@@ -1253,7 +1213,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "Corn Ribs",
-                "price": "99.-",
+                "price": "105.-",
                 "description": "Fried ribs of corn with Mexican dry-rub and butter – served with feta cheese and aioli.",
                 "allergens": [
                   "M",
@@ -1272,28 +1232,6 @@ window.KV_CONTENT={
                   "E",
                   "S"
                 ]
-              },
-              {
-                "name": "Chimichurri Burrata",
-                "price": "159.-",
-                "description": "Creamy burrata with fresh tomatoes, chimichurri, cherry vinaigrette and raspberries. Finished with toasted pistachios for crunch.",
-                "allergens": [
-                  "M",
-                  "PN",
-                  "S"
-                ]
-              },
-              {
-                "name": "Buffalo Cabbage",
-                "price": "149.-",
-                "description": "Charred cabbage with brown butter, fermented buffalo sauce and Gorgonzola cream. Topped with croutons, hazelnuts, crispy kale and wild garlic oil.",
-                "allergens": [
-                  "M",
-                  "S",
-                  "E",
-                  "H",
-                  "N"
-                ]
               }
             ]
           },
@@ -1304,7 +1242,7 @@ window.KV_CONTENT={
             "items": [
               {
                 "name": "Hot Wings",
-                "price": "289.-",
+                "price": "299.-",
                 "description": "12 Sweet & spicy glazed chicken wings served with celery, blue cheese dip and topped with spring onion.",
                 "allergens": [
                   "SY",
@@ -1318,7 +1256,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "Original Ribs",
-                "price": "369.-",
+                "price": "399.-",
                 "description": "Sweet and savoury glazed spare ribs sprinkled with crispy fried shallots, served with a seasonal slaw. (500g)",
                 "allergens": [
                   "H",
@@ -1333,7 +1271,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "Ceasar Salad",
-                "price": "190/295.-",
+                "price": "190/299.-",
                 "description": "A classic Caesar salad with bacon, semi dried tomatoes, red onion and croutons, served with fried chicken.",
                 "allergens": [
                   "E",
@@ -1360,7 +1298,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "Tex-Mex Beef Salad",
-                "price": "249.-",
+                "price": "279.-",
                 "description": "Fresh greens topped with smoky pulled beef barbacoa, pico de gallo, pickled onions, charred corn, and jalapeños. Served with crispy tortilla chips.",
                 "allergens": [
                   "S",
@@ -1391,7 +1329,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "The Boss",
-                "price": "255.-",
+                "price": "265.-",
                 "description": "Honey-pepper glazed bacon, chipotle mayo, Jarlsberg cheese, fried mushrooms and onions.",
                 "emphasis": "Perfect extras: Salad.",
                 "allergens": [
@@ -1404,7 +1342,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "True Blue",
-                "price": "269.-",
+                "price": "279.-",
                 "description": "Blue cheese, yuzu infused tomato chutney, toasted pistachios, fried kale and truffle mayo.",
                 "emphasis": "Perfect extras: Bacon.",
                 "allergens": [
@@ -1418,7 +1356,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "Burgler",
-                "price": "245.-",
+                "price": "249.-",
                 "description": "Kverneriet's special sauce, double slices of cheddar, tomato, onion, lettuce, and ketchup.",
                 "emphasis": "Perfect extras: Bacon.",
                 "allergens": [
@@ -1431,7 +1369,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "Umami",
-                "price": "249.-",
+                "price": "259.-",
                 "description": "Parmesan crisp, chili mayo, onion chutney, soy-infused shiitake mushrooms, slow-baked tomatoes, and ketchup.",
                 "allergens": [
                   "E",
@@ -1443,7 +1381,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "Oh My Thai",
-                "price": "239.-",
+                "price": "249.-",
                 "description": "Coriander, spring onions, cheddar, mushrooms and Tom Yum dressing.",
                 "emphasis": "Perfect extras: Thai-Chili.",
                 "allergens": [
@@ -1458,7 +1396,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "Fondue Cheeseburger Deluxe",
-                "price": "289.-",
+                "price": "299.-",
                 "description": "Two seared beef patties, house-made onion-gherkin-jalapeño relish, submerged in cheddar-gruyère-philly fondue. Rich, bold, unapologetically messy.",
                 "emphasis": "Perfect extras: Bacon.",
                 "allergens": [
@@ -1522,9 +1460,9 @@ window.KV_CONTENT={
             "intro": "Our handmade, triple cooked fries take 3 days to prepare - and we believe that you can taste all of that hard work. They are naturally gluten free.",
             "items": [
               {
-                "name": "American Fries",
-                "price": "84.-",
-                "description": "Thin-cut and crispy — our classic American style fries."
+                "name": "Kverneriet Fries",
+                "price": "89,-",
+                "description": "Our hand-cut, triple-cooked fries take three days to prepare. Cut fresh from seasonal potatoes, their thickness naturally varies with each batch."
               }
             ],
             "upgradesTitle": "Give me an upgrade",
@@ -1542,9 +1480,9 @@ window.KV_CONTENT={
                 "delta": "+29.-"
               },
               {
-                "name": "Fully Loaded",
+                "name": "Nacho Average Fries",
                 "note": "Cheese sauce, pico de gallo, pickled onions, jalapeños, and smoky pulled beef barbacoa.",
-                "delta": "+89.-",
+                "delta": "+99.-",
                 "allergens": [
                   "M",
                   "S",
@@ -1624,20 +1562,8 @@ window.KV_CONTENT={
             "title": "Sides",
             "items": [
               {
-                "name": "Coleslaw",
-                "price": "79.-",
-                "description": "A creamy-style coleslaw made with cabbage, carrot and onion.",
-                "allergens": [
-                  "E",
-                  "SN",
-                  "SY",
-                  "SL",
-                  "H"
-                ]
-              },
-              {
                 "name": "Green Side Salad",
-                "price": "65.-",
+                "price": "69.-",
                 "description": "A simple green salad with vinaigrette, parmesan and pickled red onion.",
                 "allergens": [
                   "M"
@@ -1665,7 +1591,7 @@ window.KV_CONTENT={
               },
               {
                 "name": "Chocolate Fondant",
-                "price": "149.-",
+                "price": "169.-",
                 "description": "Chocolate cake with liquid chocolate center served with salty caramel sauce, white chocolate crumble, raspberry coulis and ice cream.",
                 "allergens": [
                   "E",
@@ -1675,13 +1601,22 @@ window.KV_CONTENT={
                 ]
               },
               {
-                "name": "Banana Bread & Ice Cream",
-                "price": "139.-",
-                "description": "Warm and moist banana bread with melting chocolate chunks. Served with a banana & hazelnut cream, crispy crumbles, ice cream and a salted caramel sauce. Can be made vegan with coconut sorbet.",
+                "name": "House French Toast",
+                "price": "189.-",
+                "description": "Vanilla and cinnamon-soaked brioche with a crispy caramelised sugar crust,\nserved with caramel sauce, ice cream and fresh orange zest.",
                 "allergens": [
                   "E",
                   "M",
-                  "H",
+                  "H"
+                ]
+              },
+              {
+                "name": "Yuzu Cheesecake",
+                "price": "139,-",
+                "description": "Yuzu cheesecake served together with berries and a white chocolate pecan\ncrumble.",
+                "allergens": [
+                  "E",
+                  "M",
                   "N"
                 ]
               }
@@ -1731,7 +1666,7 @@ window.KV_CONTENT={
             "items": [
               {
                 "name": "Oreo",
-                "price": "139.-",
+                "price": "149.-",
                 "allergens": [
                   "M",
                   "H",
@@ -1740,14 +1675,14 @@ window.KV_CONTENT={
               },
               {
                 "name": "Chocolate",
-                "price": "139.-",
+                "price": "149.-",
                 "allergens": [
                   "M"
                 ]
               },
               {
                 "name": "Strawberry",
-                "price": "139.-",
+                "price": "149.-",
                 "allergens": [
                   "M",
                   "H"
@@ -1795,58 +1730,8 @@ window.KV_CONTENT={
                 ]
               },
               {
-                "name": "Fries",
+                "name": "Kverneriet Fries",
                 "price": "89.-"
-              }
-            ],
-            "upgradesTitle": "Build your own",
-            "upgrades": [
-              {
-                "name": "Cheese",
-                "delta": "",
-                "allergens": [
-                  "M"
-                ]
-              },
-              {
-                "name": "Tomato",
-                "delta": ""
-              },
-              {
-                "name": "Salad",
-                "delta": ""
-              },
-              {
-                "name": "Cucumber",
-                "delta": ""
-              },
-              {
-                "name": "Bacon",
-                "delta": "+19.-"
-              },
-              {
-                "name": "Mayo",
-                "delta": ""
-              },
-              {
-                "name": "Aioli",
-                "delta": ""
-              },
-              {
-                "name": "Pickles",
-                "delta": ""
-              },
-              {
-                "name": "Gluten-free bun",
-                "delta": "+15.-"
-              },
-              {
-                "name": "Apple juice / Orange juice",
-                "delta": "65.-"
-              },
-              {
-                "name": "Cola / Cola Zero / Fanta / Sprite",
-                "delta": "65.-"
               }
             ]
           }

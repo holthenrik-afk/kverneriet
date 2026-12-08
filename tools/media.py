@@ -52,7 +52,8 @@ def card(m):
     # ikke avisenes – de er opphavsrettsbeskyttet og kan ikke hentes fra artiklene.
     ph = (f'<figure class="photo"><img src="{m["photo"]}" alt="{e(m["alt"])}" loading="lazy"></figure>'
           if m.get('photo') else '')
-    return (f'<article class="media-card{"" if ph else " media-card--nophoto"}">'
+    kilde = kv.kilde(m['_id'], 'pressItem', 'quote') if m.get('_id') else ''  # klikk-for-å-redigere i Studio
+    return (f'<article class="media-card{"" if ph else " media-card--nophoto"}"{kilde}>'
             f'{ph}'
             f'<div class="media-card__body"><div class="media-card__head">{lg}{d}</div>'
             f'<h3 class="media-card__title">{e(m["title"])}</h3><p>&laquo;{e(m["quote"])}&raquo;</p>'

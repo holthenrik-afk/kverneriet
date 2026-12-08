@@ -129,6 +129,7 @@ def julebord_rom():
 
 def page(p):
     slug = p['slug']; meta = pages.PAGES[slug]
+    K = lambda felt: kv.kilde(f'landing-{slug}', 'landingPage', felt)  # klikk-for-å-redigere i Studio
     gallery = bar_cards() if p.get('bars') else ''
     if p.get('gallery') and not p.get('bars'):
         cells = ''.join(f'<figure class="photo" style="aspect-ratio:{g[2] if len(g) > 2 else "1/1"}"><img data-bilde="side.{p["slug"]}.galleri.{i}" src="{g[0]}" alt="{e(g[1])}" loading="lazy"></figure>' for i, g in enumerate(p['gallery'], 1))
@@ -140,7 +141,7 @@ def page(p):
     if p.get('hours'): gallery = hours_section() + gallery
     press = ('\n' + MD.section(MD.by_key(*p['media']))) if p.get('media') else ''
     facts = ''.join(
-        f'<div class="upgrade-row"><span class="upgrade-row__glyph" aria-hidden="true">➼</span><span class="upgrade-row__body">'
+        f'<div class="upgrade-row"{K("facts")}><span class="upgrade-row__glyph" aria-hidden="true">➼</span><span class="upgrade-row__body">'
         f'<span class="upgrade-row__name">{("<a href=\"" + f[2] + "\">" + e(f[0]) + "</a>") if len(f) > 2 and f[2] else e(f[0])}</span><span class="upgrade-row__note">{e(f[1])}</span></span></div>'
         for f in p['facts'])
     others = ''.join(f'<a class="btn btn--outline btn--sm" href="{kv.url(o)}" data-i18n="lp.{k}">{t}</a>' for o, k, t in p['others'])
@@ -194,9 +195,9 @@ def page(p):
   <section class="hero-dark hero-dark--short">
     <img class="hero-dark__img" data-bilde="side.{p['slug']}.topp" src="{meta['img']}" alt="{e(p['imgAlt'])}" fetchpriority="high" decoding="async"{(' style="object-position:' + p['pos'] + '"') if p.get('pos') else ''}><div class="hero-dark__scrim" aria-hidden="true"></div>
     <div class="hero-dark__content">
-      <span class="kv-eyebrow">{e(p['eyebrow'])}</span>
-      <h1 class="hero-title" style="margin-top:var(--space-3);max-width:16ch">{e(p['h1'])}</h1>
-      <p class="hero-sub">{e(p['sub'])}</p>
+      <span class="kv-eyebrow"{K('eyebrow')}>{e(p['eyebrow'])}</span>
+      <h1 class="hero-title" style="margin-top:var(--space-3);max-width:16ch"{K('h1')}>{e(p['h1'])}</h1>
+      <p class="hero-sub"{K('sub')}>{e(p['sub'])}</p>
       <div class="hero-ctas" style="display:flex;gap:12px;margin-top:var(--space-6);flex-wrap:wrap">
         {cta_primary}
         <a class="btn btn--paper btn--lg" href="{'/packages/' if slug == 'julebord' else '/meny/'}"{' data-track="lp:julebord:packages"' if slug == 'julebord' else ''} data-i18n="act.seeMenu">Se menyen</a>
@@ -211,10 +212,10 @@ def page(p):
       <div>
         <header class="sec-head">
           <div class="sec-head__rule"></div>
-          <span class="kv-eyebrow">{e(p['sec_eyebrow'])}</span>
-          <h2 class="display-2">{e(p['h2'])}</h2>
+          <span class="kv-eyebrow"{K('sectionEyebrow')}>{e(p['sec_eyebrow'])}</span>
+          <h2 class="display-2"{K('h2')}>{e(p['h2'])}</h2>
         </header>
-        {''.join(f'<p class="lede" style="margin-top:var(--space-5)">{t}</p>' for t in p['body'])}
+        {''.join(f'<p class="lede" style="margin-top:var(--space-5)"{K("body")}>{t}</p>' for t in p['body'])}
         <div class="cta-row" style="margin-top:var(--space-6)">
           {cta_primary.replace('btn--lg', 'btn--md')}
           {cta_secondary}
@@ -222,9 +223,9 @@ def page(p):
       </div>
       <div>
         <div class="card">
-          <div class="kv-eyebrow" style="margin-bottom:var(--space-3)">{e(p['facts_title'])}</div>
+          <div class="kv-eyebrow" style="margin-bottom:var(--space-3)"{K('factsTitle')}>{e(p['facts_title'])}</div>
           {facts}
-          <p class="caption" style="margin-top:var(--space-4)">{e(p['facts_note'])}</p>
+          <p class="caption" style="margin-top:var(--space-4)"{K('factsNote')}>{e(p['facts_note'])}</p>
           <p style="margin-top:var(--space-3)">{chrome.hours_link()}</p>
         </div>
       </div>

@@ -1,5 +1,6 @@
 [
  {
+  "_id": "press-db_2020",
   "key": "db_2020",
   "outlet": "dagbladet",
   "title": "«Oslos overlegent beste burger»",
@@ -14,6 +15,7 @@
   "isoDate": "2020-04-23"
  },
  {
+  "_id": "press-fa_2026",
   "key": "fa_2026",
   "outlet": "finansavisen",
   "title": "«Oslo, våkne opp!»",
@@ -28,6 +30,7 @@
   "isoDate": "2026-02-21"
  },
  {
+  "_id": "press-db_2023",
   "key": "db_2023",
   "outlet": "dagbladet",
   "title": "Oslos beste burger: «Himmelsk!»",
@@ -42,6 +45,7 @@
   "isoDate": "2023-02-16"
  },
  {
+  "_id": "press-vg_2016",
   "key": "vg_2016",
   "outlet": "vg",
   "title": "«Sjefsburger»",
@@ -56,6 +60,7 @@
   "isoDate": "2016-01-07"
  },
  {
+  "_id": "press-dn_2017",
   "key": "dn_2017",
   "outlet": "dn",
   "title": "«Dette er faktisk vilt godt»",
@@ -70,6 +75,7 @@
   "isoDate": "2017-10-24"
  },
  {
+  "_id": "press-fa_2020",
   "key": "fa_2020",
   "outlet": "finansavisen",
   "title": "Test av take-away-burger i Oslo",
@@ -84,6 +90,7 @@
   "isoDate": "2020-04-19"
  },
  {
+  "_id": "press-vg_2017",
   "key": "vg_2017",
   "outlet": "vg",
   "title": "«Bra burger»",
@@ -98,6 +105,7 @@
   "isoDate": "2017-11-16"
  },
  {
+  "_id": "press-ap_2015",
   "key": "ap_2015",
   "outlet": "aftenposten",
   "title": "«Oslo har fått en ny burgerhimmel»",
@@ -112,6 +120,7 @@
   "isoDate": "2015-06-01"
  },
  {
+  "_id": "press-mao_2018",
   "key": "mao_2018",
   "outlet": "meravoslo",
   "title": "Hamburgere laget med kjærlighet",
@@ -126,6 +135,7 @@
   "isoDate": "2018-07-22"
  },
  {
+  "_id": "press-tb_2024",
   "key": "tb_2024",
   "outlet": "tb",
   "title": "«Smakene sitter som de skal»",
@@ -140,6 +150,7 @@
   "isoDate": "2024-07-06"
  },
  {
+  "_id": "press-ap_2020",
   "key": "ap_2020",
   "outlet": "aftenposten",
   "title": "«Majorstua-burger med mersmak»",
@@ -154,6 +165,7 @@
   "isoDate": "2020-07-28"
  },
  {
+  "_id": "press-fa_2026b",
   "key": "fa_2026b",
   "outlet": "finansavisen",
   "title": "Fire burgere i Oslo du bør teste",
@@ -168,6 +180,7 @@
   "isoDate": "2026-01-31"
  },
  {
+  "_id": "press-na_2020",
   "key": "na_2020",
   "outlet": "nettavisen",
   "title": "172 ting du bør ha sett i Norge",
@@ -182,6 +195,7 @@
   "isoDate": "2020-04-19"
  },
  {
+  "_id": "press-ap_2023",
   "key": "ap_2023",
   "outlet": "aftenposten",
   "title": "Oslos beste 2023: burger",
@@ -196,6 +210,7 @@
   "isoDate": "2023-12-05"
  },
  {
+  "_id": "press-db_2017",
   "key": "db_2017",
   "outlet": "dagbladet",
   "title": "«Wow! Her blir det vanskelig å finne ord»",
@@ -210,6 +225,7 @@
   "isoDate": "2017-09-13"
  },
  {
+  "_id": "press-db_2016",
   "key": "db_2016",
   "outlet": "dagbladet",
   "title": "«Nam-nam på Kverneriet»",
@@ -224,6 +240,7 @@
   "isoDate": "2016-03-11"
  },
  {
+  "_id": "press-tb_2020",
   "key": "tb_2020",
   "outlet": "tb",
   "title": "«Ren nytelse»",
@@ -238,6 +255,7 @@
   "isoDate": "2020-03-13"
  },
  {
+  "_id": "press-op_2021",
   "key": "op_2021",
   "outlet": "op",
   "title": "Folket har talt: Tønsbergs beste restaurant",
@@ -252,6 +270,7 @@
   "isoDate": "2021-07-21"
  },
  {
+  "_id": "press-fa_2024",
   "key": "fa_2024",
   "outlet": "finansavisen",
   "title": "Forretningslunsjen på Solli plass",
@@ -266,6 +285,7 @@
   "isoDate": "2024-03-22"
  },
  {
+  "_id": "press-fa_2025",
   "key": "fa_2025",
   "outlet": "finansavisen",
   "title": "Overtidsmaten vi anbefaler",
@@ -280,6 +300,7 @@
   "isoDate": "2025-09-21"
  },
  {
+  "_id": "press-dn_2016",
   "key": "dn_2016",
   "outlet": "dn",
   "title": "Lunsjguiden: Kverneriet Majorstua",

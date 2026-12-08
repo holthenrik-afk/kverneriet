@@ -132,6 +132,7 @@ def bar_section(v):
 
 def page(v):
     s = v['slug']; c = copy_of(v); a = v['address']; p = pages.PAGES[s]
+    KV = lambda felt: kv.kilde(f'venue-{s}', 'venue', felt)  # klikk-for-å-redigere i Studio
     G.add(f'{s}.heroSub', *c['heroSub']); G.add(f'{s}.slogan', *c['slogan'])
     for i, (no, en) in enumerate(c['about']): G.add(f'{s}.about{i+1}', no, en)
     G.add('v.welcome', 'Velkommen til', 'Welcome to'); G.add('v.faq', 'Spørsmål', 'FAQ'); G.add('v.takeaway', 'Take-away', 'Take-away')
@@ -170,12 +171,12 @@ def page(v):
 
   <!-- Hero — den ene mørke seksjonen på siden -->
   <section class="hero-dark hero-dark--venue">
-    <img class="hero-dark__img" src="{c['heroImg']}" alt="{e(c['heroAlt'])}" fetchpriority="high" decoding="async">{hero_video}<div class="hero-dark__scrim" aria-hidden="true"></div>
+    <img class="hero-dark__img"{KV('heroImage')} src="{c['heroImg']}" alt="{e(c['heroAlt'])}" fetchpriority="high" decoding="async">{hero_video}<div class="hero-dark__scrim" aria-hidden="true"></div>
     <div class="hero-dark__content">
       <span class="kv-eyebrow" data-i18n="{since_key}">{e(v['area'])}, {e(v['city'])} · siden {v['since']}</span>
-      <h1 class="hero-title" style="margin-top:var(--space-3);max-width:14ch">{e(v['fullName'])}</h1>
-      <p class="hero-sub" data-i18n="{s}.heroSub">{e(c['heroSub'][0])}</p>
-      <p class="kv-eyebrow hero-slogan" data-i18n="{s}.slogan">{e(c['slogan'][0])}</p>
+      <h1 class="hero-title" style="margin-top:var(--space-3);max-width:14ch"{KV('fullName')}>{e(v['fullName'])}</h1>
+      <p class="hero-sub" data-i18n="{s}.heroSub"{KV('heroSub')}>{e(c['heroSub'][0])}</p>
+      <p class="kv-eyebrow hero-slogan" data-i18n="{s}.slogan"{KV('slogan')}>{e(c['slogan'][0])}</p>
       <div class="hero-ctas" style="display:flex;gap:12px;margin-top:var(--space-6);flex-wrap:wrap">
         <a class="btn btn--primary btn--lg" href="#booking" data-book-open data-book-venue="{s}" data-track="cta:book:{s}" data-i18n="act.book">Book bord</a>
         <a class="btn btn--paper btn--lg" href="{kv.url(s + '-menu')}" data-i18n="act.seeMenu">Se menyen</a>
@@ -194,8 +195,8 @@ def page(v):
           <span class="kv-eyebrow" data-i18n="v.welcome">Velkommen til</span>
           <h2 class="display-2">{e(v['fullName'])}{(', ' + e(v['city'])) if v['city'] != v['name'] else ''}</h2>
         </header>
-        <p class="lede" style="margin-top:var(--space-5)" data-i18n="{s}.about1">{e(c['about'][0][0])}</p>
-        <p style="margin-top:var(--space-4)" data-i18n="{s}.about2">{e(c['about'][1][0])}</p>
+        <p class="lede" style="margin-top:var(--space-5)" data-i18n="{s}.about1"{KV('about1')}>{e(c['about'][0][0])}</p>
+        <p style="margin-top:var(--space-4)" data-i18n="{s}.about2"{KV('about2')}>{e(c['about'][1][0])}</p>
         <div class="cta-row" style="margin-top:var(--space-6)">
           <a class="btn btn--outline btn--md" href="{kv.url(s + '-menu')}" data-i18n="v.menuCta">Se hele menyen</a>
           {pdf_lenke(v['menuPdf'].get('drinks'), 'btn btn--outline btn--md', 'practical.drinks', 'Drikkemeny (PDF)', f'pdf:drikke:{s}')}
@@ -203,7 +204,7 @@ def page(v):
           <a class="btn btn--ghost btn--md" href="/selskap/" data-i18n="lp.groups">Selskap og grupper</a>
         </div>
       </div>
-      <figure class="photo" style="aspect-ratio:4/3"><img src="{c['aboutImg'][0]}" alt="{e(c['aboutImg'][1])}" loading="lazy"></figure>
+      <figure class="photo" style="aspect-ratio:4/3"><img{KV('aboutImage')} src="{c['aboutImg'][0]}" alt="{e(c['aboutImg'][1])}" loading="lazy"></figure>
     </div>
   </section>
 
@@ -211,7 +212,7 @@ def page(v):
   <section class="section section--flush-top" id="gallery">
     <div class="wrap">
       <div class="divider"><span data-i18n="v.gallery">Galleri</span></div>
-      <div class="gallery-grid" style="margin-top:var(--space-5)">
+      <div class="gallery-grid" style="margin-top:var(--space-5)"{KV('gallery')}>
 {gallery}      </div>
     </div>
   </section>

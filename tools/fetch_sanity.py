@@ -165,7 +165,7 @@ def main():
     open('content/menus.js', 'w', encoding='utf-8').write('// Generert av tools/fetch_sanity.py – rediger menyene i Sanity, ikke her.\nwindow.KV_CONTENT=' + json.dumps({'allergenKey': key, 'venues': mv}, ensure_ascii=False, indent=2) + ';\n')
 
     # --- press.json (samme felter som media.py bruker)
-    json.dump([{'key': p['key'], 'outlet': p['outlet'], 'title': p['title'], 'date': (p.get('date') or '')[:4], 'url': p['url'], 'rating': p.get('rating') or '', 'quote': p['quote'], 'venue': p['venue'],
+    json.dump([{'_id': p['_id'], 'key': p['key'], 'outlet': p['outlet'], 'title': p['title'], 'date': (p.get('date') or '')[:4], 'url': p['url'], 'rating': p.get('rating') or '', 'quote': p['quote'], 'venue': p['venue'],
                 'photo': (p.get('photo') or {}).get('url', ''), 'alt': (p.get('photo') or {}).get('alt', ''), 'featured': p.get('featured', True), 'isoDate': p.get('date')} for p in press],
               open('content/press.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
@@ -211,6 +211,14 @@ def main():
     tekster = q('*[_type == "siteText" && (defined(no) || defined(en))] | order(key asc) { key, no, en }')
     json.dump({t['key']: {k: t[k] for k in ('no', 'en') if (t.get(k) or '').strip()} for t in tekster if t.get('key')},
               open('content/site-texts.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    # --- redigering-kart.json: hvilke tekster og bilder som har sitt eget dokument i Studio. redigering.js bruker det
+    # til å gjøre dem klikkbare i «Rediger på siden», og bare dem, så et klikk aldri åpner et dokument som ikke finnes.
+    # Tekstene på karusellkortene og de andre sidene med egne dokumenter (site_texts.KORT) har gamle siteText-dokumenter
+    # som ikke styrer noe lenger. De tas ut, så et klikk går til kortet (kv.kilde i carousel.py) og ikke til en død tekst.
+    from site_texts import KORT
+    kart = q('{"tekster": *[_type == "siteText" && defined(key)].key, "bilder": *[_type == "siteImage" && defined(key)].key}')
+    json.dump({'tekster': sorted(k for k in set(kart.get('tekster') or []) if not KORT.match(k)), 'bilder': sorted(set(kart.get('bilder') or []))},
+              open('content/redigering-kart.json', 'w', encoding='utf-8'), ensure_ascii=False)
     print(f'fetch_sanity: {len(venues)} restauranter, {len(menus)} menyer, {len(press)} omtaler, {len(landing)} landingssider, {len(posts)} innlegg, {len(faqs)} ekstra FAQ, {len(tekster)} endrede tekster')
 
 if __name__ == '__main__':

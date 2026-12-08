@@ -90,7 +90,7 @@
   "h1": "Middag hos Kverneriet",
   "sub": "Middagen er hjertet av Kverneriet. Noen kommer innom for en spontan burger på en tirsdag, andre samler hele vennegjengen rundt bordet. Vi har plass til begge deler.",
   "sec_eyebrow": "Fra to til tjue rundt bordet",
-  "h2": "En kveld ute, uten at det blir stivt",
+  "h2": "DET STARTER MED NOE Å DELE",
   "body": [
    {
     "_key": "b6",
@@ -100,35 +100,49 @@
       "_key": "s5",
       "_type": "span",
       "marks": [],
-      "text": "Kverneriet passer like godt for date night og vennemiddager som for familietreff, bursdager, jobbsamlinger og større selskaper. Det skal være uformelt nok til at alle føler seg komfortable, men gjennomført nok til at det føles som en kveld ute."
+      "text": "Kverneriet passer like godt for date night og vennemiddager som for familietreff, bursdager, jobbsamlinger og større selskaper. \n\nEn god middag på Kverneriet starter gjerne med noe midt på bordet. Kanskje noen håndrullede Chili Cheese Balls, Hot & Spicy Chicken Wings eller Truffled Tater Tots. Gjerne sammen med en cocktail eller noe annet godt i glasset, mens dere diskuterer hvilke burgere som frister mest."
      }
     ],
     "markDefs": [],
     "style": "normal"
    },
    {
-    "_key": "b8",
+    "_key": "e73fe844d08c",
     "_type": "block",
     "children": [
      {
-      "_key": "s7",
+      "_key": "9c150af49952",
       "_type": "span",
       "marks": [],
-      "text": "På kjøkkenet gjør vi kanskje ting litt mer komplisert enn nødvendig. Vi kverner kjøttet selv, baker burgerbrødene ferske, lager mest mulig fra bunnen av og bruker tre dager på våre håndlagde, trippelkokte fries. Men en god middag handler om mer enn det som ligger på tallerkenen. Det handler om stemningen rundt bordet, hva som er i glasset og menneskene som tar vare på deg gjennom kvelden."
+      "text": "Når burgerne kommer på bordet, er det gjerne noen som begynner å lure på om de skulle bestilt det sidemannen har. Det tar vi som et kompliment. Vi liker kraftige smaker, uventede kombinasjoner og å utfordre hva en burger kan være. Derfor finner du både gamle favoritter og nye påfunn på menyen."
      }
     ],
     "markDefs": [],
     "style": "normal"
    },
    {
-    "_key": "b10",
+    "_key": "a21dfd9d9932",
     "_type": "block",
     "children": [
      {
-      "_key": "s9",
+      "_key": "c95152cb0db3",
       "_type": "span",
       "marks": [],
-      "text": "Enten dere er to eller tjue, ønsker vi at Kverneriet skal være et sted hvor det er enkelt å samles – og lett å bli sittende litt lenger enn man hadde tenkt. Book bord på Majorstua, Solli plass eller i Tønsberg."
+      "text": "Og selv om burgerne er hovedattraksjonen, synes vi det er synd å hoppe over siste kapittel. Soft Serve Deluxe laget med Jersey-melk, en milkshake eller kanskje en cocktail til? Det er ikke hver dag man trenger en unnskyldning for å bestille dessert."
+     }
+    ],
+    "markDefs": [],
+    "style": "normal"
+   },
+   {
+    "_key": "f47d05f6e410",
+    "_type": "block",
+    "children": [
+     {
+      "_key": "a792281d33a6",
+      "_type": "span",
+      "marks": [],
+      "text": "Så kom gjerne sulten."
      }
     ],
     "markDefs": [],
@@ -143,12 +157,13 @@
    ],
    [
     "Grupper",
-    "Over 8 (7 i Tønsberg) velger matpakke fra 429 kr per person",
+    "Samle gjengen til en hyggelig kveld med god mat, noe godt i glasset og plass til å feire. Se våre muligheter for selskap og private rom.",
     "/selskap/"
    ],
    [
     "Barn",
-    "Barnemeny fra 99 kr"
+    "Egen barnemeny",
+    "https://kverneriet.no/meny/#barnemeny"
    ]
   ],
   "facts_note": "Baren holder åpent etter at kjøkkenet stenger, så dere kan bli sittende etter maten.",
@@ -630,7 +645,8 @@
    ],
    [
     "FUNKY TUNES",
-    "Musikken tar litt mer plass utover kvelden."
+    "Musikken tar litt mer plass utover kvelden. Vil du ta med deg Kverneriet-stemningen hjem? Trykk på lenken over og lytt til en av spillelistene våre på Spotify.",
+    "https://open.spotify.com/playlist/5v6hSqJED47rGBM5rRejJC?si=tou1sfgGSRiL3YGAuSxA9w&utm_source=copy-link&pi=vhHtS86mRzW9B"
    ],
    [
     "ALKOHOLFRITT?",

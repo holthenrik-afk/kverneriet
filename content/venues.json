@@ -1,5 +1,5 @@
 {
-  "_comment": "Generert av tools/fetch_sanity.py 2026-12-02 – rediger i Sanity, ikke her.",
+  "_comment": "Generert av tools/fetch_sanity.py 2026-12-09 – rediger i Sanity, ikke her.",
   "org": {
     "name": "Kverneriet",
     "legalName": "Kverneriet AS",
@@ -16,20 +16,20 @@
     ],
     "priceRange": "kr 84–369",
     "packages": {
-      "note": "Selskap over 8 gjester (Tønsberg: over 7) velger én matpakke for hele bordet.",
+      "note": "Selskapsmenyer for grupper fra 9 personer",
       "items": [
         {
           "name": "Burger Package",
           "price": 429,
           "desc": "Valgfri 150 g-burger til alle, bordet deler tynne og tykke fries (original, trøffel/persille, parmesan/persille) og et utvalg dipper.",
-          "intro": "Alle velger burger når dere kommer. Den serveres med et utvalg av de håndlagde friesene og dippene våre.",
+          "intro": "Alle velger sin egen 150 g-burger. Til burgerne serverer vi et utvalg av våre håndkuttede fries og dipper til deling.",
           "introEn": "Choose your burgers on arrival. They are served with an assortment of our handmade fries and dips.",
           "everyone": [
             "Valgfri 150 g-burger (ikke Fondue Cheeseburger Deluxe)"
           ],
           "share": [
-            "Thin cut fries – original og trøffel/persille",
-            "Thick cut fries – original og parmesan/persille",
+            "Kverneriet fries – original",
+            "Kverneriet fries – parmesan/persille & trøffel",
             "Et utvalg dipper"
           ],
           "everyoneEn": [
@@ -53,8 +53,8 @@
           "share": [
             "Truffled tater tots med trøffelpecorino",
             "Hot & spicy chicken wings med selleri og blåmuggostdip",
-            "Thin cut fries – original og trøffel/persille",
-            "Thick cut fries – original og parmesan/persille",
+            "Kverneriet fries – original",
+            "Kverneriet fries – parmesan/persille & trøffel",
             "Et utvalg dipper"
           ],
           "everyoneEn": [
@@ -83,8 +83,8 @@
             "Truffled tater tots med trøffelpecorino",
             "Hot & spicy chicken wings med selleri og blåmuggostdip",
             "Romanosalat med parmesan og syltet rødløk",
-            "Thin cut fries – original og trøffel/persille",
-            "Thick cut fries – original og parmesan/persille",
+            "Kverneriet fries – original",
+            "Kverneriet fries – parmesan/persille & trøffel",
             "Et utvalg dipper"
           ],
           "everyoneEn": [

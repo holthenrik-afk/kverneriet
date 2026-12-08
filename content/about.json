@@ -123,17 +123,12 @@
   },
   {
    "_key": "ferdige",
-   "hotspot": {
-    "height": 0.5,
-    "width": 0.9,
-    "x": 0.5,
-    "y": 0.62
-   },
+   "hotspot": null,
    "photo": {
     "alt": "En stor gruppe jubler og vinker opp mot kameraet foran en høy bar full av flasker.",
-    "h": 1378,
-    "url": "https://cdn.sanity.io/images/u0hod2sg/production/17ad9f3ca54a81bf91cc7e77b4bf8319e37601ca-1426x1378.jpg",
-    "w": 1426
+    "h": 943,
+    "url": "https://cdn.sanity.io/images/u0hod2sg/production/513b7c0f32d594f19594c464e30d5c94eb1a0de6-960x943.jpg",
+    "w": 960
    },
    "text": {
     "_type": "localizedText",

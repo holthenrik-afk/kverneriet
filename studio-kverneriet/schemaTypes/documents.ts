@@ -376,7 +376,7 @@ export const siteText = defineType({
   fields: [
     defineField({name: 'hvor', title: 'Hvor teksten står', type: 'string', readOnly: true}),
     defineField({name: 'merknad', title: 'Merknad', type: 'string', readOnly: true, hidden: ({document}) => !document?.merknad}),
-    defineField({name: 'standardNo', title: 'Teksten i dag', type: 'text', rows: 2, readOnly: true}),
+    defineField({name: 'standardNo', title: 'Standardtekst (brukes når «Ny tekst» er tom)', type: 'text', rows: 2, readOnly: true}),
     defineField({
       name: 'no',
       title: 'Ny tekst',
@@ -385,7 +385,7 @@ export const siteText = defineType({
       description: 'Skriv den nye teksten og trykk Publish. Nettsiden oppdateres automatisk etterpå. Tøm feltet for å gå tilbake til teksten over.',
       validation: (r) => r.custom(beholdPlassholdere('standardNo')),
     }),
-    defineField({name: 'standardEn', title: 'Engelsk i dag', type: 'text', rows: 2, readOnly: true, hidden: ({document}) => Boolean(document?.fast)}),
+    defineField({name: 'standardEn', title: 'Engelsk standardtekst (brukes når «Ny engelsk tekst» er tom)', type: 'text', rows: 2, readOnly: true, hidden: ({document}) => Boolean(document?.fast)}),
     defineField({
       name: 'en',
       title: 'Ny engelsk tekst',

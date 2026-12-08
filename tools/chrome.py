@@ -72,7 +72,7 @@ def hours_table(v):
         bar = f'<span data-i18n="hours.until">til</span> {kv.hhmm(bc)}' if bc else '–'
         rows += (f'<tr><th scope="row" data-i18n="{key}">{kv.esc(no[0].upper() + no[1:])}</th>'
                  f'<td>{kv.hhmm(opens)}–{kv.hhmm(kc)}</td><td>{bar}</td></tr>')
-    return ('<table class="timer"><thead><tr><th scope="col" data-i18n="hours.day">Dag</th>'
+    return (f'<table class="timer"{kv.kilde("venue-" + v["slug"], "venue", "kitchen")}><thead><tr><th scope="col" data-i18n="hours.day">Dag</th>'
             '<th scope="col" data-i18n="hours.kitchen">Kjøkkenet</th><th scope="col" data-i18n="hours.bar">Baren</th></tr></thead>'
             f'<tbody>{rows}</tbody></table>') + special_hours_block(v)
 
@@ -98,7 +98,7 @@ def special_hours_block(v):
             bar = (f', <span data-i18n="hours.barUntil">baren til</span>&nbsp;{kv.hhmm(h["barCloses"])}' if h.get('barCloses') else '')
             tid = f'<td><span data-i18n="hours.kitchen">Kjøkkenet</span> {kv.hhmm(h["opens"])}–{kv.hhmm(h["closes"])}{bar}</td>'
         rows += f'<tr><th scope="row" data-i18n="{key}">{kv.esc(no)}</th>{tid}</tr>'
-    return (f'<div class="timer-avvik"><p class="timer-avvik__tittel" id="avvik-{v["slug"]}" data-i18n="{tk}">{kv.esc(G._D["no"][tk])}</p>'
+    return (f'<div class="timer-avvik"{kv.kilde("venue-" + v["slug"], "venue", "specialHours")}><p class="timer-avvik__tittel" id="avvik-{v["slug"]}" data-i18n="{tk}">{kv.esc(G._D["no"][tk])}</p>'
             f'<table class="timer timer--avvik" aria-labelledby="avvik-{v["slug"]}"><tbody>{rows}</tbody></table></div>')
 
 def hours_link(cls='dognet__lenke'):

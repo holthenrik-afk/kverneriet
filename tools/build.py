@@ -572,7 +572,7 @@ def build_css():
 
 def cache_bust():
     h = build_css()
-    js = hashlib.md5(b''.join(open(f, 'rb').read() for f in ['site.js', 'meny.js', 'content/i18n.js', 'content/i18n-gen.js', 'content/menus.js'])).hexdigest()[:8]
+    js = hashlib.md5(b''.join(open(f, 'rb').read() for f in ['site.js', 'meny.js', 'redigering.js', 'content/i18n.js', 'content/i18n-gen.js', 'content/menus.js'])).hexdigest()[:8]
     for f in kv.all_files() + ['404.html']:
         if not os.path.exists(f): continue
         s = open(f, encoding='utf-8').read()

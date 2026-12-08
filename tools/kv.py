@@ -171,3 +171,15 @@ def is_christmas(entries):
     return bool(entries) and all(jul(h['from']) and jul(h['to']) for h in entries)
 
 def esc(s): return str(s).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
+
+
+# «Rediger på siden» i Sanity Studio (Presentation, 08.12.2026). Elementer med data-sanity blir klikkbare når siden vises
+# inne i Studio, og et klikk åpner feltet. Samme format som createDataAttribute() i @sanity/visual-editing-standalone.
+# Tekster med data-i18n og bilder med data-bilde kobles i nettleseren av redigering.js. Dette er for alt annet.
+STUDIO = 'https://kverneriet.sanity.studio'
+
+def kilde(doc_id, typ, sti):
+    """ data-sanity="…" for et element som viser feltet sti i dokumentet doc_id."""
+    from urllib.parse import quote
+    verdi = 'id=%s;type=%s;path=%s;base=%s' % (doc_id, typ, sti, quote(STUDIO, safe=''))
+    return f' data-sanity="{esc(verdi)}"'

@@ -792,4 +792,26 @@
 
   /* Apply the stored language once the DOM is in place */
   applyLang(LANG);
+
+  /* «Rediger på siden» i Sanity Studio: redigering.js lastes bare når siden vises i en ramme inne i Studio.
+     Første side kjennes igjen på adressen til Studio blant rammene rundt (ancestorOrigins, eller referrer i Firefox).
+     Studio ligger selv inne i Sanitys dashbord på www.sanity.io, så alle rammene sjekkes, ikke bare den øverste.
+     Går man videre til en annen side inne i rammen, husker sessionStorage at vi er i Studio.
+     localhost:3333 (Studio lokalt) godtas bare når siden selv kjører lokalt. */
+  (function(){
+    try{
+      if(window.self===window.top)return;
+      var lokal=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+      var erStudio=function(o){return /^https:\/\/kverneriet\.sanity\.studio(\/|$)/.test(o||'')||(lokal&&/^http:\/\/localhost:3333(\/|$)/.test(o||''));};
+      var studio=false,a=location.ancestorOrigins;
+      if(a&&a.length){for(var i=0;i<a.length;i++){if(erStudio(a[i]))studio=true;}}
+      else studio=erStudio(document.referrer);
+      var husket=false;try{husket=sessionStorage.getItem('kv-studio')==='1';}catch(e){}
+      if(!studio&&!husket)return;
+      try{sessionStorage.setItem('kv-studio','1');}catch(e){}
+      var v=(document.currentScript&&/[?&]v=([0-9a-f]+)/.exec(document.currentScript.src)||[])[1]||'';
+      var s=document.createElement('script');s.type='module';s.src='/redigering.js'+(v?'?v='+v:'');
+      document.head.appendChild(s);
+    }catch(e){}
+  })();
 })();

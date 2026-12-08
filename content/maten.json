@@ -7,19 +7,19 @@
    "lenketekst": null,
    "photo": {
     "alt": "Grillede patties med smeltet blåmuggost på Kverneriet",
-    "h": 935,
-    "url": "https://cdn.sanity.io/images/u0hod2sg/production/5c6c574127528aeb0e4e2ff95d879b4c2a019693-1400x935.jpg",
-    "w": 1400
+    "h": 5599,
+    "url": "https://cdn.sanity.io/images/u0hod2sg/production/5742935d8eac6af825f9eceffc9274d9c849480b-3733x5599.jpg",
+    "w": 3733
    },
    "stikkord": {
     "_type": "localizedString",
-    "en": "Burger",
-    "no": "Burger"
+    "en": "Burger & Buns",
+    "no": "Burger & Brød"
    },
    "text": {
     "_type": "localizedText",
-    "en": "We grind all the beef ourselves from top-grade cattle and cook the burgers medium plus. The buns are baked fresh.",
-    "no": "Vi kverner alt kjøttet selv av storfe i toppklasse og steker burgerne medium pluss. Burgerbrødene bakes ferske."
+    "en": "A great burger starts with great beef. That's why we use 100% Norwegian beef from Norwegian farms, which we grind in-house at our restaurants. It gives us full control over quality, and we cook our burgers medium-well to bring out their rich flavour and juiciness.\n\nBut a truly great burger is about more than just the beef. Ever since our first experiments in Gothenburg back in 2011, the burger bun has been an essential part of the experience. After countless tests and adjustments, we still bake our buns fresh, just the way they should be.\n\nAnd then comes the fun part. The flavours. We love experimenting with unexpected combinations, new ingredients and sauces that give our burgers their own personality. Sometimes we get it right on the first try. Other times, it's back to the kitchen to give it another go.\n\nFor us, it's never been about making as many burgers as possible. It's about making burgers people remember. And after all these years, there are still plenty of new combinations waiting to be discovered.",
+    "no": "En god burger starter med skikkelig godt kjøtt. Derfor bruker vi 100 % storfe fra norske gårder, som vi kverner selv på restaurantene våre. Det gir oss kontroll over kvaliteten, og vi steker burgerne medium pluss for å få frem den gode smaken og saftigheten.\n\nMen en virkelig god burger handler om mer enn kjøttet. Helt siden de første eksperimentene i Göteborg i 2011 har burgerbrødet vært en viktig del av opplevelsen. Etter utallige tester og justeringer bakes brødene fortsatt ferske, akkurat slik de skal være.\n\nOg så kommer det morsomste. Smakene. Vi elsker å eksperimentere med uventede kombinasjoner, nye råvarer og sauser som gir burgerne våre sin egen personlighet. Noen ganger treffer vi på første forsøk. Andre ganger må vi tilbake til kjøkkenet og prøve igjen.\n\nFor oss handler det ikke om å lage flest mulig burgere, men om å lage burgere folk husker. Og etter alle disse årene er det fortsatt nye kombinasjoner som venter på å bli oppdaget."
    },
    "title": {
     "_type": "localizedString",

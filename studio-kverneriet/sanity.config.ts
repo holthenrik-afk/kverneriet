@@ -1,5 +1,6 @@
 import {defineConfig} from 'sanity'
 import {structureTool, type StructureBuilder} from 'sanity/structure'
+import {presentationTool, defineDocuments, defineLocations, type DocumentLocation} from 'sanity/presentation'
 import {visionTool} from '@sanity/vision'
 import {schemaTypes} from './schemaTypes'
 import {LANDING_PAGES, SITE_IMAGE_AREAS, SITE_TEXT_AREAS} from './schemaTypes/documents'
@@ -116,6 +117,78 @@ const bilder = (S: StructureBuilder) =>
       ]),
   )
 
+// «Rediger på siden» (Presentation, 08.12.2026): Viktor ser kverneriet.no inne i Studio, klikker på en tekst eller et
+// bilde, og feltet åpnes til høyre. Siden er statisk og viser det som er publisert: en endring synes etter Publish og
+// et nytt bygg (omtrent ett minutt). Koblingene står på elementene (data-sanity, se redigering.js og kv.kilde()).
+// Lokalt peker forhåndsvisningen på localhost:4173, se .env.development.
+// Sanity bytter ut process.env.SANITY_STUDIO_* når Studio bygges. Typen under er bare for TypeScript.
+declare const process: {env: Record<string, string | undefined>}
+const NETTSIDE = process.env.SANITY_STUDIO_PREVIEW_URL || 'https://kverneriet.no'
+const RESTAURANTER = ['majorstua', 'solli', 'tonsberg']
+
+// Hvilket dokument som åpnes ved siden av når man går til en side
+const hoveddokumenter = defineDocuments([
+  {route: '/', filter: '_id == "frontCarousels"'},
+  ...LANDING_PAGES.map((p) => ({route: `/${p.value}/`, filter: `_id == "landing-${p.value}"`})),
+  ...RESTAURANTER.flatMap((r) => [
+    {route: `/${r}/menu/`, filter: `_id == "menu-${r}"`},
+    {route: `/${r}/`, filter: `_id == "venue-${r}"`},
+  ]),
+  {route: '/om/', filter: '_id == "aboutPage"'},
+  {route: '/maten/', filter: '_id == "matenPage"'},
+  {route: '/packages/', filter: '_id == "packagesPage"'},
+  {route: '/private-rom/', filter: '_id == "privateRooms"'},
+  {route: '/meny/', filter: '_id == "menuPdfs"'},
+  {route: '/blogg/:slug/', filter: '_type == "post" && slug.current == $slug'},
+])
+
+// «Brukt på»: lenker til sidene der et dokument vises. For tekstene og bildene står det i feltet hvor eller side.
+const lenke = (href: string): DocumentLocation => ({title: href === '/' ? 'Forsiden' : href, href})
+const fraHvor = (hvor?: string): DocumentLocation[] =>
+  (hvor || '')
+    .split(/,\s*|\s+og\s+/)
+    .map((t) => t.trim())
+    .map((t) => (t === 'Forsiden' ? '/' : t))
+    .filter((t) => t.startsWith('/'))
+    .map(lenke)
+const steder = {
+  siteText: defineLocations({
+    select: {hvor: 'hvor'},
+    resolve: (doc) =>
+      doc?.hvor === 'Alle sider'
+        ? {message: 'Teksten står på alle sidene. En endring gjelder hele nettsiden.', tone: 'caution' as const}
+        : doc?.hvor === 'I skjemaer og meldinger'
+          ? {message: 'Teksten står i bestillingsvinduet og skjemaene.', tone: 'caution' as const}
+          : {locations: fraHvor(doc?.hvor)},
+  }),
+  siteImage: defineLocations({
+    select: {side: 'side'},
+    resolve: (doc) => ({locations: doc?.side ? [lenke(String(doc.side).replace(/^kverneriet\.no/, '') || '/')] : []}),
+  }),
+  landingPage: defineLocations({
+    select: {id: '_id'},
+    resolve: (doc) => ({locations: doc?.id ? [lenke(`/${String(doc.id).replace(/^(drafts\.)?landing-/, '')}/`)] : []}),
+  }),
+  venue: defineLocations({
+    select: {slug: 'slug'},
+    resolve: (doc) => ({locations: doc?.slug ? [lenke(`/${doc.slug}/`), lenke(`/${doc.slug}/menu/`)] : []}),
+  }),
+  menu: defineLocations({
+    select: {slug: 'venue.slug'},
+    resolve: (doc) => ({locations: doc?.slug ? [lenke(`/${doc.slug}/menu/`)] : []}),
+  }),
+  post: defineLocations({
+    select: {slug: 'slug.current'},
+    resolve: (doc) => ({locations: doc?.slug ? [lenke(`/blogg/${doc.slug}/`), lenke('/blogg/')] : []}),
+  }),
+  frontCarousels: defineLocations({locations: [lenke('/')]}),
+  aboutPage: defineLocations({locations: [lenke('/om/')]}),
+  matenPage: defineLocations({locations: [lenke('/maten/'), lenke('/')]}),
+  packagesPage: defineLocations({locations: [lenke('/packages/')]}),
+  privateRooms: defineLocations({locations: [lenke('/julebord/'), lenke('/private-rom/')]}),
+  siteSettings: defineLocations({message: 'Innstillingene brukes på alle sidene.', tone: 'caution'}),
+}
+
 // Studio for kverneriet.com. Innholdet her bygges til statiske sider av tools/fetch_sanity.py + tools/build.py.
 export default defineConfig({
   name: 'default',
@@ -123,6 +196,14 @@ export default defineConfig({
   projectId: 'u0hod2sg',
   dataset: 'production',
   plugins: [
+    // Først, så Studio åpner her
+    presentationTool({
+      name: 'rediger',
+      title: 'Rediger på siden',
+      // Ingen allowOrigins: Presentation stoler da bare på opprinnelsen til previewUrl (kverneriet.no, lokalt localhost:4173)
+      previewUrl: NETTSIDE,
+      resolve: {mainDocuments: hoveddokumenter, locations: steder},
+    }),
     structureTool({
       // Blogginnlegg får en «Forhåndsvisning»-fane ved siden av skjemaet. Nettsiden er statisk
       // og kan ikke vise utkast, så Studioet tegner innlegget selv. Se preview/postHtml.ts.

@@ -45,7 +45,7 @@ jobs:
       - name: Samle filene som skal ut
         run: |
           mkdir -p /tmp/site
-          rsync -a --exclude tools --exclude studio-kverneriet --exclude README.md --exclude .github --exclude .gitignore --exclude _redirects --exclude sanity-seed.ndjson ./ /tmp/site/
+          rsync -a --exclude .claude --exclude .DS_Store --exclude tools --exclude studio-kverneriet --exclude README.md --exclude .github --exclude .gitignore --exclude _redirects --exclude sanity-seed.ndjson ./ /tmp/site/
       # På <bruker>.github.io/<repo>/ må rot-relative lenker få undermappen foran seg.
       # Med eget domene (kverneriet.no) er base_path tom og ingenting endres.
       - name: Tilpass lenker til base_path

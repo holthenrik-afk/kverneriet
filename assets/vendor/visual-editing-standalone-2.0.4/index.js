@@ -1,0 +1,1 @@
+import{t as e}from"./dist-x9c9lTG5.js";function t(e={}){let t=new AbortController;return import(`./renderVisualEditing-CLLqPwzY-kxTZst7h.js`).then(({renderVisualEditing:n})=>{let{signal:r}=t;r.aborted||n(r,e)}),()=>{t.abort()}}function n(e={}){return t(e)}export{e as createDataAttribute,n as enableVisualEditing};

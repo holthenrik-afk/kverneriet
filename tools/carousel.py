@@ -59,6 +59,8 @@ def card(c, nokkel):
     tit, sub, alt = c['title'], c.get('sub') or {}, c.get('alt') or {}
     lt = c.get('lenketekst') or {'no': 'Les mer', 'en': 'Read more'}
     k = f'{nokkel}.{c["key"]}'
+    # Klikk-for-å-redigere: hele kortet (bilde, stikkord, tittel og tekst) åpner kortet i frontCarousels
+    KK = kv.kilde('frontCarousels', 'frontCarousels', f'{"storyCards" if nokkel == "story" else "occasionCards"}:{c["key"]}')
     G.add(f'{k}.title', tit['no'], tit.get('en') or tit['no'])
     if sub.get('no'): G.add(f'{k}.sub', sub['no'], sub.get('en') or sub['no'])
     G.add(f'{k}.cta', lt['no'], lt.get('en') or lt['no'])
@@ -77,12 +79,12 @@ def card(c, nokkel):
     # href=None betyr et kort som bare skal leses – «Slik jobber vi» peker ingen steder
     # ennå. Da blir det en div uten lenketekst, ikke en knapp som ikke gjør noe.
     if c.get('href') is None:
-        return (f'<div class="kort kort--flat">{bilde}<div class="kort__tekst">'
+        return (f'<div class="kort kort--flat"{KK}>{bilde}<div class="kort__tekst">'
                 f'<h3 class="kort__tit" data-i18n="{k}.title">{e(tit["no"])}</h3>'
                 f'{sub_html}</div></div>')
 
     href, attrs = _href(c['href'], sporingsnavn(c))
-    opn = f'<a class="kort" href="{e(href)}" {attrs}>' if href else f'<button class="kort" type="button" {attrs}>'
+    opn = f'<a class="kort" href="{e(href)}" {attrs}{KK}>' if href else f'<button class="kort" type="button" {attrs}{KK}>'
     return (f'{opn}{bilde}<div class="kort__tekst">'
             f'<h3 class="kort__tit" data-i18n="{k}.title">{e(tit["no"])}</h3>'
             f'{sub_html}'
